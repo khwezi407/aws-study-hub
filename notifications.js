@@ -47,9 +47,25 @@
     var items = [];
     var days = safe(function () { return daysLeft(); }, null);
     var dateLbl = safe(function () { return examDateLabel(true); }, '');
-    var streak = safe(function () { return streak.count; }, 0);
-    var xp = safe(function () { return xp; }, 0);
-    var level = Math.floor(xp / 200) + 1;
+    /* Fixed: the locals were previously named streak/xp, which shadowed the
+       main app's global let declarations (index.html) inside these closures —
+       a self-reference that always fell through to the default 0. Read the
+       globals under new names, with a localStorage fallback. */
+    var streakCount = safe(function () { return streak && streak.count; }, null);
+    if (streakCount === null || streakCount === undefined) {
+      streakCount = safe(function () {
+        var raw = JSON.parse(localStorage.getItem('clf_streak'));
+        return (raw && typeof raw.count === 'number') ? raw.count : 0;
+      }, 0);
+    }
+    var xpTotal = safe(function () { return xp; }, null);
+    if (xpTotal === null || xpTotal === undefined) {
+      xpTotal = safe(function () {
+        var raw = JSON.parse(localStorage.getItem('clf_xp'));
+        return typeof raw === 'number' ? raw : 0;
+      }, 0);
+    }
+    var level = Math.floor(xpTotal / 200) + 1;
     var due = safe(function () { return dueItems().length; }, 0);
     var name = safe(function () { return displayName(); }, 'Cloud Dreamer');
     var missionDone = safe(function () { return (missions && missions.done) ? missions.done.length : 0; }, 0);
@@ -68,8 +84,8 @@
     } else {
       items.push({ ico: '✅', line: 'You\'re all caught up on reviews', sub: 'Nice work — keep the streak alive', tab: 'practice' });
     }
-    items.push({ ico: '🔥', line: streak + '-day study streak', sub: streak >= 7 ? 'On fire! Don\'t break the chain.' : streak >= 3 ? 'Building momentum' : 'Start today — consistency wins', tab: 'progress' });
-    items.push({ ico: '⚡', line: 'Level ' + level + ' · ' + xp + ' XP', sub: missionDone + ' mission' + (missionDone === 1 ? '' : 's') + ' done today', tab: 'home' });
+    items.push({ ico: '🔥', line: streakCount + '-day study streak', sub: streakCount >= 7 ? 'On fire! Don\'t break the chain.' : streakCount >= 3 ? 'Building momentum' : 'Start today — consistency wins', tab: 'progress' });
+    items.push({ ico: '⚡', line: 'Level ' + level + ' · ' + xpTotal + ' XP', sub: missionDone + ' mission' + (missionDone === 1 ? '' : 's') + ' done today', tab: 'home' });
     return items;
   }
 

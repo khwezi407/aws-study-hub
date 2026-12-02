@@ -3154,8 +3154,9 @@ function getWrongRationale(q){return genWrongRationale(q);}
 // ═══════════════════════════════════════════════════════════════
 //  CONSTANTS & STATE
 // ═══════════════════════════════════════════════════════════════
-// Exam date is configurable in Settings. Default = 10 days from today (8 Dec 2026).
-const DEFAULT_EXAM_ISO='2026-12-08T07:00:00';
+// Exam date is configurable in Settings. Default = 10 days from today,
+// so every new user starts with a sensible countdown (was hardcoded to 8 Dec 2026).
+const DEFAULT_EXAM_ISO=(()=>{const d=new Date();d.setDate(d.getDate()+10);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T07:00:00`;})();
 let examDateISO=load('clf_exam_date',DEFAULT_EXAM_ISO);
 let EXAM_DATE=new Date(examDateISO);
 const DOMAINS=['Cloud Concepts','Security and Compliance','Cloud Technology and Services','Billing, Pricing and Support'];

@@ -1,15 +1,21 @@
 // ═══════════════════════════════════════════════════════════════
-//  KHWEZI'S PERSONALISED STUDY PLAN
-//  Exam: 8 December 2026 (10 days from 28 Nov)
-//  The app re-bases these 9 study days around the live exam date,
+//  10-DAY INTENSIVE STUDY PLAN
+//  The app re-bases these 9 study days around the live exam date
+//  (Settings → exam date, stored in localStorage as clf_exam_date),
 //  so the plan always ends the day before your exam.
+//  No personal data is hardcoded: the display name comes from the
+//  app profile (clf_username) and the exam date from Settings.
 // ═══════════════════════════════════════════════════════════════
+(function () {
+  var stored = '';
+  try { stored = (localStorage.getItem('clf_exam_date') || '').slice(0, 10); } catch (e) { }
+  var d = new Date(); d.setDate(d.getDate() + 10);
+  var fallback = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 
 window.STUDY_PLAN = {
 
-  examDate: '2026-12-08',
+  examDate: stored || fallback,
   targetScore: 90,
-  studentName: 'Khwezi',
 
   phases: [
     {
@@ -444,3 +450,5 @@ window.STUDY_PLAN = {
     'Trust your 9 days of preparation. You\'ve done the work.',
   ],
 };
+
+})();

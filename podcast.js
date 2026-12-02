@@ -200,7 +200,13 @@
     if (!p._hubBound) { p._hubBound=true; p.addEventListener('timeupdate', onTime);
     p.addEventListener('ended', onEnded);
     p.addEventListener('play', function () { playing = true; updateUI(); });
-    p.addEventListener('pause', function () { playing = false; updateUI(); }); }
+    p.addEventListener('pause', function () { playing = false; updateUI(); });
+    /* Surface missing/unreadable audio instead of failing silently
+       (e.g. podcast-audio/ep*.mp3 not committed or not copied). */
+    p.addEventListener('error', function () {
+      playing = false; updateUI();
+      try { toast('Episode audio missing or unreadable (podcast-audio/ep' + cur + '.mp3). You can still read the transcript.', 'err'); } catch (e) { }
+    }); }
     if (!p.getAttribute('src') || !p.getAttribute('src').endsWith('/ep'+cur+'.mp3')) p.src = 'podcast-audio/ep' + cur + '.mp3';
     p.playbackRate = RATES[rateIdx];
   }
