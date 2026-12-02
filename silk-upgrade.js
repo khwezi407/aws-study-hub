@@ -386,6 +386,7 @@
     lab.querySelector('.al-work').prepend(academy);
     academy.hidden = true;
     canvas = q('.al-canvas');
+    const viewport = canvas.closest('.al-viewport') || canvas.parentElement;
 
     function library() {
       let term = q('[data-search]').value.toLowerCase(),
@@ -785,6 +786,33 @@
         once: true
       })
     }, true);
+    /* ── Touch gestures: pinch-to-zoom + two-finger pan ──
+       Nodes already drag via Pointer Events; these add the gestures
+       phones expect for the canvas itself. Single-finger pan stays
+       native (viewport overflow:auto). */
+    (function touchGestures() {
+      let pinch = null, pan = null;
+      const mid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
+      const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      canvas.addEventListener('touchstart', e => {
+        if (e.touches.length === 2) {
+          pinch = { d: dist(e.touches), z: zoom };
+          pan = { m: mid(e.touches), l: viewport.scrollLeft, t: viewport.scrollTop };
+        }
+      }, { passive: true });
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches.length !== 2 || !pinch) return;
+        e.preventDefault();
+        zoom = Math.min(1.6, Math.max(.65, pinch.z * (dist(e.touches) / pinch.d)));
+        if (pan) {
+          const m = mid(e.touches);
+          viewport.scrollLeft = pan.l - (m.x - pan.m.x);
+          viewport.scrollTop = pan.t - (m.y - pan.m.y);
+        }
+        canvas.style.transform = `scale(${zoom})`;
+      }, { passive: false });
+      canvas.addEventListener('touchend', e => { if (e.touches.length < 2) { pinch = null; pan = null; } }, { passive: true });
+    })();
     switchMode(mode)
   }
   new MutationObserver(() => {

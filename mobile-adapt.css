@@ -1,0 +1,171 @@
+/* ═══════════════════════════════════════════════════════════════
+   mobile-adapt.css — dedicated phone/tablet adaptation layer.
+   Loaded LAST so it wins over every other stylesheet.
+   Scope: touch targets, readable sizes, Architecture Lab layout,
+   podcast controls, overlays, and small-screen grids.
+   Breakpoints follow the app's existing scale: 860 / 700 / 640 / 480.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── COARSE-POINTER BASELINE (phones + touch tablets) ─────── */
+@media (pointer: coarse) {
+  /* Kill the 300ms double-tap-zoom delay on rapid taps */
+  button, .nav-btn, .pod-chip, .pod-line, .cmd-item, a, [onclick] { touch-action: manipulation; }
+  /* Minimum comfortable tap size for all interactive controls */
+  .pod-ctl { height: 46px; min-width: 46px; padding: 0 .95rem; }
+  .pod-chip { padding: .45rem .85rem; }
+  .pod-queue-stop { min-height: 36px; padding: .35rem .6rem; }
+  .pod-cat-all { padding: .45rem .8rem; }
+
+  .nav-hist-btn { width: 44px; height: 44px; }
+
+  .hud-btn { width: 44px; height: 44px; }
+
+  .focus-close { width: 44px; height: 44px; font-size: 1rem; }
+
+  /* Architecture Lab toolbar buttons */
+  .al-tools button { min-height: 44px; font-size: .78rem; padding: 6px 10px; }
+  .al-tools select { min-height: 44px; }
+  .al-shell button, .al-shell select { min-height: 44px; }
+  .al-node .builder-handle { width: 32px; height: 32px; font: bold 22px/30px system-ui; }
+
+  /* Command palette items get touch height */
+  .cmd-item { padding: .8rem .75rem; }
+
+  /* Bigger link/chips inside cards */
+  .mp-hero-side .btn { min-height: 44px; }
+}
+
+/* ── ≤860px: PHONE SHELL ─────────────────────────────────────── */
+@media (max-width: 860px) {
+  /* Bottom nav: taller, readable labels, safe-area aware */
+  .bottom-nav .nav-btn { min-height: 54px; padding: .55rem .2rem .45rem; }
+  .bottom-nav .nav-btn .nav-icon { font-size: 1.35rem; }
+  .bottom-nav .nav-btn { font-size: .64rem; letter-spacing: .01em; }
+
+  /* Sheet rows are comfortable to tap */
+  .mobile-sheet-item { padding: .85rem .9rem; font-size: .95rem; }
+  .mobile-sheet-item img, .mobile-sheet-item .nav-icon { width: 26px; height: 26px; }
+
+  /* Focus overlay fits small screens */
+  .focus-ring-wrap { width: 170px; height: 170px; }
+  .focus-time { font-size: 2.1rem; }
+  .focus-card { padding: 1.4rem 1rem 1.1rem; }
+
+  /* Command palette: full-height sheet feel on phones */
+  .cmd-overlay { padding: 6vh .8rem 1rem; }
+  .cmd-panel { max-width: 100%; }
+  .cmd-list { max-height: 60vh; }
+  .cmd-input { font-size: 16px; }            /* 16px exactly prevents iOS zoom-on-focus */
+  .cmd-search-row { padding: .8rem .95rem; }
+
+  /* Inputs 16px+ to stop iOS auto-zoom on focus */
+  input, select, textarea { font-size: max(1rem, 16px); }
+
+  /* Architecture Lab: stack tools above the canvas, don't overlay them */
+  .al-scene { padding-top: 0; }
+  .al-tools {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .al-tools [data-tool-status] { grid-column: 1 / -1; }
+  .al-legend { font-size: .72rem; }
+
+  /* Lab results: single column stack, chart full width */
+  .al-results { grid-template-columns: 1fr; gap: 10px; }
+  .al-chart, .al-alert { grid-column: auto; }
+
+  /* Academy lab stage single column earlier */
+  .academy-lab-body .lab-stage { grid-template-columns: 1fr; }
+  .lab-network { min-height: 150px; }
+
+  /* Service library grid: fewer, bigger tiles */
+  .al-library-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  .al-library-grid button { min-height: 108px; }
+  .al-library-grid img { width: 44px; height: 44px; }
+
+  /* Mission bar and controls wrap cleanly */
+  .al-controls, .al-design { font-size: .8rem; gap: 8px; }
+  .al-controls label, .al-design label { min-height: 44px; }
+  .al-controls input[type=range] { width: 120px; height: 34px; }
+}
+
+/* ── ≤640px: SMALL PHONES ───────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Give the transcript breathing room */
+  .pod-line-text { font-size: .88rem; line-height: 1.6; }
+  .pod-np-line { font-size: 1rem; }
+
+  /* Hero: keep readable even on narrow screens */
+  .hero-title { font-size: 1.25rem; }
+
+  /* Stat numbers slightly smaller so 2-col grid never overflows */
+  .sc-big { font-size: 1.6rem; }
+
+  /* Galaxy node labels legible */
+  .gx-node-label { font-size: .68rem; }
+
+  /* Architecture Lab node chips readable */
+  .al-node span { font-size: .62rem; max-width: 68px; }
+  .al-node img { width: 40px; height: 40px; }
+
+  /* Exam / practice option buttons: full-width comfortable taps */
+  .opt-btn { padding: .8rem .9rem; min-height: 44px; }
+}
+
+/* ── ≤480px: VERY SMALL PHONES ─────────────────────────────── */
+@media (max-width: 480px) {
+  /* Topbar: just hamburger + search + bell, no text bleed */
+  .topbar { gap: .4rem; }
+  .topbar-search { width: 40px; max-width: 40px; }
+  .topbar-bell { width: 40px; height: 40px; }
+  .mobile-menu-btn { width: 40px; height: 40px; }
+
+  /* Command palette fills the width */
+  .cmd-overlay { padding: 4vh .6rem .8rem; }
+  .cmd-list { max-height: 64vh; }
+
+  /* Focus ring smaller still */
+  .focus-ring-wrap { width: 150px; height: 150px; }
+  .focus-time { font-size: 1.9rem; }
+
+  /* Lab toolbar: 3-across at this width */
+  .al-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Bottom nav labels shrink to fit 5 tabs */
+  .bottom-nav .nav-btn { font-size: .58rem; }
+  .bottom-nav .nav-btn .nav-icon { font-size: 1.25rem; }
+
+  /* Prevent hero pills wrapping awkwardly */
+  .hero-pills { gap: .3rem; }
+  .hero-pill { font-size: .62rem; padding: .3rem .55rem; }
+}
+
+/* ── LANDSCAPE PHONES (short viewport) ──────────────────────── */
+@media (max-height: 480px) and (orientation: landscape) {
+  /* Bottom nav becomes a slim rail so it doesn't eat half the screen */
+  .bottom-nav { padding: .1rem 0; }
+  .bottom-nav .nav-btn { min-height: 40px; padding: .3rem .2rem; }
+  .bottom-nav .nav-btn .nav-icon { font-size: 1.1rem; }
+  .bottom-nav .nav-btn { font-size: .5rem; }
+
+  /* Overlays use more of the short screen */
+  .cmd-overlay { padding: 2vh 1rem 1rem; }
+  .cmd-list { max-height: 70vh; }
+  .focus-overlay { padding: .6rem; }
+  .focus-ring-wrap { width: 140px; height: 140px; }
+  .focus-time { font-size: 1.7rem; }
+  .mobile-sheet { max-height: 92vh; }
+}
+
+/* ── iOS DYNAMIC VIEWPORT (Safari URL-bar collapse) ─────────── */
+/* dvh tracks the visible viewport, vh does not on iOS Safari. */
+body .mobile-sheet { max-height: min(86vh, 92dvh); }
+body .notif-panel { top: 64px; }
+
+/* ── REDUCED MOTION (match app-wide policy) ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-sheet, .mobile-sheet-backdrop { transition: none !important; }
+}
