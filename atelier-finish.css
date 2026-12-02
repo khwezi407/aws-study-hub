@@ -1,0 +1,17 @@
+/* Atelier material system: local artwork, no layout or application logic changes. */
+:root{--atelier-edge:#8fb7d42b;--atelier-gold:#e7c58a;--atelier-ink:#071321;--atelier-silk:url('assets/cinematic-wave-original.svg')}
+:is(.glass-card,.card,.card-sm,.mp-panel,.learn-domain-card,.domain-card,.service-card,.pod-card,.ach-card,.mission-card,.challenge-card,.cc-intel-card,.rec-method-card,.al-panel,.lab-guide,.lab-review){background-image:linear-gradient(155deg,#14283de8 0%,#0a1726f5 52%,#07111df5 100%),var(--atelier-silk);background-size:cover,100% auto;background-position:center,bottom;background-repeat:no-repeat;border-color:var(--atelier-edge);box-shadow:inset 0 1px 0 #c4e4ff13,inset 0 -1px 0 #c8a56c18,0 8px 24px #0003;transition:border-color .2s,box-shadow .2s}
+:is(.glass-card,.card,.mp-panel,.learn-domain-card,.domain-card,.service-card,.pod-card,.ach-card,.mission-card,.cc-intel-card):hover{border-color:#d7b77b66;box-shadow:inset 0 1px 0 #e6d5ad30,0 8px 28px #0005}
+:is(button,.btn,.nav-btn,.sub-tab){background-image:linear-gradient(155deg,#ffffff10,transparent 45%,#0003),var(--atelier-silk);background-size:100% 100%,cover;background-blend-mode:normal,soft-light;border-color:#9ebbd23d;box-shadow:inset 0 1px 0 #ffffff20,0 3px 9px #0003;transition:box-shadow .18s,border-color .18s,filter .18s}
+:is(button,.btn,.nav-btn,.sub-tab):hover:not(:disabled){border-color:#e7c58a99;box-shadow:inset 0 1px 0 #fff3,0 3px 14px #d7ad5822}
+:is(button,.btn,.nav-btn,.sub-tab):focus-visible{outline:2px solid #f3d28e;outline-offset:3px}
+:is(.btn-primary,.al-tools button.active){background-image:linear-gradient(170deg,#fff0c2 0%,#d6ac60 32%,#93662d 68%,#e9c47b 100%);color:#201408;box-shadow:inset 0 1px 1px #fff9,0 3px 14px #b88b4244}
+.atelier-glyph{width:1.45em;height:1.45em;object-fit:contain;vertical-align:-.34em;display:inline-block;flex:none;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;pointer-events:none}
+:is(.sc-icon-wrap,.card-header-icon,.nav-icon,.ach-icon,.ach-card-icon,.rec-method-icon,.pill-icon,.mp-how-ico,.wfc-tab-icon,.pod-card-ico)>.atelier-glyph{width:100%;height:100%;max-width:48px;max-height:48px;vertical-align:middle}
+:is(.nav-icon,.sc-icon-wrap,.card-header-icon,.lab-resource,.al-node) img{filter:none!important;mix-blend-mode:normal!important;opacity:1!important;image-rendering:auto}
+:is(.progress-wrap,.sc-progress-wrap,.cc-intel-bar,.rec-priority-bar-wrap){background:linear-gradient(180deg,#020912,#23384a);box-shadow:inset 0 1px 4px #000a;border-radius:999px;overflow:hidden}
+:is(.progress-fill,.sc-progress-fill,.cc-intel-bar-fill,.rec-priority-bar){background-image:linear-gradient(180deg,#fff7 0%,transparent 38%,#0004 100%),linear-gradient(100deg,transparent 20%,#fff8 48%,transparent 75%);background-size:100% 100%,220% 100%;animation:atelier-sheen 5s linear infinite;border-radius:999px;box-shadow:0 0 8px #bcdcff44}
+.sc-ring-wrap{border-radius:50%;background:radial-gradient(circle,#0a1625 42%,#253a4c 64%,#08121e 72%);box-shadow:inset 0 0 10px #0009,0 0 0 1px #a3c6de22}
+.sc-ring-wrap svg{filter:drop-shadow(0 2px 2px #0008)}
+@keyframes atelier-sheen{from{background-position:0 0,150% 0}to{background-position:0 0,-150% 0}}
+@media(prefers-reduced-motion:reduce){:is(.progress-fill,.sc-progress-fill,.cc-intel-bar-fill,.rec-priority-bar){animation:none!important}}
