@@ -354,14 +354,19 @@ input,select{font:inherit}
 .main-content{
   flex:1;padding:1.1rem 1.4rem 2rem;
   max-width:1300px;width:100%;
-  /* Fade transition driven by CSS class — does not rely on rAF timing */
-  transition: opacity .28s cubic-bezier(.4,0,.2,1), transform .28s cubic-bezier(.4,0,.2,1);
+  /* Content is always fully visible — animation is cosmetic only */
+  opacity:1;
 }
-.nav-fade-out{
-  opacity:0 !important;
-  transform: translateY(5px) scale(.992);
-  pointer-events:none;
+/* Lightweight fade-in animation applied on each page swap */
+@keyframes pageEnter{
+  from{ opacity:0; transform:translateY(5px) scale(.992); }
+  to{   opacity:1; transform:none; }
 }
+.page-enter{
+  animation: pageEnter .32s cubic-bezier(.22,1,.36,1) both;
+}
+/* Keep nav-fade-out as a no-op so any stale calls don't break anything */
+.nav-fade-out{ opacity:1 !important; }
 
 /* ── BOTTOM NAV (mobile) ────────────────── */
 .bottom-nav{
@@ -3366,32 +3371,18 @@ function navigate(tab, fromHist){
     }
   };
 
-  // Robust cross-fade that works even when rAF is throttled (background tab, occluded window).
-  // Phase 1: CSS class fades content out (200ms). Phase 2: swap HTML, remove class to fade in.
-  // A hard setTimeout fallback at 600ms guarantees content is always visible.
-  if(reduce){
-    doSwap();
-  } else {
-    el.classList.add('nav-fade-out');
-    // Hard fallback: if the transition/class mechanism stalls, force content visible at 600ms.
-    const fallback = setTimeout(()=>{
-      if(myToken !== _navToken) return;
-      if(!el.innerHTML || el.innerHTML.length < 20){ doSwap(); }
-      el.classList.remove('nav-fade-out');
-      el.style.opacity = '';
-      el.style.transform = '';
-    }, 600);
-    setTimeout(()=>{
-      if(myToken !== _navToken){ clearTimeout(fallback); return; }
-      doSwap();
-      // Use a single rAF to let the browser paint the new HTML before fading in.
-      // If rAF is delayed, the transitionend + fallback timer ensure we still show.
-      requestAnimationFrame(()=>{
-        if(myToken !== _navToken){ clearTimeout(fallback); return; }
-        el.classList.remove('nav-fade-out');
-        clearTimeout(fallback);
-      });
-    }, 180);
+  // Simple, reliable swap — no transitions that can get stuck.
+  // Always renders content immediately, then optionally fades in via a short CSS animation.
+  doSwap();
+  if(!reduce){
+    el.style.animation = 'none';
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+    // Kick a quick fade-in animation via a class that auto-removes
+    el.classList.remove('page-enter');
+    // Force reflow so removing then adding the class restarts the animation
+    void el.offsetHeight;
+    el.classList.add('page-enter');
   }
 }
 // Deep-link navigation with anchor scrolling
