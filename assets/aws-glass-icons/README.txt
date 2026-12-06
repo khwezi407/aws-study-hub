@@ -1,0 +1,1 @@
+Individual raster crops from generated concept art. Dark backgrounds retained; upscaled, not native vector or official AWS icons. Use simulator variants for architecture nodes and catalogue variants for cards. Check symbols against official AWS documentation before use.
