@@ -2889,7 +2889,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <script src="exam-bank.js?v=1"></script>
 <script src="flashcards.js"></script>
 <script src="studyplan.js"></script>
-<script src="mastery-notes.js?v=19"></script>
+<script src="mastery-notes.js?v=20"></script>
 <script src="academy-intelligence.js?v=18"></script>
 
 <script>
@@ -6489,6 +6489,10 @@ function renderStudyRoadmap(){
     </div>
     ${DOMAINS.map(d=>`<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem"><span style="width:200px;flex-shrink:0;font-size:.76rem;font-weight:700;color:${DOMAIN_COLOR[d]}">${d}</span><div class="progress-wrap" style="flex:1;height:8px"><div class="progress-fill" style="width:${Math.round(DOMAIN_WEIGHT[d]*100)}%"></div></div><b style="font-size:.76rem;color:${DOMAIN_COLOR[d]}">${Math.round(DOMAIN_WEIGHT[d]*100)}%</b></div>`).join('')}
     <p style="font-size:.78rem;color:var(--muted);line-height:1.6;margin:.6rem 0">Exam shape: 50 scored questions + 15 unscored, pass at scaled 700/1000, compensatory scoring (you pass overall, not per domain - but weight still tells you where marks live). Tap any task to jump straight to its Study Notes lesson, then confirm with Recall Lab + mixed practice the same day.</p>
+    <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border:1px dashed rgba(255,153,0,0.4);border-radius:12px;padding:.65rem .8rem;margin-bottom:.8rem;background:rgba(255,153,0,0.05)">
+      <div style="flex:1;min-width:220px"><div style="font-size:.8rem;font-weight:800;color:var(--gold)">Offline study pack — for after 19:00</div><div style="font-size:.74rem;color:var(--muted);line-height:1.55">Your Telkom data cuts at 19:00, so download before then. The pack is organised by domain (19 tasks), and every note follows the same memory routine: recall first → understand → picture it → exam trap → self-test → teach it aloud.</div></div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="typeof mnDownload==='function'&&mnDownload()">Download all 19 study notes (offline)</button>
+    </div>
     ${[1,2,3,4].map(dn=>{const dc=DOMAIN_COLOR[DOMAINS[dn-1]];const di=['assets/aws-glass-icons/compute/ec2.webp','assets/aws-glass-icons/security/shield.webp','assets/aws-glass-icons/networking/api-gateway.webp','assets/aws-glass-icons/analytics/athena.webp'][dn-1];const tasks=GUIDE.filter(g=>g[0]===dn);const mastered=tasks.filter(g=>typeof mnState!=='undefined'&&(mnState[g[1]]?.streak||0)>=3).length;return `<div style="margin-top:1rem">
 <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem">
 <img src="${di}" alt="" style="width:24px;height:24px;object-fit:contain">
@@ -6503,6 +6507,7 @@ ${tasks.map(g=>{const st=(typeof mnState!=='undefined'?mnState[g[1]]?.streak:0)|
 <div style="flex:1;min-width:190px"><div style="font-size:.82rem;font-weight:800;color:var(--text)">${g[2]}</div><div style="font-size:.72rem;color:var(--muted);line-height:1.45">${g[3]}</div></div>
 <span style="font-size:.68rem;font-weight:800;color:${sc}">${status}</span>
 <button class="btn btn-secondary btn-sm" onclick="navigate('study-notes');setTimeout(()=>document.getElementById('mn-${g[1]}')?.scrollIntoView({block:'start'}),350)">Study Notes ${g[1]} →</button>
+<button type="button" class="btn btn-secondary btn-sm" onclick="typeof mnDownload==='function'&&mnDownload('${g[1]}')">Download ${g[1]} (offline)</button>
 </div>`}).join('')}
 </div>
 </div>`}).join('')}
