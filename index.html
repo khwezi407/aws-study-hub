@@ -2725,7 +2725,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <link rel="stylesheet" href="atelier-finish.css">
 <link rel="stylesheet" href="readability.css">
 <link rel="stylesheet" href="refined-glass.css">
-<link rel="stylesheet" href="crystal-glass.css?v=16">
+<link rel="stylesheet" href="crystal-glass.css?v=17">
 <link rel="stylesheet" href="dashboard-jewels.css">
 <link rel="stylesheet" href="mobile-adapt.css">
 <script src="readability.js"></script>
@@ -4143,15 +4143,17 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
           }).join('')}
           <!-- 70% pass line -->
           ${(()=>{const py=16+((100-70)/100)*sparkH;return `<line x1="28" y1="${py}" x2="${sparkW+28}" y2="${py}" stroke="rgba(16,201,149,0.35)" stroke-width="1" stroke-dasharray="4 3"/>
-          <text x="${sparkW+16}" y="${py-2}" font-size="7" fill="rgba(16,201,149,0.6)" font-weight="700">Pass</text>`;})()}
+          <text x="${sparkW+24}" y="${py-2}" text-anchor="end" font-size="7" fill="rgba(16,201,149,0.75)" font-weight="700">Pass — 70</text>`;})()}
           <!-- Area + line (offset by 28px for y-axis labels) -->
           <g transform="translate(28,16)">
             <path d="${linePath} L${sparkW},${sparkH} L0,${sparkH} Z" fill="url(#sgArea)"/>
-            <path d="${linePath}" fill="none" stroke="${scoreColor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#sgGlow)" opacity=".95"/>
-            ${sparkYs.map((y,i)=>`
-              <circle cx="${sparkXs[i]}" cy="${y}" r="4" fill="${scoreColor}" stroke="rgba(3,8,20,0.9)" stroke-width="2" filter="url(#dotGlow)" opacity=".95"/>
-              <text x="${sparkXs[i]}" y="${y-9}" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.8)" font-weight="800">${sparkData[i]}%</text>
-            `).join('')}
+            <path d="${linePath}" pathLength="100" fill="none" stroke="${scoreColor}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#sgGlow)" opacity=".95"/>
+            ${sparkYs.map((y,i)=>{
+              const last=i===sparkYs.length-1, showLabel=sparkData[i]>0||i===0;
+              const lx=last?sparkW+24:sparkXs[i], ly=sparkData[i]>=90?y+16:y-9;
+              return `<circle cx="${sparkXs[i]}" cy="${y}" r="4" ${last?'class="cc-last-dot"':''} fill="${scoreColor}" stroke="rgba(3,8,20,0.9)" stroke-width="2" filter="url(#dotGlow)" opacity=".95"/>
+              ${showLabel?`<text x="${lx}" y="${ly}" text-anchor="${last?'end':'middle'}" font-size="9" fill="rgba(255,255,255,0.85)" font-weight="800" style="text-shadow:0 0 6px rgba(0,0,0,.65)">${sparkData[i]}%</text>`:''}`;
+            }).join('')}
           </g>
         </svg>
       </div>
