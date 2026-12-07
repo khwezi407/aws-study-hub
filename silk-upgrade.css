@@ -91,3 +91,7 @@ body::before{content:none!important}
 #app,.main-wrapper,.main-content{background:transparent!important}
 .main-content::before{content:none!important}
 @media(prefers-reduced-motion:reduce){#global-silk-backdrop{background-image:url('assets/cinematic-wave-original.svg')}}
+/* Enterprise challenge briefs (inside .al-shell, existing panel theme) */
+.al-shell [data-challenges]{margin-bottom:12px}
+.al-shell [data-challenges] .academy-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.al-shell [data-challenges] p{margin:5px 0}
