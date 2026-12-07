@@ -399,6 +399,7 @@
     const academy = window.createAcademyLabs({
       getGraph: () => graph,
       getHistory: () => history,
+      getMission: () => mission,
       icons,
       esc,
       onNavigate: switchMode
@@ -430,7 +431,7 @@
       q('.al-work').hidden = m === 'learn';
       academy.hidden = m !== 'academy';
       for (const child of q('.al-work').children) {
-        if (child !== academy) child.hidden = m === 'academy'
+        if (child !== academy) child.hidden = m === 'academy' && !child.classList.contains('al-grid') && !child.classList.contains('al-controls')
       }
       if (m === 'academy') academy.refresh?.();
       lab.querySelectorAll('[data-mode]').forEach(b => {

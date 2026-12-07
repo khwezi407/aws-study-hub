@@ -1,6 +1,7 @@
 window.createAcademyLabs = function({
   getGraph,
   getHistory,
+  getMission,
   icons,
   esc,
   onNavigate
@@ -95,6 +96,21 @@ window.createAcademyLabs = function({
       [db.length > 0 && !!g.multi, 'Multi-AZ database configured', 'Add RDS and enable Multi-AZ.']
     ];
   }
+  /* Mission-aware assessment: grade the live diagram against the loaded
+     simulator mission's own checks when one is active. */
+  const missionChecks = (g, m) => {
+    if (!m || !Array.isArray(m.checks)) return null;
+    const by = id => g.nodes.find(n => n.id === id);
+    const ruleOk = rule => {
+      if (rule === 'az') return ['A', 'B'].every(az => g.nodes.some(n => n.type === 'ec2' && n.az === az));
+      if (rule === 'balance') return new Set(g.edges.filter(e => e[2] === 'traffic' && by(e[0])?.type === 'elastic-load-balancing' && by(e[1])?.type === 'ec2').map(e => e[1])).size >= 2;
+      if (rule === 'multi') return !!g.multi && g.nodes.some(n => n.type === 'rds');
+      if (['monitor', 'permission', 'dns'].includes(rule)) return g.edges.some(e => e[2] === rule && by(e[0]) && by(e[1]));
+      const [a, b] = String(rule).split(':');
+      return g.edges.some(e => e[2] === 'traffic' && by(e[0])?.type === a && by(e[1])?.type === b);
+    };
+    return m.checks.map(([label, rule]) => [ruleOk(rule), label, 'Fix in Design: ' + label + ', then assess again.']);
+  };
   const el = document.createElement('section');
   el.className = 'al-panel academy-labs';
   const node = (k, t, bad = false, status = 'Healthy') => `<div class="lab-resource ${bad?'bad':''}"><img src="${icons[k]||icons.ec2}" alt=""><b>${t}</b><small>${status}</small></div>`;
@@ -122,7 +138,10 @@ window.createAcademyLabs = function({
         d = g.nodes.filter(n => n.type === 'rds');
       body = `<h3>Architecture resilience review</h3><p>Current workspace inventory — these icons represent resources present, not measured health.</p>${network([node('elastic-load-balancing',a.length+' load balancer(s)',!a.length,a.length?'Present':'Missing'),beam(!a.length||!e.length),node('ec2',e.length+' EC2 instances',!e.length,e.length?'Zones: '+esc([...new Set(e.map(n=>n.az||'Unassigned'))].join(', ')):'Missing'),beam(!d.length),node('rds','Database',!d.length,d.length?(g.multi?'Multi-AZ configured':'Single-AZ configured'):'Missing')])}${action('review','Assess current architecture')}${review?`<section class="lab-review" tabindex="-1" role="status"><h3>Design assessment · ${review.filter(r=>r[0]).length}/${review.length} checks passed</h3>${review.map(([ok,title,fix])=>`<div class="lab-finding ${ok?'pass':'fail'}"><b>${ok?'✓':'!'} ${title}</b><p>${ok?'Requirement met in the current diagram.':fix}</p></div>`).join('')}<p>Next: ${review.every(r=>r[0])?'Run traffic and inject an Availability Zone failure in Simulate.':'Open Design, correct the findings and assess again.'}</p><div class="lab-actions">${action('design','Open Design')}${action('simulate','Open Simulate')}</div></section>`:''}`;
     };
-    el.innerHTML = `<div class="al-gold">◈ Virtual Cloud Academy <small>${Object.values(completed).filter(Boolean).length} completed exercises</small></div><div class="academy-lab-nav">${tabs.map(([id,t,k])=>`<button type="button" data-lab="${id}" class="${tab===id?'active':''}"><img src="${icons[k]||icons.ec2}" alt=""><b>${t} Academy</b></button>`).join('')}</div><div class="academy-shared">Shared workspace · ${g.nodes.length} resources · ${g.edges.length} relationships ${h?' · '+h.ok+'/'+h.traffic+' served':''}</div><div class="academy-lab-body"><section class="lab-guide"><b>Your mission</b><p>${guide[tab][0]}</p><b>What to do</b><p>${guide[tab][1]}</p><b>Success criteria</b><p>${guide[tab][2]}</p></section><p class="lab-feedback" role="status">${esc(feedback||'Change a configuration or run an experiment to begin.')}</p>${body}</div>`
+    const gm = typeof getMission === 'function' ? getMission() : null;
+    const mChecks = missionChecks(g, gm);
+    const guideBody = tab === 'architecture' && gm ? `You are reviewing the loaded mission "${gm.title}". Check each requirement against the live diagram below this panel, fix failures in Design, then assess again - then switch to Simulate, run traffic and inject a failure.` : guide[tab][1];
+    el.innerHTML = `<div class="al-gold">◈ Virtual Cloud Academy <small>${Object.values(completed).filter(Boolean).length} completed exercises</small></div><div class="academy-lab-nav">${tabs.map(([id,t,k])=>`<button type="button" data-lab="${id}" class="${tab===id?'active':''}"><img src="${icons[k]||icons.ec2}" alt=""><b>${t} Academy</b></button>`).join('')}</div><div class="academy-shared">Shared workspace · ${g.nodes.length} resources · ${g.edges.length} relationships ${gm&&mChecks?` · Mission: ${esc(gm.title)} · checks ${mChecks.filter(r=>r[0]).length}/${mChecks.length}`:''} ${h?' · '+h.ok+'/'+h.traffic+' served':''}</div><div class="academy-lab-body"><section class="lab-guide"><b>Your mission</b><p>${guide[tab][0]}</p><b>What to do</b><p>${esc(guideBody)}</p><b>Success criteria</b><p>${guide[tab][2]}</p></section><p class="lab-feedback" role="status">${esc(feedback||'Change a configuration or run an experiment to begin.')}</p>${body}</div>`
   }
   el.addEventListener('change', e => {
     let t = e.target;
@@ -200,7 +219,7 @@ window.createAcademyLabs = function({
         onNavigate?.(b.dataset.act);
         return;
       case 'review':
-        review = assess(getGraph());
+        review = missionChecks(getGraph(), typeof getMission === 'function' ? getMission() : null) || assess(getGraph());
         feedback = 'Assessment complete: ' + review.filter(r => r[0]).length + ' of ' + review.length + ' design checks passed.';
         if (review.every(r => r[0])) done('architecture');
         break
