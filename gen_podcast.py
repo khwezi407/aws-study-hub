@@ -1,6 +1,7 @@
 """Generate smooth, single-file podcast audio per episode + timing.
-Free: Microsoft neural voices via edge-tts. Concatenated with the bundled
-ffmpeg (imageio-ffmpeg) so each episode flows as one continuous track.
+Free: Microsoft neural voices via edge-tts (pip install edge-tts imageio-ffmpeg).
+One consistent teacher voice (en-US-AvaNeural) at a slower pace, concatenated
+with the bundled ffmpeg so each episode flows as one continuous track.
 Outputs: podcast-audio/ep{ep}.mp3  and  podcast-timing.js
 Run:  python gen_podcast.py
 """
@@ -14,10 +15,10 @@ LINES = os.path.join(OUT, "_lines")
 DATA = os.path.join(ROOT, "podcast-data.json")
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
-VOICE = {"A": "en-US-AvaNeural", "B": "en-US-AndrewNeural"}  # warm, natural
-RATE = "-12%"  # relaxed, laid-back podcast pace
-PITCH = {"A": "+2Hz", "B": "-2Hz"}
-GAP_MS = 260   # natural breath between spoken lines
+VOICE = {"A": "en-US-AvaNeural", "B": "en-US-AvaNeural"}  # ONE consistent teacher voice (no speaker switching)
+RATE = "-18%"  # slower, clearer pace - friendly for second-language listeners
+PITCH = {"A": "+0Hz", "B": "+0Hz"}
+GAP_MS = 380   # longer natural breath between spoken lines
 PAD_MS = 120   # silence padded around each line so vowels/words never clip
 LEAD_MS = 80   # short lead-in before each line starts
 

@@ -2886,6 +2886,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <!-- Data / logic scripts (moved out of <head> so body paints before heavy JS parses) -->
 <script src="questions.js"></script>
 <script src="external-questions.js"></script>
+<script src="exam-bank.js?v=1"></script>
 <script src="flashcards.js"></script>
 <script src="studyplan.js"></script>
 <script src="mastery-notes.js?v=19"></script>
@@ -2997,6 +2998,7 @@ const _bootHash = (location.hash||'').replace('#','').trim();
 //  MERGE QUESTIONS
 // ═══════════════════════════════════════════════════════════════
 if(window.EXTERNAL_QUESTIONS) window.QUESTIONS=window.QUESTIONS.concat(window.EXTERNAL_QUESTIONS);
+if(window.EXAM_BANK_QUESTIONS) window.QUESTIONS=window.QUESTIONS.concat(window.EXAM_BANK_QUESTIONS);
 window.QUESTIONS=window.QUESTIONS.concat(window.MASTERY_QUESTIONS||[]);
 
 // ═══════════════════════════════════════════════════════════════
@@ -6478,13 +6480,24 @@ function renderStudyRoadmap(){
     </div>
     ${DOMAINS.map(d=>`<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem"><span style="width:200px;flex-shrink:0;font-size:.76rem;font-weight:700;color:${DOMAIN_COLOR[d]}">${d}</span><div class="progress-wrap" style="flex:1;height:8px"><div class="progress-fill" style="width:${Math.round(DOMAIN_WEIGHT[d]*100)}%"></div></div><b style="font-size:.76rem;color:${DOMAIN_COLOR[d]}">${Math.round(DOMAIN_WEIGHT[d]*100)}%</b></div>`).join('')}
     <p style="font-size:.78rem;color:var(--muted);line-height:1.6;margin:.6rem 0">Exam shape: 50 scored questions + 15 unscored, pass at scaled 700/1000, compensatory scoring (you pass overall, not per domain - but weight still tells you where marks live). Tap any task to jump straight to its Study Notes lesson, then confirm with Recall Lab + mixed practice the same day.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.6rem">
-      ${GUIDE.map(g=>{const dc=DOMAIN_COLOR[DOMAINS[g[0]-1]];return `<div style="border:1px solid ${dc}35;border-radius:12px;padding:.65rem .75rem;background:rgba(255,255,255,0.02)">
-        <div style="display:flex;align-items:center;gap:.45rem;margin-bottom:.3rem"><span style="font-size:.66rem;font-weight:900;padding:.12rem .45rem;border-radius:999px;background:${dc}22;color:${dc};border:1px solid ${dc}45">${g[1]}</span><span style="font-size:.8rem;font-weight:800;color:var(--text)">${g[2]}</span></div>
-        <div style="font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:.5rem">${g[3]}</div>
-        <button class="btn btn-secondary btn-sm" onclick="navigate('study-notes');setTimeout(()=>document.getElementById('mn-${g[1]}')?.scrollIntoView({block:'start'}),350)">Study Notes ${g[1]} →</button>
-      </div>`}).join('')}
-    </div>
+    ${[1,2,3,4].map(dn=>{const dc=DOMAIN_COLOR[DOMAINS[dn-1]];const di=['assets/aws-glass-icons/compute/ec2.webp','assets/aws-glass-icons/security/shield.webp','assets/aws-glass-icons/networking/api-gateway.webp','assets/aws-glass-icons/analytics/athena.webp'][dn-1];const tasks=GUIDE.filter(g=>g[0]===dn);const mastered=tasks.filter(g=>typeof mnState!=='undefined'&&(mnState[g[1]]?.streak||0)>=3).length;return `<div style="margin-top:1rem">
+<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem">
+<img src="${di}" alt="" style="width:24px;height:24px;object-fit:contain">
+<span style="font-weight:800;color:${dc}">Domain ${dn}: ${DOMAINS[dn-1]}</span>
+<span class="exp-tag">${Math.round(DOMAIN_WEIGHT[DOMAINS[dn-1]]*100)}% of exam</span>
+<span style="font-size:.72rem;color:var(--muted)">${mastered}/${tasks.length} tasks mastered in Study Notes</span>
+<div class="progress-wrap" style="flex:1;min-width:120px;height:7px"><div class="progress-fill" style="width:${tasks.length?Math.round(mastered/tasks.length*100):0}%"></div></div>
+</div>
+<div style="display:grid;gap:.45rem">
+${tasks.map(g=>{const st=(typeof mnState!=='undefined'?mnState[g[1]]?.streak:0)||0;const status=st>=3?'Mastered':st>0?`Streak ${st}`:'Not started';const sc=st>=3?'var(--ok)':st>0?'var(--gold)':'var(--muted)';return `<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border:1px solid ${dc}30;border-radius:11px;padding:.55rem .7rem;background:rgba(255,255,255,0.02)">
+<span style="font-size:.68rem;font-weight:900;padding:.12rem .45rem;border-radius:999px;background:${dc}22;color:${dc};border:1px solid ${dc}45">${g[1]}</span>
+<div style="flex:1;min-width:190px"><div style="font-size:.82rem;font-weight:800;color:var(--text)">${g[2]}</div><div style="font-size:.72rem;color:var(--muted);line-height:1.45">${g[3]}</div></div>
+<span style="font-size:.68rem;font-weight:800;color:${sc}">${status}</span>
+<button class="btn btn-secondary btn-sm" onclick="navigate('study-notes');setTimeout(()=>document.getElementById('mn-${g[1]}')?.scrollIntoView({block:'start'}),350)">Study Notes ${g[1]} →</button>
+</div>`}).join('')}
+</div>
+</div>`}).join('')}
+
     <div style="font-size:.74rem;color:var(--muted);line-height:1.6;margin-top:.8rem"><strong style="color:var(--gold)">Trap list — out-of-scope names you can eliminate on sight:</strong> ${['Amazon MSK','GameLift','MediaLive','MediaConvert','Keyspaces','Cloud Directory','Network Firewall','FSx for Lustre','AppFabric','DataZone','Personalize','Fraud Detector','Transfer Family','Cloud Map','VPC Lattice'].map(s=>`<span class="exp-tag">${s}</span>`).join('')} <span style="display:block;margin-top:.3rem">If an option names one of these, it is almost certainly a distractor — the guide lists them as out of scope for CLF-C02. Task titles and weights are the exam’s factual structure; explanations on this site are original study material. Verify scope in the official guide (linked from Study Notes).</span></div>
   </div>
 
@@ -7874,7 +7887,7 @@ window.addEventListener('pagehide',()=>{ saveAll(); saveScroll(); });
 <script src="audio-learn.js"></script>
 <script src="podcast-timing.js"></script>
 <script src="podcast-data-local.js"></script>
-<script src="podcast.js"></script>
+<script src="podcast.js?v=2"></script>
 <script src="coach.js"></script>
 <script src="mobile-menu.js"></script>
 <script src="notifications.js"></script>

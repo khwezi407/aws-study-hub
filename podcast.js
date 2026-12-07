@@ -30,6 +30,7 @@
   var player = null;
   var queue = [];          // episode indices queued for "Play all in subtopic"
   var queueLabel = '';
+  var ttsOn = false, ttsTimer = null;   // live neural "Teacher voice" mode
 
   function $(id) { return document.getElementById(id); }
   function timing() { return (window.PODCAST_TIMING) || {}; }
@@ -58,7 +59,7 @@
       '<div class="pod-hero animate-in">' +
       '<div class="pod-hero-eyebrow">🎙️ Audio Academy · Learn by listening</div>' +
       '<h1 class="pod-hero-title">Stories that make AWS <em>stick.</em></h1>' +
-      '<p class="pod-hero-sub">Two hosts. Real analogies. Zero reading required. Press play, put your headphones on, and learn while you clean, commute, or rest. Each episode ends with a quick recall pause — answer out loud to lock it in. Use “▶ Play all” on any sub-topic to listen hands-free without touching the screen.</p>' +
+      '<p class="pod-hero-sub">Story teaching in a warm neural voice. Real analogies. Zero reading required. Press play, put your headphones on, and learn while you clean, commute, or rest. Tap 🎙️ Teacher voice for the clearest live narration at a slower, second-language-friendly pace, with recall pauses to say answers aloud. Use “▶ Play all” on any sub-topic to listen hands-free without touching the screen.</p>' +
       '<div class="pod-hero-pills">' +
       '<span class="pod-pill">🧠 Story + analogy</span>' +
       '<span class="pod-pill">✏️ Recall pauses</span>' +
@@ -86,6 +87,7 @@
       '<button class="pod-ctl pod-ctl-rate" id="pod-rate" title="Speed">1×</button>' +
       '<button class="pod-ctl pod-ctl-auto" id="pod-auto" title="Auto-play next episode">🔁 Auto</button>' +
       '<button class="pod-ctl pod-ctl-eyes" id="pod-eyes" title="Eyes-free mode">🎧 Eyes-free</button>' +
+      '<button class="pod-ctl pod-ctl-tts" id="pod-tts" title="Live natural teacher voice (reads the transcript slowly)">🎙️ Teacher voice</button>' +
       '</div>' +
       '<div class="pod-queue" id="pod-queue" style="display:none"></div>' +
       '</div>';
@@ -165,6 +167,16 @@
     auto.addEventListener('click', function () { autoplayNext = !autoplayNext; auto.classList.toggle('on', autoplayNext); });
     auto.classList.toggle('on', autoplayNext);
     eyes.addEventListener('click', function () { var r = $('pod-root'); if (r) r.classList.toggle('pod-eyesfree'); eyes.classList.toggle('on', r && r.classList.contains('pod-eyesfree')); });
+    var ttsBtn = $('pod-tts');
+    if (ttsBtn) ttsBtn.addEventListener('click', function () {
+      ttsOn = !ttsOn; ttsBtn.classList.toggle('on', ttsOn);
+      if (ttsOn) {
+        if (player) player.pause();
+        ttsSpeakFrom(curLine);
+        try { toast('🎙️ Teacher voice on — clear live voice at a slower pace. Tap again for episode audio.'); } catch (e) { }
+      } else { ttsStop(); updateUI(); }
+    });
+    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = function () { pickVoice(); };
 
     Array.prototype.forEach.call(document.querySelectorAll('.pod-card'), function (c) {
       c.addEventListener('click', function () { queue = []; renderQueue(); loadEp(+c.dataset.ep, true); });
@@ -271,7 +283,55 @@
     renderQueue();
   }
 
+  function pickVoice() {
+    try {
+      if (!window.speechSynthesis) return null;
+      var vs = speechSynthesis.getVoices();
+      if (!vs.length) return null;
+      function score(v) {
+        var n = (v.name || '').toLowerCase(), s = 0;
+        if (/ava|aria|emma|jenny|samantha|zira|serena|fiona/.test(n)) s += 30;
+        if (/natural|neural|google us english/.test(n)) s += 20;
+        if (/microsoft/.test(n)) s += 10;
+        if (v.lang && v.lang.toLowerCase().indexOf('en-us') === 0) s += 8; else if (v.lang && v.lang.toLowerCase().indexOf('en') === 0) s += 4;
+        if (/david|mark|guy/.test(n)) s -= 5;
+        return s;
+      }
+      vs.sort(function (a, b) { return score(b) - score(a); });
+      return vs[0];
+    } catch (e) { return null; }
+  }
+  function ttsSpeakFrom(i) {
+    if (!ttsOn) return;
+    try { speechSynthesis.cancel(); } catch (e) { }
+    clearTimeout(ttsTimer);
+    var ep = EPISODES[cur];
+    if (i >= ep.lines.length) { playing = false; updateUI(); return; }
+    curLine = i; updateUI(); highlight();
+    var l = ep.lines[i];
+    if (l.w === 'pause') {
+      playing = true; updateUI();
+      ttsTimer = setTimeout(function () { if (ttsOn) ttsSpeakFrom(i + 1); }, 6000);
+      return;
+    }
+    var u = new SpeechSynthesisUtterance(l.t);
+    var v = pickVoice(); if (v) u.voice = v;
+    u.lang = (v && v.lang) || 'en-US';
+    u.rate = Math.max(0.7, Math.min(1.15, (RATES[rateIdx] || 1) * 0.92));
+    u.pitch = 1;
+    u.onend = function () { if (ttsOn) ttsSpeakFrom(i + 1); };
+    u.onerror = function () { if (ttsOn) ttsSpeakFrom(i + 1); };
+    playing = true; updateUI();
+    try { speechSynthesis.speak(u); } catch (e) { playing = false; updateUI(); }
+  }
+  function ttsStop() {
+    clearTimeout(ttsTimer);
+    try { speechSynthesis.cancel(); } catch (e) { }
+    playing = false;
+  }
+
   function toggle() {
+    if (ttsOn) { if (playing) { ttsStop(); updateUI(); } else { ttsSpeakFrom(curLine); } return; }
     var p = getPlayer();
     if (!p.src) p.src = 'podcast-audio/ep' + cur + '.mp3';
     if (playing) { p.pause(); }
@@ -283,9 +343,10 @@
     curLine = i; var p = getPlayer();
     try { p.currentTime = st[i] || 0; } catch (e) { }
     saveState({ ep: cur, line: i }); updateUI();
+    if (ttsOn) { ttsSpeakFrom(i); return; }
     if (playing) p.play();
   }
-  function stopAll() { var p = getPlayer(); p.pause(); try { p.currentTime = 0; } catch (e) { } curLine = 0; updateUI(); saveState({ ep: cur, line: 0 }); }
+  function stopAll() { if (ttsOn) ttsStop(); var p = getPlayer(); p.pause(); try { p.currentTime = 0; } catch (e) { } curLine = 0; updateUI(); saveState({ ep: cur, line: 0 }); }
   function loadEp(i, autoplay) {
     if (i < 0 || i >= EPISODES.length) return;
     var p = getPlayer(); p.pause();
