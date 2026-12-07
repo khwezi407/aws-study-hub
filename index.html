@@ -3603,10 +3603,47 @@ function renderHome(){
       <button class="theme-btn${appTheme==='mono'?' active':''}" onclick="switchTheme('mono')" title="Graphite">⚪</button>
     </div>
   </div>`;
+  /* Mentor next-step card: one obvious action based on real progress,
+     same glass/gold card + button styles as the rest of Home/Roadmap. */
+  let weakestDomain=null, weakestAcc=null;
+  DOMAINS.forEach(d=>{const a=domainAccuracy(d); if(a!==null&&(weakestAcc===null||a<weakestAcc)){weakestDomain=d;weakestAcc=a;}});
+  let nextText='', nextPrimary='', nextExtra='';
+  if(totalAttempted===0){
+    nextText='New here, or have not studied most notes yet? <strong>Do not read everything first.</strong> Diagnose (15 mixed questions, notes closed), then the Roadmap tells you exactly what to open next.';
+    nextPrimary=`<button class="btn btn-primary btn-sm" onclick="startPractice('mixed','',15)">▶ Start 15Q diagnostic</button>`;
+    nextExtra=`<button class="btn btn-secondary btn-sm" onclick="startPractice('mixed','',5)">Only 5 min? 5Q check</button>`;
+  } else if(due>0){
+    nextText=`<strong>${due} question${due===1?' is':'s are'} due for spaced review today.</strong> That short review is today memory workout - do it first, then today Roadmap mission. Spaced reviews are how facts actually stick.` + (weakestDomain?` Weakest domain so far: <strong>${weakestDomain} (${weakestAcc}%)</strong>.`:'');
+    nextPrimary=`<button class="btn btn-primary btn-sm" onclick="navigate('review')">🔁 Review ${due} due now</button>`;
+    nextExtra=`<button class="btn btn-secondary btn-sm" onclick="navigate('flashcards')">🃏 Due flashcards</button>`;
+  } else {
+    nextText='Nothing due today. Do <strong>today Roadmap mission</strong>: short test → Learn/Notes for only that topic → mixed questions → stop.' + (weakestDomain?` Weakest domain so far: <strong>${weakestDomain} (${weakestAcc}%)</strong> - extra reps go there.`:'');
+    nextPrimary=`<button class="btn btn-primary btn-sm" onclick="navigate('roadmap')">🗓️ Today Roadmap mission</button>`;
+    nextExtra=`<button class="btn btn-secondary btn-sm" onclick="startPractice('mixed','',15)">🔀 Mixed 15Q</button>`;
+  }
+  const todayHTML=`
+  <div class="glass-card gold-card animate-in" style="margin-bottom:1rem">
+    <div class="card-header">
+      <div class="card-header-left"><span class="card-header-icon">🎓</span><div><div class="card-header-title">Mentor: your one next step</div><div class="card-header-sub">${days} day${days===1?'':'s'} to exam (${examDateLabel(true)}) · ~45 min max · then stop</div></div></div>
+    </div>
+    <p style="font-size:.82rem;line-height:1.6;margin-bottom:.7rem">${nextText}</p>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem">
+      ${nextPrimary}
+      <button class="btn btn-secondary btn-sm" onclick="navigate('roadmap')">🗓️ Roadmap</button>
+      ${nextExtra}
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem;margin-bottom:.55rem">
+      <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:.55rem .65rem;border:1px solid rgba(255,255,255,0.06);font-size:.72rem;color:var(--muted);line-height:1.5"><strong style="color:var(--text)">🧠 Test before reading</strong><br>Answer first, explanation after. Struggling to recall is what makes memory stick.</div>
+      <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:.55rem .65rem;border:1px solid rgba(255,255,255,0.06);font-size:.72rem;color:var(--muted);line-height:1.5"><strong style="color:var(--text)">🔁 Spaced due reviews</strong><br>Short reviews spread over days beat one long re-read. Due queue = today list.</div>
+      <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:.55rem .65rem;border:1px solid rgba(255,255,255,0.06);font-size:.72rem;color:var(--muted);line-height:1.5"><strong style="color:var(--text)">🔀 Mix topics</strong><br>Mixed questions train exam judgement: choosing the right service, not just knowing it.</div>
+      <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:.55rem .65rem;border:1px solid rgba(255,255,255,0.06);font-size:.72rem;color:var(--muted);line-height:1.5"><strong style="color:var(--text)">🗣️ Teach it aloud</strong><br>Explain one trap out loud without looking. If you cannot say it, you do not own it yet.</div>
+    </div>
+    <div style="font-size:.74rem;color:var(--muted);line-height:1.6"><strong style="color:var(--gold)">Lazy rule:</strong> only have 20 minutes? Do the gold button above only - today still counts. Missed yesterday? No catch-up debt: just do today step. Consistency for 10 days beats one heroic day.</div>
+  </div>`;
   const body = homeLayout==='command'
     ? renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domainsPracticed,score)
     : renderHomeClassic(days,due,overall,mockCount,totalAttempted,domainsPracticed,score);
-  return toggleHTML+body+renderMasteryHomeCard();
+  return toggleHTML+todayHTML+body+renderMasteryHomeCard();
 }
 
 function renderHomeRecBanner(days, score, domainsPracticed){
