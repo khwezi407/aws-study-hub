@@ -6261,133 +6261,119 @@ function renderRecommendation(){
 
 function renderStudyRoadmap(){
   if(!window.STUDY_PLAN){return `<div class="section-header"><h1>🗓️ Study Roadmap</h1></div><div class="glass-card"><p class="muted">Study plan not loaded. Make sure studyplan.js is in the folder.</p></div>`;}
-  const plan=window.STUDY_PLAN;
-  const view=planView();
-  const today=view.today;
-  const todayPlan=getTodayPlan();
-  const phase=getCurrentPhase();
-  const daysToExam=daysLeft();
-
+  const plan=window.STUDY_PLAN, dl=daysLeft(), exam=examISO();
+  const todayIdx=(dl>=1&&dl<=10)?(10-dl):-1;
+  const todayNum=todayIdx>=0?todayIdx+1:1;
+  const mDate=i=>new Date(isoAdd(exam,-10+i)+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const banner = dl===0
+    ? `Exam day is today (${examDateLabel()}). Skip straight to the Day 10 taper below - light recall only, then go.`
+    : (todayIdx>=0
+      ? `Your exam (${examDateLabel()}) is in ${dl} day${dl===1?'':'s'}, so today is Day ${todayIdx+1} of your 10-day finish line. Change the date in Settings and this roadmap re-anchors itself.`
+      : `Your exam (${examDateLabel()}) is in ${dl} days. Until ${mDate(0)}, build foundations calmly: one Learn topic + 10 practice questions + due flashcards per study day. The 10-day finish line below is already dated for your exam - Day 1 starts ${mDate(0)}.`);
+  /* Mentor missions: original wording, whole-app (not just Notes/Recall Lab),
+     ~45 min/day max. Dates are derived from the learner's Settings exam date. */
+  const M=[
+   {t:"Start here: diagnose, do not read yet",time:"45 min",steps:["15 min - Mixed 15-question diagnostic in Practice. No notes open. Wrong answers are the point today.","5 min - Open Progress and name your weakest domain. That domain jumps the queue all week.","15 min - Skim the Learn hub topic list for that domain only. Do not try to read everything.","10 min - Write your top 3 confusions. That list is your starting point for tomorrow."],acts:[["▶ 15Q mixed diagnostic","startPractice('mixed','',15)",1],["Weakest domain → Progress","navigate('progress')",0],["Tour the Learn hub","navigate('learn')",0]],done:"You can name your weakest domain + 3 confusions.",min:"Short on time (20 min): 10-question diagnostic + Progress only."},
+   {t:"Cloud foundations",time:"40 min",steps:["Learn hub: Cloud Concepts topics (cloud value, Well-Architected, migration, economics) - 15 min.","Study Notes 1.1-1.4: answer Recall first, only then open each explanation.","Practice: 10 Cloud Concepts questions. Read the rationale for every miss."],acts:[["Learn hub","navigate('learn')",1],["Study Notes 1.1-1.4","navigate('study-notes')",0],["Practice 10 Cloud Qs","startPractice('domain','Cloud Concepts',10)",0]],done:"Explain CAPEX to OPEX and all 6 pillars aloud.",min:"20-min version: Recall Lab Cloud queue + 10 practice questions."},
+   {t:"Security: identity and shared responsibility",time:"45 min",steps:["Study Notes 2.1 + 2.3: say OF the cloud vs IN the cloud in one sentence each.","Recall Lab: work the IAM queue - try to answer before opening each explanation.","Practice: 10 Security questions on identity and access."],acts:[["Study Notes 2.1 + 2.3","navigate('study-notes')",1],["Recall Lab: IAM queue","navigate('academy');setTimeout(()=>piGo(2,'IAM',0),80)",0],["Practice 10 Security Qs","startPractice('domain','Security and Compliance',10)",0]],done:"EC2 permissions question answered instantly: a role, not keys.",min:"20-min version: IAM recall queue only."},
+   {t:"Security: detective and governance triggers",time:"45 min",steps:["Terminology Gym: learn one trigger phrase per detective/governance service.","Study Notes 2.2 + 2.4: CloudTrail vs CloudWatch vs Config, then the security toolbox.","Recall Lab: CloudTrail queue, then let the 25-minute timer - not completeness - decide when you stop."],acts:[["Terminology Gym","navigate('terminology')",1],["Study Notes 2.2 + 2.4","navigate('study-notes')",0],["Recall Lab: CloudTrail","navigate('academy');setTimeout(()=>piGo(0,'CloudTrail',0),80)",0]],done:"Who deleted it (Trail) vs what changed (Config) vs how it performed (Watch) - never mixed again.",min:"20-min version: Terminology Gym + 5 detective-service questions."},
+   {t:"Technology: compute and storage choices",time:"45 min",steps:["Learn hub: compute and storage topics - match every service to a job, not a definition.","Study Notes 3.3 + 3.6: compute/containers and S3 vs EBS vs EFS side by side.","Flashcards for due cards, then 10 Technology questions."],acts:[["Learn hub","navigate('learn')",1],["Flashcards","navigate('flashcards')",0],["Practice 10 Tech Qs","startPractice('domain','Cloud Technology and Services',10)",0]],done:"Given a workload, pick EC2/Lambda/container and S3/EBS/EFS with a reason.",min:"20-min version: due flashcards + 10 questions."},
+   {t:"Technology: data, network and trap pairs",time:"45 min",steps:["Learn hub: databases, networking and integration topics.","Study Notes 3.4 + 3.5 + 3.8: data stores, VPC basics, queue vs topic vs event routing.","Recall Lab Technology queue - timebox 25 min. Unfinished is fine."],acts:[["Learn hub","navigate('learn')",1],["Study Notes 3.4-3.8","navigate('study-notes')",0],["Recall Lab","navigate('academy')",0]],done:"Security group vs network ACL, and SQS vs SNS, in one line each.",min:"20-min version: Study Notes 3.5 networking traps only."},
+   {t:"Billing, pricing and support",time:"40 min",steps:["Study Notes 4.1-4.3: pricing models, cost tools and support plans.","Recall Lab Billing queue + one scan of the Cram Sheet numbers list.","Practice: 10 Billing questions. Write each pricing trap in one line."],acts:[["Recall Lab: Billing queue","navigate('academy');setTimeout(()=>piGo(4,'',0),80)",1],["Cram Sheet numbers","navigate('cram')",0],["Practice 10 Billing Qs","startPractice('domain','Billing, Pricing and Support',10)",0]],done:"Spot vs Reserved vs Savings Plans chosen by how steady the workload is.",min:"20-min version: Billing recall queue only."},
+   {t:"Repair day: only your leaks",time:"45 min",steps:["Progress: pick your weakest domain from diagnostic + practice results so far.","Due review set in Practice, then clear only due items in the Review queue.","Mastery Path: do today block only. Stop when the block ends - repair beats new content today."],acts:[["Due review set","startPractice('due','',15)",1],["Review queue","navigate('review')",0],["Mastery Path today","navigate('mastery')",0]],done:"Top 2 leak patterns written down with their trigger answers.",min:"20-min version: due review set only."},
+   {t:"Mock rehearsal",time:"one sitting",steps:["Exam Mode: one timed mock - full 65 questions if you can, a 20-question timed set if not.","Review only the wrong answers. For each: trigger → correct service → why the trap option was wrong.","No new topics today. Remaining gaps go on tomorrow short skim list."],acts:[["Exam Mode mock","navigate('mock')",1],["20Q timed instead","startPractice('mixed','',20)",0]],done:"You know which domain and trap types cost you marks.",min:"20-min version: 20-question timed set + review misses only."},
+   {t:"Taper: stop early on purpose",time:"20 min",steps:["Review queue (due only) + due flashcards. Stop after 20 min even if cards remain.","Cram Sheet: scan the trigger table and numbers list once, out loud.","Pack exam ID/details, read the night-before list below, then stop. Sleep is study today."],acts:[["Due review taper","navigate('review')",1],["Flashcards","navigate('flashcards')",0],["Cram Sheet triggers","navigate('cram')",0]],done:"Top 5 traps explained aloud without looking.",min:"That is already the minimum version - keep it light."}
+  ];
   return `
   <div class="section-header">
     <h1>🗓️ ${displayName().split(' ')[0]}'s Study Roadmap</h1>
     <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
       <span style="padding:.3rem .75rem;border-radius:999px;background:rgba(255,153,0,0.15);border:1px solid rgba(255,153,0,0.3);font-size:.75rem;font-weight:800;color:var(--gold)">📅 Exam: ${examDateLabel()}</span>
-      <span style="padding:.3rem .75rem;border-radius:999px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);font-size:.75rem;font-weight:800;color:var(--red)">⏰ ${daysToExam} days left</span>
-      <span style="padding:.3rem .75rem;border-radius:999px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);font-size:.75rem;font-weight:800;color:var(--green)">🎯 Target: 90%+</span>
+      <span style="padding:.3rem .75rem;border-radius:999px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);font-size:.75rem;font-weight:800;color:var(--red)">⏰ ${dl} day${dl===1?'':'s'} left</span>
+      <span style="padding:.3rem .75rem;border-radius:999px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);font-size:.75rem;font-weight:800;color:var(--green)">🎯 45 min/day · test-first</span>
     </div>
   </div>
 
-  <!-- EXAM DAY TIPS -->
   <div class="glass-card gold-card animate-in" style="margin-bottom:1rem">
     <div class="card-header">
-      <div class="card-header-left"><span class="card-header-icon">💡</span><div class="card-header-title">Exam Day Tips — Read These the Night Before</div></div>
+      <div class="card-header-left"><span class="card-header-icon">🎓</span><div><div class="card-header-title">Mentor: start here today</div><div class="card-header-sub">${banner}</div></div></div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem">
-      ${plan.examDayTips.map((tip,i)=>`
-      <div style="display:flex;align-items:flex-start;gap:.5rem;padding:.5rem .6rem;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06)">
-        <span style="color:var(--gold);font-weight:900;font-size:.8rem;flex-shrink:0">${i+1}.</span>
-        <span style="font-size:.78rem;color:var(--text);line-height:1.5">${tip}</span>
-      </div>`).join('')}
+    <p style="font-size:.82rem;line-height:1.6;margin-bottom:.8rem"><strong>Not studied most notes yet? Good - do not start reading cover to cover.</strong> For every topic your order is: <strong>test first (find the leak) → Learn/Study Notes (fix only that leak) → test again</strong>. Notes are a reference shelf, not homework. Practice and Progress tell you what to open; the missions below tell you when.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin-bottom:.8rem">
+      <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:.7rem;border:1px solid rgba(255,255,255,0.07)">
+        <div style="font-size:.72rem;font-weight:800;color:var(--gold);margin-bottom:.3rem">STEP 1 · 15 min</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:.3rem;color:var(--text)">Diagnose before you study</div>
+        <div style="font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:.5rem">15 mixed questions, notes closed. Wrong answers choose your next 10 days.</div>
+        <button class="btn btn-primary btn-sm" onclick="startPractice('mixed','',15)">▶ Start diagnostic</button>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:.7rem;border:1px solid rgba(255,255,255,0.07)">
+        <div style="font-size:.72rem;font-weight:800;color:#3BA8FF;margin-bottom:.3rem">STEP 2 · 5 min</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:.3rem;color:var(--text)">Name your weakest domain</div>
+        <div style="font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:.5rem">Open Progress. The lowest domain gets extra missions this week.</div>
+        <button class="btn btn-secondary btn-sm" onclick="navigate('progress')">Open Progress</button>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:12px;padding:.7rem;border:1px solid rgba(255,255,255,0.07)">
+        <div style="font-size:.72rem;font-weight:800;color:#10C995;margin-bottom:.3rem">STEP 3 · rest of today</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:.3rem;color:var(--text)">Do today mission, then stop</div>
+        <div style="font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:.5rem">One mission per day, ~45 minutes. Miss a day? Do the next mission - never double up.</div>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('roadmap-day-${todayNum}')?.scrollIntoView({block:'start',behavior:'smooth'})">Jump to today ↓</button>
+      </div>
     </div>
+    <div style="font-size:.74rem;color:var(--muted);line-height:1.6">Already studied some topics? Skip Step 1 if you did a practice set this week - go straight to today mission below and repair your due queue. Everyone else (any exam date, set in Settings) uses this same roadmap: the dates re-anchor automatically.</div>
   </div>
 
-  <!-- PHASES -->
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-bottom:1rem">
-    ${view.phases.map(p=>{
-      const isActive=today>=p.startDate&&today<=p.endDate;
-      const isPast=today>p.endDate;
-      return `<div class="glass-card" style="border-color:${p.color}${isActive?'60':'25'};${isActive?`box-shadow:0 0 24px ${p.color}30`:''}">
-        ${isActive?`<div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:${p.color};margin-bottom:.4rem">● YOU ARE HERE</div>`:''}
-        <div style="font-size:1.5rem;margin-bottom:.3rem">${p.emoji}</div>
-        <div style="font-size:.85rem;font-weight:800;color:var(--text);margin-bottom:.2rem">${p.label}</div>
-        <div style="font-size:.7rem;color:${p.color};font-weight:700;margin-bottom:.4rem">${p.dateRange}</div>
-        <div style="font-size:.75rem;color:var(--muted);line-height:1.5;margin-bottom:.5rem">${p.description}</div>
-        <div style="font-size:.7rem;color:var(--text);background:rgba(255,255,255,0.04);border-radius:8px;padding:.4rem .6rem;border-left:2px solid ${p.color}">💡 ${p.tip}</div>
-      </div>`;
-    }).join('')}
-  </div>
-
-  <!-- 9-DAY INTENSIVE PLAN -->
   <div class="glass-card gold-card animate-in" style="margin-bottom:1rem">
     <div class="card-header">
-      <div class="card-header-left"><span class="card-header-icon">🔥</span><div><div class="card-header-title">9-Day Intensive Plan — ${new Date(view.start+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})} to ${new Date(view.days[8].date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div><div class="card-header-sub">Your golden window. Full focus every day.</div></div></div>
+      <div class="card-header-left"><span class="card-header-icon">🔥</span><div><div class="card-header-title">10-Day Mentor Plan — ${mDate(0)} to ${mDate(9)}</div><div class="card-header-sub">Whole app, one mission a day. Each day ends with a done-when check and a 20-minute lazy fallback.</div></div></div>
     </div>
-    ${view.days.map(d=>{
-      const isToday=d.date===today;
-      const isPast=today>d.date;
-      // Domain mapping per day
-      const dayDomainMap=['Cloud Concepts','Security and Compliance','Security and Compliance','Security and Compliance','Cloud Technology and Services','Cloud Technology and Services','Billing, Pricing and Support','Cloud Technology and Services'];
-      const dayDomain=dayDomainMap[Math.min(d.day-1,dayDomainMap.length-1)];
-      const dayDomainColor={'Cloud Concepts':'#3BA8FF','Security and Compliance':'#FFB020','Cloud Technology and Services':'#10C995','Billing, Pricing and Support':'#E9A92F'}[dayDomain]||d.color;
-      const isMockDay=d.day===8;
+    ${M.map((m,i)=>{
+      const isToday=i===todayIdx, isPast=todayIdx>i;
       return `
-      <div id="roadmap-day-${d.day}" style="border:1px solid ${isToday?d.color+'60':'rgba(255,255,255,0.07)'};border-radius:14px;padding:.85rem 1rem;margin-bottom:.6rem;background:${isToday?`rgba(255,153,0,0.06)`:'rgba(255,255,255,0.02)'};${isToday?`box-shadow:0 0 16px ${d.color}20`:''}">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;flex-wrap:wrap;gap:.4rem">
+      <div id="roadmap-day-${i+1}" style="border:1px solid ${isToday?'rgba(255,153,0,0.5)':'rgba(255,255,255,0.07)'};border-radius:14px;padding:.85rem 1rem;margin-bottom:.6rem;background:${isToday?'rgba(255,153,0,0.06)':'rgba(255,255,255,0.02)'};${isToday?'box-shadow:0 0 16px rgba(255,153,0,0.15)':''}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;flex-wrap:wrap;gap:.4rem">
           <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
-            <span style="font-size:1.1rem">${d.emoji}</span>
-            <span style="font-weight:800;font-size:.88rem;color:${isToday?d.color:'var(--text)'}">${d.label}</span>
-            <span style="padding:.12rem .5rem;border-radius:999px;font-size:.62rem;font-weight:800;background:${d.color}20;color:${d.color};border:1px solid ${d.color}40">${d.theme}</span>
+            <span style="font-weight:800;font-size:.88rem;color:${isToday?'var(--gold)':'var(--text)'}">Day ${i+1} · ${m.t}</span>
+            <span style="padding:.12rem .5rem;border-radius:999px;font-size:.62rem;font-weight:800;background:rgba(255,255,255,0.08);color:var(--muted);border:1px solid rgba(255,255,255,0.12)">${m.time}</span>
             ${isToday?`<span style="padding:.12rem .5rem;border-radius:999px;font-size:.62rem;font-weight:800;background:rgba(255,153,0,0.2);color:var(--gold);border:1px solid rgba(255,153,0,0.4)">● TODAY</span>`:''}
-            ${isPast&&!isToday?`<span style="font-size:.7rem;color:var(--ok)">✓ Done</span>`:''}
+            ${isPast?`<span style="font-size:.7rem;color:var(--ok)">earlier mission</span>`:''}
           </div>
-          <div style="font-size:.72rem;color:var(--muted)">${d.focus}</div>
+          <div style="font-size:.72rem;color:var(--muted)">${mDate(i)}</div>
         </div>
-
-        ${isToday?`
-        <!-- TODAY: Full 3-block layout -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;margin-bottom:.75rem">
-          ${[d.morning,d.afternoon,d.evening].map((s,i)=>`
-          <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:.65rem;border:1px solid rgba(255,255,255,0.07)">
-            <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.07em;color:${['#FFB020','#3BA8FF','#8B5CF6'][i]};font-weight:800;margin-bottom:.3rem">${['🌅 Morning','☀️ Afternoon','🌙 Evening'][i]} · ${s.duration}</div>
-            <div style="font-size:.78rem;font-weight:700;margin-bottom:.35rem;color:var(--text)">${s.title}</div>
-            ${s.tasks.map(t=>`<div style="font-size:.66rem;color:var(--muted);padding:.1rem 0;border-bottom:1px solid rgba(255,255,255,0.04);line-height:1.5">• ${t}</div>`).join('')}
-          </div>`).join('')}
+        ${m.steps.map(s=>`<div style="font-size:.76rem;color:var(--muted);padding:.12rem 0;line-height:1.55">• ${s}</div>`).join('')}
+        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.55rem">
+          ${m.acts.map(a=>`<button class="btn ${a[2]?'btn-primary':'btn-secondary'} btn-sm" onclick="${a[1]}">${a[0]}</button>`).join('')}
         </div>
-        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.6rem .7rem;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06)">
-          <span style="font-size:.74rem;font-weight:800;color:var(--gold);flex:1">🎯 ${d.target}</span>
-          <button class="btn btn-primary btn-sm" onclick="navigate('weekly-flashcards');window._startDeck=${d.weekFlashcards-1}">🃏 Week ${d.weekFlashcards} Flashcards</button>
-          ${isMockDay
-            ?`<button class="btn btn-primary btn-sm" onclick="navigate('mock')" style="background:linear-gradient(135deg,rgba(176,138,255,0.9),rgba(128,85,245,0.9))">🎯 Start Mock Exam →</button>`
-            :`<button class="btn btn-secondary btn-sm" onclick="startPractice('domain','${dayDomain}',20)" style="border-color:${dayDomainColor}40;color:${dayDomainColor}">⚡ Practice 20 Qs</button>`}
-        </div>`:`
-
-        <!-- OTHER DAYS: Compact with sessions + practice CTA -->
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem">
-          ${[d.morning,d.afternoon,d.evening].map((s,i)=>`
-          <div style="flex:1;min-width:130px;background:rgba(255,255,255,0.03);border-radius:8px;padding:.5rem .6rem;border:1px solid rgba(255,255,255,0.05)">
-            <div style="font-size:.55rem;text-transform:uppercase;letter-spacing:.06em;color:${['#FFB020','#3BA8FF','#8B5CF6'][i]};font-weight:800;margin-bottom:.2rem">${['🌅','☀️','🌙'][i]} ${s.duration}</div>
-            <div style="font-size:.7rem;font-weight:700;color:var(--muted)">${s.title}</div>
-          </div>`).join('')}
-        </div>
-        <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
-          <span style="font-size:.7rem;color:var(--muted);flex:1">🎯 ${d.target}</span>
-          <button class="btn btn-secondary btn-sm" onclick="navigate('weekly-flashcards');window._startDeck=${d.weekFlashcards-1}" style="font-size:.64rem;padding:.25rem .6rem">🃏 W${d.weekFlashcards}</button>
-          ${isMockDay
-            ?`<button class="btn btn-secondary btn-sm" onclick="navigate('mock')" style="font-size:.64rem;padding:.25rem .6rem;border-color:rgba(176,138,255,0.3);color:var(--purple2)">🎯 Mock Exam</button>`
-            :`<button class="btn btn-secondary btn-sm" onclick="startPractice('domain','${dayDomain}',10)" style="font-size:.64rem;padding:.25rem .6rem;border-color:${dayDomainColor}30;color:${dayDomainColor}">⚡ Practice Qs</button>`}
-        </div>`}
+        <div style="font-size:.74rem;margin-top:.55rem;color:var(--text)"><strong style="color:var(--gold)">Done when:</strong> ${m.done}</div>
+        <div style="font-size:.7rem;margin-top:.15rem;color:var(--muted)"><strong>Lazy fallback:</strong> ${m.min}</div>
       </div>`;
     }).join('')}
   </div>
 
-  <!-- FINAL 24 HOURS -->
   <div class="glass-card blue-card animate-in" style="margin-bottom:1rem">
     <div class="card-header">
-      <div class="card-header-left"><span class="card-header-icon">🌙</span><div><div class="card-header-title">Final 24 Hours — ${examDateLabel(true)}</div><div class="card-header-sub">Taper, don't cram. Memory consolidates in sleep.</div></div></div>
+      <div class="card-header-left"><span class="card-header-icon">🌙</span><div><div class="card-header-title">Final 24 Hours — ${examDateLabel(true)}</div><div class="card-header-sub">Taper, do not cram. Memory consolidates in sleep.</div></div></div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem">
       ${[
         ['☀️','Morning before','20 min: read the Cram Sheet trigger table only. No new topics.'],
         ['🌤️','Afternoon before','Clear the due-review queue. Stop after 30 minutes.'],
-        ['🌙','Night before','Pack ID + exam details. Read the 10 exam-day tips. Sleep 8 hours.'],
+        ['🌙','Night before','Pack ID + exam details. Read the exam-day tips below. Sleep 8 hours.'],
         ['🚀','Exam morning','Light breakfast. Skim the numbers list once. Arrive 30 min early.']
       ].map(([i,t,d])=>`<div style="padding:.6rem .75rem;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07)">
         <div style="font-size:.7rem;font-weight:800;color:var(--blue2);margin-bottom:.25rem">${i} ${t}</div>
         <div style="font-size:.72rem;color:var(--muted);line-height:1.5">${d}</div>
       </div>`).join('')}
     </div>
-  </div>`;
+  </div>
+
+  ${plan.examDayTips?`<div class="glass-card animate-in" style="margin-bottom:1rem">
+    <div class="card-header">
+      <div class="card-header-left"><span class="card-header-icon">💡</span><div class="card-header-title">Exam Day Tips</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem">
+      ${plan.examDayTips.map((tip,i)=>`<div style="display:flex;align-items:flex-start;gap:.5rem;padding:.5rem .6rem;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.06)"><span style="color:var(--gold);font-weight:900;font-size:.8rem;flex-shrink:0">${i+1}.</span><span style="font-size:.78rem;color:var(--text);line-height:1.5">${tip}</span></div>`).join('')}
+    </div>
+  </div>`:''}`;
 }
 
 // ═══════════════════════════════════════════════════════════════
