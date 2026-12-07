@@ -545,14 +545,26 @@
     if (!revealObserver) {
       revealObserver = new IntersectionObserver(entries => {
         entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('revealed'); revealObserver.unobserve(en.target); } });
-      }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
     }
     const main = document.getElementById('main-content');
     if (!main) return;
     Array.from(main.children).forEach(el => {
       if (el.classList.contains('animate-in') || el.classList.contains('mt-card')) return;
+      // Long-form pages (Study Notes, Academy Recall Lab) render as a single
+      // .mn-wrap many times taller than the viewport. Such a wrapper can never
+      // reach even a 5% intersection ratio, so hiding it blanks the whole page.
+      // Page wrappers are containers, not reveal cards — never hide them.
+      if (el.classList.contains('mn-wrap')) return;
+      if (el.offsetHeight > window.innerHeight * 1.5) return;
       if (el.classList.contains('reveal-on-scroll')) return;
-      if (el.offsetHeight > 40) { el.classList.add('reveal-on-scroll'); revealObserver.observe(el); }
+      if (el.offsetHeight > 40) {
+        el.classList.add('reveal-on-scroll');
+        // Reveal straight away if already on screen; don't rely solely on callback timing.
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) { el.classList.add('revealed'); return; }
+        revealObserver.observe(el);
+      }
     });
   }
 

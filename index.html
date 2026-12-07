@@ -2654,6 +2654,9 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 /* ── SCROLL REVEAL ───────────────────────── */
 .reveal-on-scroll{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.4,0,.2,1)}
 .reveal-on-scroll.revealed{opacity:1;transform:none}
+/* Safeguard: long-form Study Notes / Academy Recall Lab wrappers are far taller
+   than the viewport and must never be left hidden by scroll-reveal */
+.mn-wrap.reveal-on-scroll{opacity:1!important;transform:none!important}
 
 /* ── MOCK REVIEW OPTION EXPLANATIONS ─────── */
 .rv-options{display:flex;flex-direction:column;gap:.3rem;margin:.5rem 0 .2rem}
