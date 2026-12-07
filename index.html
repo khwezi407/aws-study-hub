@@ -3252,6 +3252,7 @@ let homeLayout=load('clf_home_layout','classic');
 let appTheme=load('clf_theme','default');
 let galaxyProgress=load('clf_galaxy_progress',{});
 let userName=load('clf_username','');
+if(!userName){ try{ userName=localStorage.getItem('clf_username')||''; }catch(e){} }
 let userAvatar=load('clf_avatar','🚀');
 // Forward-declare mastery state here so renderHome() can access it
 // before the full 90-day mastery section is defined later in this script.
@@ -3425,13 +3426,15 @@ function navBack(){ if(navIdx>0){ navIdx--; navigate(navStack[navIdx], true); } 
 function navForward(){ if(navIdx<navStack.length-1){ navIdx++; navigate(navStack[navIdx], true); } }
 
 function navigate(tab, fromHist){
+  const prevTab=currentTab;
   currentTab=tab;
   if(!fromHist){
     if(navStack[navIdx]!==tab){ navStack=navStack.slice(0,navIdx+1); navStack.push(tab); navIdx=navStack.length-1; }
   }
   updateNavButtons();
-  // Persist current page in URL hash so reload returns here
+  // Persist current page (hash + storage) so reload/refresh returns here
   try{ location.hash = tab; }catch(e){}
+  try{ save('clf_last_tab',tab); if(!fromHist && prevTab && prevTab!==tab){ save('clf_quiz_snapshot',null); save('clf_mock_snapshot',null); } }catch(e){}
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   const el=document.getElementById('main-content');
   if(!el){return;}
@@ -5420,8 +5423,42 @@ function startPractice(mode,domain,count){
   if(!qs||!qs.length){toast('No questions available.','err');return;}
   runQuiz(qs,'practice',onPracticeComplete);
 }
+function saveQuizSnapshot(){
+  try{
+    if(!quizState||!quizState.questions||!quizState.questions.length||quizState.idx>=quizState.questions.length){ save('clf_quiz_snapshot',null); return; }
+    save('clf_quiz_snapshot',{kind:'quiz',mode:quizState.mode||'practice',ids:quizState.questions.map(q=>q.id),idx:quizState.idx,results:quizState.results||[]});
+  }catch(e){}
+}
+function saveMockSnapshot(){
+  try{
+    if(!mockState||mockState.finished||!mockState.questions||!mockState.questions.length){ save('clf_mock_snapshot',null); return; }
+    save('clf_mock_snapshot',{kind:'mock',ids:mockState.questions.map(q=>q.id),answers:mockState.answers||{},flags:mockState.flags||{},idx:mockState.idx||0,remaining:mockState.remainingSeconds||5400});
+  }catch(e){}
+}
+function restoreSession(snap){
+  try{
+    if(!snap) return false;
+    if(snap.kind==='quiz'){
+      const qs=(snap.ids||[]).map(id=>getQ(id)).filter(Boolean);
+      if(!qs.length||(snap.idx||0)>=qs.length) return false;
+      quizState={questions:qs,mode:snap.mode||'practice',idx:snap.idx||0,results:snap.results||[],onComplete:snap.mode==='diagnostic'?onDiagnosticComplete:onPracticeComplete,startTime:Date.now()};
+      document.getElementById('main-content').innerHTML=renderQuizQuestion();
+      attachQuizListeners();
+      return true;
+    }
+    if(snap.kind==='mock'){
+      const qs=(snap.ids||[]).map(id=>getQ(id)).filter(Boolean);
+      if(!qs.length) return false;
+      mockState={questions:qs,answers:snap.answers||{},flags:snap.flags||{},idx:Math.min(snap.idx||0,qs.length-1),startTime:Date.now(),totalSeconds:90*60,remainingSeconds:snap.remaining||5400,finished:false,timerInterval:null};
+      renderMockExam();
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
 function runQuiz(questions,mode,onComplete){
   quizState={questions,mode,idx:0,results:[],onComplete,startTime:Date.now()};
+  saveQuizSnapshot();
   document.getElementById('main-content').innerHTML=renderQuizQuestion();
   attachQuizListeners();
 }
@@ -5524,6 +5561,7 @@ function submitQuizAnswer(chosen){
   const isCorrect=arraysEqual(chosen.sort(),q.correct.slice().sort());
   recordAnswer(q.id,chosen,isCorrect);
   quizState.results.push({qid:q.id,correct:isCorrect,chosen});
+  saveQuizSnapshot();
   document.querySelectorAll('.opt-btn').forEach(b=>{b.disabled=true;const letter=b.dataset.opt;
     if(q.correct.includes(letter)) b.classList.add('reveal-correct');
     if(chosen.includes(letter)&&!q.correct.includes(letter)) b.classList.add('incorrect');
@@ -5673,8 +5711,8 @@ function getInterviewTip(q){
   if(stem.includes('sqs')||stem.includes('sns')) return '"What is the difference between SQS and SNS?" SQS = one-to-one queue. SNS = one-to-many broadcast.';
   return null;
 }
-function advanceQuiz(){quizState.idx++;document.getElementById('main-content').innerHTML=renderQuizQuestion();attachQuizListeners();}
-function finishQuiz(){if(quizState.onComplete) quizState.onComplete(quizState.results);}
+function advanceQuiz(){quizState.idx++;saveQuizSnapshot();document.getElementById('main-content').innerHTML=renderQuizQuestion();attachQuizListeners();}
+function finishQuiz(){save('clf_quiz_snapshot',null);if(quizState.onComplete) quizState.onComplete(quizState.results);}
 function onPracticeComplete(results){
   const correct=results.filter(r=>r.correct).length,pct=Math.round(correct/results.length*100);
   const color=pct>=80?'var(--ok)':pct>=60?'var(--gold)':'var(--red)';
@@ -5736,6 +5774,7 @@ function startMockExam(){
   while(qs.length<65){const extra=shuffle(window.QUESTIONS.filter(q=>!qs.includes(q)))[0];if(!extra) break;qs.push(extra);}
   qs=shuffle(qs).slice(0,65);
   mockState={questions:qs,answers:{},flags:{},idx:0,startTime:Date.now(),totalSeconds:90*60,remainingSeconds:90*60,finished:false,timerInterval:null};
+  saveMockSnapshot();
   renderMockExam();
 }
 function renderMockExam(){document.getElementById('main-content').innerHTML=buildMockUI();startMockTimer();attachMockListeners();}
@@ -5787,13 +5826,14 @@ function attachMockListeners(){
       const letter=btn.dataset.opt;let chosen=answers[idx]||[];
       if(isMulti) chosen=chosen.includes(letter)?chosen.filter(c=>c!==letter):[...chosen,letter]; else chosen=[letter];
       mockState.answers[idx]=chosen;
+      saveMockSnapshot();
       document.querySelectorAll('#mock-options .opt-btn').forEach(b=>b.classList.toggle('selected',chosen.includes(b.dataset.opt)));
       const bar=document.querySelector('.progress-fill');if(bar) bar.style.width=`${Math.round(Object.keys(mockState.answers).length/questions.length*100)}%`;
     });
   });
-  document.getElementById('btn-flag')?.addEventListener('click',()=>{mockState.flags[idx]=!mockState.flags[idx];renderMockExam();attachMockListeners();});
-  document.getElementById('btn-prev')?.addEventListener('click',()=>{if(mockState.idx>0){mockState.idx--;renderMockExam();attachMockListeners();}});
-  document.getElementById('btn-next-mock')?.addEventListener('click',()=>{if(mockState.idx<mockState.questions.length-1){mockState.idx++;renderMockExam();attachMockListeners();}});
+  document.getElementById('btn-flag')?.addEventListener('click',()=>{mockState.flags[idx]=!mockState.flags[idx];saveMockSnapshot();renderMockExam();attachMockListeners();});
+  document.getElementById('btn-prev')?.addEventListener('click',()=>{if(mockState.idx>0){mockState.idx--;saveMockSnapshot();renderMockExam();attachMockListeners();}});
+  document.getElementById('btn-next-mock')?.addEventListener('click',()=>{if(mockState.idx<mockState.questions.length-1){mockState.idx++;saveMockSnapshot();renderMockExam();attachMockListeners();}});
   document.getElementById('btn-toggle-nav')?.addEventListener('click',()=>{
     const grid=document.getElementById('mock-nav-grid');if(!grid) return;
     if(grid.style.display==='none'){grid.style.display='block';grid.innerHTML=`<div class="q-grid">${questions.map((_,i)=>`<button class="q-dot ${i===idx?'current':flags[i]?'flagged':answers[i]?'answered':''}" onclick="jumpMockQ(${i})">${i+1}</button>`).join('')}</div>`;}
@@ -5805,9 +5845,10 @@ function attachMockListeners(){
     clearInterval(mockState.timerInterval);finishMockExam(false);
   });
 }
-function jumpMockQ(i){mockState.idx=i;renderMockExam();attachMockListeners();}
+function jumpMockQ(i){mockState.idx=i;saveMockSnapshot();renderMockExam();attachMockListeners();}
 function finishMockExam(timedOut){
   if(mockState.timerInterval) clearInterval(mockState.timerInterval);
+  try{ save('clf_mock_snapshot',null); }catch(e){}
   const{questions,answers,totalSeconds,remainingSeconds}=mockState;
   const duration=totalSeconds-remainingSeconds;let correct=0;
   const domainResults={};DOMAINS.forEach(d=>domainResults[d]={correct:0,total:0});
@@ -6468,13 +6509,15 @@ function renderStudyRoadmap(){
 let currentDeck=0;
 let currentCard=0;
 let cardFlipped=false;
+try{ const wfc=load('clf_wfc_state',null); if(wfc&&window.FLASHCARD_DECKS&&window.FLASHCARD_DECKS.length){ if(Number.isInteger(wfc.deck)&&wfc.deck>=0&&wfc.deck<window.FLASHCARD_DECKS.length) currentDeck=wfc.deck; const dk=window.FLASHCARD_DECKS[currentDeck]; if(dk&&Number.isInteger(wfc.card)) currentCard=Math.max(0,Math.min(dk.cards.length-1,wfc.card)); if(typeof wfc.flipped==='boolean') cardFlipped=wfc.flipped; } }catch(e){}
+function saveWfcState(){ try{ save('clf_wfc_state',{deck:currentDeck,card:currentCard,flipped:cardFlipped}); }catch(e){} }
 
 function renderWeeklyFlashcards(){
   if(!window.FLASHCARD_DECKS||!window.FLASHCARD_DECKS.length){
     return `<div class="section-header"><h1>🃏 Week Flashcards</h1></div><div class="glass-card"><p class="muted">Flashcard decks not loaded. Make sure flashcards.js is in the folder.</p></div>`;
   }
-  if(window._startDeck!==undefined){currentDeck=window._startDeck;window._startDeck=undefined;}
-  currentCard=0;cardFlipped=false;
+  if(window._startDeck!==undefined){currentDeck=window._startDeck;window._startDeck=undefined;currentCard=0;cardFlipped=false;}
+  else{ const dk0=window.FLASHCARD_DECKS[currentDeck]; if(!dk0||currentCard<0||currentCard>=dk0.cards.length){currentDeck=0;currentCard=0;cardFlipped=false;} }
   const deck=window.FLASHCARD_DECKS[currentDeck];
   return `
   <div class="section-header">
@@ -6731,6 +6774,7 @@ function toggleWFC(){
   const card=document.getElementById('wfc-card');
   if(card){
     card.classList.toggle('flipped',cardFlipped);
+    saveWfcState();
     if(inner){
       inner.style.filter='brightness(1.2)';
       setTimeout(()=>{inner.style.filter='';},140);
@@ -6741,6 +6785,7 @@ function wfcNav(dir){
   const deck=window.FLASHCARD_DECKS[currentDeck];
   currentCard=Math.max(0,Math.min(deck.cards.length-1,currentCard+dir));
   cardFlipped=false;
+  saveWfcState();
   // Only swap the card — never re-render the whole page (that resets currentCard to 0)
   const container=document.getElementById('wfc-container');
   if(container) container.innerHTML=renderWeekCard(deck,currentCard);
@@ -6760,6 +6805,7 @@ function wfcNav(dir){
 function jumpWFC(idx){
   const deck=window.FLASHCARD_DECKS[currentDeck];
   currentCard=idx;cardFlipped=false;
+  saveWfcState();
   const container=document.getElementById('wfc-container');
   if(container) container.innerHTML=renderWeekCard(deck,currentCard);
   const prev=document.getElementById('wfc-prev');
@@ -6775,12 +6821,14 @@ function jumpWFC(idx){
 }
 function switchDeck(idx){
   currentDeck=idx;currentCard=0;cardFlipped=false;
+  saveWfcState();
   document.getElementById('main-content').innerHTML=renderWeeklyFlashcards();
 }
 function shuffleDeck(){
   const deck=window.FLASHCARD_DECKS[currentDeck];
   deck.cards=shuffle(deck.cards);
   currentCard=0;cardFlipped=false;
+  saveWfcState();
   document.getElementById('main-content').innerHTML=renderWeeklyFlashcards();
   toast('Deck shuffled! 🔀');
 }
@@ -7744,11 +7792,14 @@ function dismissSplash(){
 }
 
 function bootToPage(){
-  const validTabs=['home','learn','practice','mock','progress','achievements','terminology','universe','games','settings','roadmap','study-notes','academy','mastery','review','cram','recommendation','weekly-flashcards','flashcards','interview prep','diagnostic','podcast'];
-  const tab=validTabs.includes(_bootHash)?_bootHash:'home';
+  const validTabs=['home','learn','practice','mock','progress','achievements','terminology','universe','games','settings','roadmap','study-notes','academy','mastery','review','cram','recommendation','weekly-flashcards','flashcards','interview prep','diagnostic','podcast','architecture lab'];
+  let bootTab=''; try{ bootTab=decodeURIComponent(_bootHash); }catch(e){ bootTab=_bootHash; }
+  const lastTab=load('clf_last_tab','');
+  const tab=validTabs.includes(bootTab)?bootTab:(validTabs.includes(lastTab)?lastTab:'home');
   navStack=[tab]; navIdx=0;
   navigate(tab, true);
   updateTopbar();
+  try{ const sc=load('clf_scroll',null); if(sc&&sc.tab===tab&&sc.y>0){ [150,750].forEach(d=>setTimeout(()=>{ if(currentTab===tab) window.scrollTo(0,sc.y); },d)); } }catch(e){}
   // Dismiss loading splash once the first page is in-flight
   setTimeout(dismissSplash, 220);
 }
@@ -7757,22 +7808,28 @@ applyTheme(appTheme);
 
 // ── Boot: show onboarding if no name yet, otherwise go to last page ──
 if(!userName){
-  // Render a minimal shell so the app looks alive behind the modal
-  navigate('home');
-  updateTopbar();
-  dismissSplash();
-  openProfileModal(true);
-} else {
+  // Render the restored page behind the onboarding modal (refresh keeps your place)
+  const _sessionSnap0=load('clf_quiz_snapshot',null)||load('clf_mock_snapshot',null);
   bootToPage();
   updateTopbar();
+  if(_sessionSnap0) restoreSession(_sessionSnap0);
+  openProfileModal(true);
+} else {
+  const _sessionSnap=load('clf_quiz_snapshot',null)||load('clf_mock_snapshot',null);
+  bootToPage();
+  updateTopbar();
+  if(_sessionSnap) restoreSession(_sessionSnap);
 }
 
 // Safety net: save state whenever the tab is hidden or closed (critical on mobile)
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden') saveAll();});
+function saveScroll(){ try{ save('clf_scroll',{tab:currentTab,y:window.scrollY||0}); }catch(e){} }
+let _scrollSaveT=null;
+window.addEventListener('scroll',()=>{ clearTimeout(_scrollSaveT); _scrollSaveT=setTimeout(saveScroll,250); },{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){ saveAll(); saveScroll(); }});
 // Back/forward + manual hash edits keep you on the right page (no forced home)
-window.addEventListener('hashchange',()=>{const t=(location.hash||'').replace('#','').trim(); if(t && t!==currentTab) navigate(t,true);});
-window.addEventListener('beforeunload',()=>saveAll());
-window.addEventListener('pagehide',()=>saveAll());
+window.addEventListener('hashchange',()=>{ let t=(location.hash||'').replace('#','').trim(); try{ t=decodeURIComponent(t); }catch(e){} if(t && t!==currentTab){ try{ save('clf_quiz_snapshot',null); save('clf_mock_snapshot',null); }catch(e){} navigate(t,true); }});
+window.addEventListener('beforeunload',()=>{ saveAll(); saveScroll(); });
+window.addEventListener('pagehide',()=>{ saveAll(); saveScroll(); });
 </script>
 <script src="premium.js"></script>
 <script src="audio-learn.js"></script>
