@@ -2888,8 +2888,8 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <script src="external-questions.js"></script>
 <script src="flashcards.js"></script>
 <script src="studyplan.js"></script>
-<script src="mastery-notes.js"></script>
-<script src="academy-intelligence.js"></script>
+<script src="mastery-notes.js?v=18"></script>
+<script src="academy-intelligence.js?v=18"></script>
 
 <script>
 // Capture hash FIRST before any navigation mutates it
@@ -5241,6 +5241,7 @@ function renderFlashcardItem(q,idx,total){
         <div class="fc3-answer-label">✅ Correct Answer</div>
         <div class="fc3-answer">${correctOpts.join(' · ')}</div>
         ${rationale?`<div class="fc3-rationale">${rationale}</div>`:''}
+        ${(()=>{const kw=keywordCluesFor(q);return (kw.clues.length||kw.triggers.length)?`<div class="fc3-rationale">🔑 Clue words: <b>${(kw.clues.length?kw.clues:kw.svcKeys).join(' · ')}</b> → ${kw.svcKeys.join(', ')}${kw.triggers.length?`<br>🔎 Look for ${kw.svcKeys.join(', ')} when you see: ${kw.triggers.join(' · ')}`:''}</div>`:''})()}
         ${story?`<div class="fc3-story"><div class="fc3-story-label">🎬 Remember it</div>${story}</div>`:''}
       </div>
     </div>
@@ -5465,6 +5466,40 @@ function wrongAnswerReason(q,letter,wrongRationale){
   if(svcName) return `${svcName} — ${SVC[svcName]}. That is real AWS, but it does not answer what this question is asking for, so it is the trap option.`;
   return `"${chosenText}" is a plausible-sounding option, but it does not satisfy the exact requirement in the question stem. The correct option is the one that matches the scenario's key constraint.`;
 }
+function svcKeyOf(text){
+  const t=String(text||'');
+  for(const k of Object.keys(SVC).sort((a,b)=>b.length-a.length)){ if(t.includes(k)) return k; }
+  return null;
+}
+function svcTriggers(svcKey){
+  const out=new Set();
+  if(!svcKey) return [];
+  for(const [pattern,answer] of EXAM_PATTERNS){
+    const svcName=(answer.split(' —')[0]||'').trim();
+    if(svcName===svcKey || answer.startsWith(svcKey) || svcName.endsWith(svcKey) || svcKey.endsWith(svcName)){
+      pattern.split('|').forEach(p=>out.add(p.replace(/\.\*/g,'…').trim()));
+    }
+  }
+  return Array.from(out).slice(0,6);
+}
+function keywordCluesFor(q){
+  const stem=(q.stem||'').toLowerCase();
+  const correctTexts=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.'))).map(o=>o.replace(/^[A-E]\.\s*/,''));
+  const svcKeys=[...new Set(correctTexts.map(svcKeyOf).filter(Boolean))];
+  const clues=[];
+  for(const [pattern,answer] of EXAM_PATTERNS){
+    let m=null; try{ m=stem.match(pattern); }catch(e){}
+    if(!m) continue;
+    const svcName=(answer.split(' —')[0]||'').trim();
+    if(svcKeys.some(k=>svcName===k || answer.startsWith(k) || svcName.endsWith(k) || k.endsWith(svcName))){
+      const phrase=(m[0]||'').trim();
+      if(phrase && !clues.includes(phrase)) clues.push(phrase);
+    }
+    if(clues.length>=4) break;
+  }
+  const triggers=[...new Set(svcKeys.flatMap(k=>svcTriggers(k)))].slice(0,6);
+  return {clues, svcKeys, correctTexts, triggers};
+}
 function buildMemoryHook(q){
   const stem=(q.stem||'').toLowerCase();
   for(const [pattern,answer] of EXAM_PATTERNS){try{if(stem.match(pattern)) return answer;}catch(e){}}
@@ -5504,6 +5539,16 @@ function submitQuizAnswer(chosen){
     // ── Keyword chips from q.tags ──────────────────────────────
     const tagChips=(q.tags||[]).map(t=>`<span class="exp-tag">${t}</span>`).join('');
 
+    // ── Keyword decoder: stem clues -> correct service ─────────
+    const kw=keywordCluesFor(q);
+    const kwSvcLabel=kw.svcKeys.join(', ')||kw.correctTexts.join(', ');
+    const kwClueChips=(kw.clues.length?kw.clues:(q.tags||[])).map(t=>`<span class="exp-tag">${t}</span>`).join('');
+    const keywordDecoder=`<div class="exp-section">
+      <div class="exp-section-label">🔑 Keyword decoder — how the clues point to the answer</div>
+      <div class="exp-rationale-text">Clue words in this question: ${kwClueChips}<br>→ They point to <b>${kwSvcLabel}</b>.</div>
+      ${kw.triggers.length?`<div class="exp-rationale-text" style="margin-top:.3rem">🔎 Look for <b>${kwSvcLabel}</b> whenever you see: ${kw.triggers.map(t=>`<span class="exp-tag">${t}</span>`).join('')}</div>`:''}
+    </div>`;
+
     // ── Correct option(s) with service definition lookup ──────
     const correctOptItems=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.'))).map(o=>{
       const text=o.replace(/^[A-E]\.\s*/,'');
@@ -5522,13 +5567,15 @@ function submitQuizAnswer(chosen){
     const wrongOptItems=q.options.filter(o=>!q.correct.some(c=>o.startsWith(c+'.'))).map(o=>{
       const letter=o.charAt(0);const text=o.replace(/^[A-E]\.\s*/,'');
       const exp=wrongRationale[letter]||'';
-      let svcDef=null;
-      for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(text.includes(key)){svcDef=SVC[key];break;}}
+      let svcDef=null,svcKey=null;
+      for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(text.includes(key)){svcDef=SVC[key];svcKey=key;break;}}
+      const svcTrig=svcKey?svcTriggers(svcKey):[];
       return `<div class="exp-wrong-item">
         <span class="exp-wrong-letter">${letter}</span>
         <div>
           <div class="exp-wrong-text">${text}</div>
           ${svcDef?`<div class="exp-svc-def">📖 ${svcDef}</div>`:''}
+          ${svcTrig.length?`<div class="exp-svc-def">🔎 Look for <b>${svcKey}</b> when you see: ${svcTrig.slice(0,5).join(' · ')} — this question has none of those clues, which is why it is wrong here.</div>`:''}
           ${exp?`<div class="exp-why-wrong">✗ ${exp}</div>`:''}
         </div>
       </div>`;
@@ -5587,6 +5634,8 @@ function submitQuizAnswer(chosen){
         <div class="exp-section-label exp-label-ok">✓ Correct Answer${q.correct.length>1?'s':''}</div>
         ${correctOptItems}
       </div>
+
+      ${keywordDecoder}
 
       <!-- ── WHY IT'S CORRECT ── -->
       <div class="exp-section">
@@ -6515,6 +6564,7 @@ function renderWeekCard(deck,idx){
           <span style="font-size:.56rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:900;display:block;margin-bottom:.2rem">⚡ Exam Tip</span>
           ${card.tip}
         </div>`:''}
+        ${keywords.length?`<div style="padding:.5rem .8rem;background:rgba(59,168,255,0.08);border-left:3px solid var(--blue2);border-radius:0 10px 10px 0;font-size:.76rem;line-height:1.6;width:100%;text-align:left;flex-shrink:0;margin-bottom:.5rem"><span style="font-size:.56rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blue2);font-weight:900;display:block;margin-bottom:.2rem">🔑 Clue words → answer</span>${keywords.join(' · ')} → ${card.a.split('.')[0]}</div>`:''}
         ${story?`<div class="fc3-story" style="flex-shrink:0"><div class="fc3-story-label">🎬 Remember it</div>${story}</div>`:''}
       </div>
     </div>
