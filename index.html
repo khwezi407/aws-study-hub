@@ -2885,8 +2885,8 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 
 <!-- Data / logic scripts (moved out of <head> so body paints before heavy JS parses) -->
 <script src="questions.js"></script>
-<script src="external-questions.js"></script>
-<script src="exam-bank.js?v=1"></script>
+<script src="external-questions.js?v=2"></script>
+<script src="exam-bank.js?v=2"></script>
 <script src="flashcards.js"></script>
 <script src="studyplan.js"></script>
 <script src="mastery-notes.js?v=20"></script>
@@ -5473,8 +5473,9 @@ function runQuiz(questions,mode,onComplete){
   document.getElementById('main-content').innerHTML=renderQuizQuestion();
   attachQuizListeners();
 }
+function qIsMulti(q){return !!q&&(q.type==='multi'||(Array.isArray(q.correct)&&q.correct.length>1));}
 function renderQuizQuestion(){
-  const{questions,idx}=quizState,q=questions[idx],isMulti=q.type==='multi';
+  const{questions,idx}=quizState,q=questions[idx],isMulti=qIsMulti(q);
   const pct=Math.round(idx/questions.length*100);
   return `<div style="margin-bottom:1rem">
     <div class="q-header">
@@ -5486,7 +5487,7 @@ function renderQuizQuestion(){
     </div>
     <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
   </div>
-  ${isMulti?`<div class="card-sm card-accent" style="margin-bottom:.7rem;font-size:.83rem">✋ Select <strong>all correct answers</strong> then click Submit.</div>`:''}
+  ${isMulti?`<div class="card-sm card-accent" style="margin-bottom:.7rem;font-size:.83rem">✋ Select <strong>${q.correct.length} correct answer${q.correct.length>1?'s':''}</strong> then click Submit.</div>`:''}
   <div class="card animate-in" id="quiz-card">
     <div class="q-stem">${q.stem}</div>
     <div class="options-list" id="options-list">
@@ -5498,7 +5499,7 @@ function renderQuizQuestion(){
   <div style="display:flex;justify-content:flex-end;margin-top:1rem" id="next-wrap"></div>`;
 }
 function attachQuizListeners(){
-  const{questions,idx}=quizState,q=questions[idx],isMulti=q.type==='multi';
+  const{questions,idx}=quizState,q=questions[idx],isMulti=qIsMulti(q);
   const opts=document.querySelectorAll('.opt-btn'),submitBtn=document.getElementById('submit-multi');
   if(isMulti){
     opts.forEach(btn=>{btn.addEventListener('click',()=>{btn.classList.toggle('selected');const any=document.querySelectorAll('.opt-btn.selected').length>0;if(submitBtn){submitBtn.style.display='';submitBtn.disabled=!any;}});});
@@ -5638,7 +5639,7 @@ function submitQuizAnswer(chosen){
 
     // ── Mental model fix (after wrong) ────────────────────────
     const mentalModelFix=!isCorrect?(()=>{
-      const correctText=q.options.find(o=>q.correct.some(c=>o.startsWith(c+'.'))).replace(/^[A-E]\.\s*/,'');
+      const correctText=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.'))).map(o=>o.replace(/^[A-E]\.\s*/,'')).join('; ');
       const chosenText=q.options.find(o=>o.startsWith(chosen[0]+'.'))||'';
       return `<div class="exp-mental-fix">
         <span class="exp-feynman-label">🔁 Mental Model Fix</span>
@@ -5652,7 +5653,7 @@ function submitQuizAnswer(chosen){
       const chosenWrong=chosen.filter(l=>!q.correct.includes(l));
       if(!chosenWrong.length) return '';
       const correctLetters=q.correct;
-      const correctText=q.options.find(o=>q.correct.some(c=>o.startsWith(c+'.')))?.replace(/^[A-E]\.\s*/,'')||'';
+      const correctText=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.'))).map(o=>o.replace(/^[A-E]\.\s*/,'')).join('; ')||'';
       const rows=chosenWrong.map(l=>{
         const t=((q.options.find(o=>o.startsWith(l+'.'))||'').replace(/^[A-E]\.\s*/,'')).trim();
         return `<div class="eww-choice">You chose <b>${l} — ${t}</b></div>
@@ -5790,7 +5791,7 @@ function startMockExam(){
 }
 function renderMockExam(){document.getElementById('main-content').innerHTML=buildMockUI();startMockTimer();attachMockListeners();}
 function buildMockUI(){
-  const{questions,idx,answers,flags}=mockState,q=questions[idx],isMulti=q.type==='multi',chosen=answers[idx]||[];
+  const{questions,idx,answers,flags}=mockState,q=questions[idx],isMulti=qIsMulti(q),chosen=answers[idx]||[];
   const answeredCount=Object.keys(answers).length;
   return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
     <div style="display:flex;align-items:center;gap:.45rem">
@@ -5804,7 +5805,7 @@ function buildMockUI(){
     </div>
   </div>
   <div class="progress-wrap" style="margin-bottom:1rem"><div class="progress-fill" style="width:${Math.round(answeredCount/questions.length*100)}%"></div></div>
-  ${isMulti?`<div class="card-sm card-accent" style="margin-bottom:.7rem;font-size:.83rem">✋ Select <strong>all correct answers</strong>.</div>`:''}
+  ${isMulti?`<div class="card-sm card-accent" style="margin-bottom:.7rem;font-size:.83rem">✋ Select <strong>${q.correct.length} correct answer${q.correct.length>1?'s':''}</strong>.</div>`:''}
   <div class="card animate-in" style="margin-bottom:1rem">
     <div class="q-stem">${q.stem}</div>
     <div class="options-list" id="mock-options">
@@ -5831,7 +5832,7 @@ function updateTimerDisplay(){
   if(s<=15*60) el.classList.add('warning'); else el.classList.remove('warning');
 }
 function attachMockListeners(){
-  const{questions,idx,answers,flags}=mockState,q=questions[idx],isMulti=q.type==='multi';
+  const{questions,idx,answers,flags}=mockState,q=questions[idx],isMulti=qIsMulti(q);
   document.querySelectorAll('#mock-options .opt-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
       const letter=btn.dataset.opt;let chosen=answers[idx]||[];
