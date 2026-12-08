@@ -166,16 +166,31 @@ html #main-content .flashcard-back{background:linear-gradient(135deg,rgba(8,38,3
 
 /* ── Metallic typography system: silver chrome UI text, gold chrome page titles ── */
 h1, h2, h3, h4, .hero-title, .tb-title, .pod-hero-title, .pod-np-title, .pod-card-title, .pod-cat-title, .coach-title, .coach-step-title, .card-header-title, .cc-header-title, .cc-chart-title-left, .cc-intel-label, .cc-action-label, .sidebar-section-label, .sidebar-brand-name, .stat-num, .stat-label, .mp-title, .mp-panel-title, .mp-block-title, .mp-week-title, .mp-how-title, .mp-home-title, .mission-title, .challenge-title, .pmodal-title, .pmodal-label, .home-rec-title, .rec-method-title, .rec-day-title, .q-stem, .exp-section-label, .exp-feynman-label, .eww-label, .fc3-answer-label, .fc3-story-label, .pod-section-label, .kt-hook-label, .mission-label, .mission-clock-label, .challenge-label, .ach-label, .ach-card-label, .domain-card-name, .cc-countdown-compact-days, .cc-countdown-compact-label, .cc-countdown-compact-date, .confusion-count, .topbar-name, .domain-ring-label, .mp-ring-label, .gx-center-label, .gx-node-label, .cc-target-ring-label, .cc-domain-label, .hero-target-label, .home-rec-days-label, .home-rec-score-label, .rec-urgency-label{
-  background-image:linear-gradient(180deg,#ffffff 0%,#e8f0fa 30%,#aec4de 50%,#eef4fc 68%,#ffffff 100%);
+  background-image:linear-gradient(180deg,#ffffff 0%,#dce9f7 26%,#8ea6c2 47%,#f2f7ff 54%,#a9bed6 74%,#ffffff 100%);
   -webkit-background-clip:text;background-clip:text;
   color:transparent!important;-webkit-text-fill-color:transparent;
-  text-shadow:none!important;
+  text-shadow:0 0 10px rgba(150,190,255,0.35),0 1px 1px rgba(0,0,0,0.55)!important;
 }
 h1,.hero-title,.pod-hero-title{
-  background-image:linear-gradient(180deg,#fff8e1 0%,#ffe9a8 28%,#e9a92f 52%,#f5cf7d 72%,#fff3c4 100%);
+  background-image:linear-gradient(180deg,#fff8e1 0%,#ffe9a8 24%,#d99a26 48%,#fff3c4 55%,#e9a92f 76%,#ffecb3 100%);
 }
 .btn{text-shadow:0 1px 0 rgba(255,255,255,0.22),0 -1px 2px rgba(0,0,0,0.45)}
 html[data-effects=off] :is(h1, h2, h3, h4, .hero-title, .tb-title, .pod-hero-title, .pod-np-title, .pod-card-title, .pod-cat-title, .coach-title, .coach-step-title, .card-header-title, .cc-header-title, .cc-chart-title-left, .cc-intel-label, .cc-action-label, .sidebar-section-label, .sidebar-brand-name, .stat-num, .stat-label, .mp-title, .mp-panel-title, .mp-block-title, .mp-week-title, .mp-how-title, .mp-home-title, .mission-title, .challenge-title, .pmodal-title, .pmodal-label, .home-rec-title, .rec-method-title, .rec-day-title, .q-stem, .exp-section-label, .exp-feynman-label, .eww-label, .fc3-answer-label, .fc3-story-label, .pod-section-label, .kt-hook-label, .mission-label, .mission-clock-label, .challenge-label, .ach-label, .ach-card-label, .domain-card-name, .cc-countdown-compact-days, .cc-countdown-compact-label, .cc-countdown-compact-date, .confusion-count, .topbar-name, .domain-ring-label, .mp-ring-label, .gx-center-label, .gx-node-label, .cc-target-ring-label, .cc-domain-label, .hero-target-label, .home-rec-days-label, .home-rec-score-label, .rec-urgency-label){
   background-image:none!important;color:#e8f1fc!important;-webkit-text-fill-color:#e8f1fc!important;
 }
 .opt-btn,.nav-btn{text-shadow:0 1px 0 rgba(255,255,255,0.16),0 0 10px rgba(120,170,255,0.16)}
+
+/* ── Ultra metallic all-words pass: every reading word gets chrome + purposeful glow ── */
+#main-content :is(p,li,td,th,span,strong,b,small,a,label,summary,dt,dd):not(.btn):not(.badge):not(.exp-tag):not(.nav-badge):not(.cc-action-count):not(.exp-status-badge):not(.nav-hist-btn):not([style*="background"]):not(:is(button,.btn,.badge,.exp-tag,.nav-badge,.nav-hist-btn,.cc-action-count,.cc-intel-value,.exp-status-badge) *),
+aside :is(span,strong,b,small):not([style*="background"]):not(.badge):not(.nav-badge){
+  background-image:linear-gradient(180deg,#ffffff 0%,#dce9f7 26%,#8ea6c2 47%,#f2f7ff 54%,#a9bed6 74%,#ffffff 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent!important;-webkit-text-fill-color:transparent;
+  text-shadow:0 0 5px rgba(150,190,255,0.28),0 1px 1px rgba(0,0,0,0.55)!important;
+}
+
+.nav-btn{text-shadow:0 0 8px rgba(150,190,255,0.35),0 1px 1px rgba(0,0,0,0.6)}
+html[data-effects=off] #main-content :is(p,li,td,th,span,strong,b,small,a,label,summary,dt,dd),
+html[data-effects=off] aside :is(span,strong,b,small){
+  background-image:none!important;color:#e8f1fc!important;-webkit-text-fill-color:#e8f1fc!important;text-shadow:none!important;
+}
