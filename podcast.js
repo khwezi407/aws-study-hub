@@ -219,7 +219,7 @@
       playing = false; updateUI();
       try { toast('Episode audio missing or unreadable (podcast-audio/ep' + cur + '.mp3). You can still read the transcript.', 'err'); } catch (e) { }
     }); }
-    if (!p.getAttribute('src') || !p.getAttribute('src').endsWith('/ep'+cur+'.mp3')) p.src = 'podcast-audio/ep' + cur + '.mp3';
+    if (!p.getAttribute('src') || !p.getAttribute('src').includes('/ep'+cur+'.mp3')) p.src = 'podcast-audio/ep' + cur + '.mp3?v=20261208';
     p.playbackRate = RATES[rateIdx];
   }
 
@@ -290,7 +290,7 @@
       if (!vs.length) return null;
       function score(v) {
         var n = (v.name || '').toLowerCase(), s = 0;
-        if (/ava|aria|emma|jenny|samantha|zira|serena|fiona/.test(n)) s += 30;
+        if (/ava|aria|emma|jenny|samantha|zira|serena|fiona|sonia|neerja|libby|amelia|maisie/.test(n)) s += 30;
         if (/natural|neural|google us english/.test(n)) s += 20;
         if (/microsoft/.test(n)) s += 10;
         if (v.lang && v.lang.toLowerCase().indexOf('en-us') === 0) s += 8; else if (v.lang && v.lang.toLowerCase().indexOf('en') === 0) s += 4;
@@ -333,7 +333,7 @@
   function toggle() {
     if (ttsOn) { if (playing) { ttsStop(); updateUI(); } else { ttsSpeakFrom(curLine); } return; }
     var p = getPlayer();
-    if (!p.src) p.src = 'podcast-audio/ep' + cur + '.mp3';
+    if (!p.src) p.src = 'podcast-audio/ep' + cur + '.mp3?v=20261208';
     if (playing) { p.pause(); }
     else { var pr = p.play(); if (pr && pr.catch) pr.catch(function () { try { toast('Audio could not start — is podcast-audio present?'); } catch (e) { } }); }
   }
@@ -351,7 +351,7 @@
     if (i < 0 || i >= EPISODES.length) return;
     var p = getPlayer(); p.pause();
     cur = i; curLine = 0; saveState({ ep: cur, line: 0 });
-    p.src = 'podcast-audio/ep' + cur + '.mp3'; p.playbackRate = RATES[rateIdx];
+    p.src = 'podcast-audio/ep' + cur + '.mp3?v=20261208'; p.playbackRate = RATES[rateIdx];
     renderTranscript(); updateUI();
     Array.prototype.forEach.call(document.querySelectorAll('.pod-card'), function (c) { c.classList.toggle('active', +c.dataset.ep === cur); });
     var pl = $('pod-player'); if (pl && pl.scrollIntoView) pl.scrollIntoView({ behavior: 'smooth', block: 'center' });

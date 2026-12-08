@@ -16,7 +16,7 @@ DATA = os.path.join(ROOT, "podcast-data.json")
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
 VOICE = {"A": "en-US-AvaNeural", "B": "en-US-AvaNeural"}  # ONE consistent teacher voice (no speaker switching)
-RATE = "-18%"  # slower, clearer pace - friendly for second-language listeners
+RATE = "-20%"  # slower, clearer pace - friendly for second-language listeners (ep22-142 regenerated Dec 2026 at this rate)
 PITCH = {"A": "+0Hz", "B": "+0Hz"}
 GAP_MS = 380   # longer natural breath between spoken lines
 PAD_MS = 120   # silence padded around each line so vowels/words never clip
