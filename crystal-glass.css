@@ -230,3 +230,8 @@ body .bp-track{
   filter:drop-shadow(0 0 6px color-mix(in srgb,var(--dc,#FFB020) 55%,transparent));
 }
 @media(prefers-reduced-motion:reduce){body .progress-fill::after{animation:none!important}}
+
+/* Fill shine: travels only within the coloured fill, ends at its edge, then restarts */
+body .progress-fill::after{animation:ccFillShine 3.4s ease-in-out infinite}
+@keyframes ccFillShine{0%{left:-40%;opacity:0}10%{opacity:1}46%{left:62%;opacity:1}56%{left:62%;opacity:0}100%{left:62%;opacity:0}}
+@media(prefers-reduced-motion:reduce){body .progress-fill::after{animation:none!important}}
