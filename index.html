@@ -2725,7 +2725,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <link rel="stylesheet" href="atelier-finish.css">
 <link rel="stylesheet" href="readability.css">
 <link rel="stylesheet" href="refined-glass.css">
-<link rel="stylesheet" href="crystal-glass.css?v=23">
+<link rel="stylesheet" href="crystal-glass.css?v=24">
 <link rel="stylesheet" href="dashboard-jewels.css">
 <link rel="stylesheet" href="mobile-adapt.css">
 <script src="readability.js"></script>
@@ -4154,7 +4154,7 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
               <stop offset="100%" stop-color="${scoreColor}" stop-opacity="0.55"/>
             </radialGradient>
             <linearGradient id="sgNumSilver" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#C9D6EA"/><stop offset="58%" stop-color="#8FA3BF"/><stop offset="100%" stop-color="#E8EEF7"/>
+              <stop offset="0%" stop-color="#FFF8E1"/><stop offset="42%" stop-color="#FFE9A8"/><stop offset="58%" stop-color="#E9B84A"/><stop offset="100%" stop-color="#FFF3C4"/>
             </linearGradient>
             <linearGradient id="sgNumGold" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#FFF8E1"/><stop offset="38%" stop-color="#FFD97A"/><stop offset="56%" stop-color="#C98F1F"/><stop offset="78%" stop-color="#F5C860"/><stop offset="100%" stop-color="#FFE9A8"/>
@@ -6524,7 +6524,7 @@ function renderStudyRoadmap(){
     <div class="card-header">
       <div class="card-header-left"><span class="card-header-icon">📘</span><div><div class="card-header-title">Official blueprint — CLF-C02 Exam Guide v1.3</div><div class="card-header-sub">Your supplied guide (29 Oct 2026) is the map for everything below: 4 domains, 19 task statements. Spend time where the weight is.</div></div></div>
     </div>
-    ${DOMAINS.map(d=>`<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem"><span style="width:200px;flex-shrink:0;font-size:.76rem;font-weight:700;color:${DOMAIN_COLOR[d]}">${d}</span><div class="progress-wrap" style="flex:1;height:8px"><div class="progress-fill" style="width:${Math.round(DOMAIN_WEIGHT[d]*100)}%"></div></div><b style="font-size:.76rem;color:${DOMAIN_COLOR[d]}">${Math.round(DOMAIN_WEIGHT[d]*100)}%</b></div>`).join('')}
+    ${DOMAINS.map(d=>{const c=DOMAIN_COLOR[d];return `<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem"><span class="bp-domain-name" style="--dc:${c};width:200px;flex-shrink:0;font-size:.78rem;font-weight:800">${d}</span><div class="progress-wrap bp-track" style="flex:1;height:10px"><div class="progress-fill bp-fill" style="width:${Math.round(DOMAIN_WEIGHT[d]*100)}%;background:linear-gradient(90deg,color-mix(in srgb,${c} 45%,#000000) 0%,${c} 45%,color-mix(in srgb,${c} 55%,#ffffff) 62%,${c} 82%,color-mix(in srgb,${c} 70%,#ffffff) 100%);box-shadow:0 0 14px ${c}80,inset 0 1px 0 rgba(255,255,255,0.55),inset 0 -1px 0 rgba(0,0,0,0.35)"></div></div><b class="bp-pct" style="--dc:${c};font-size:.85rem;font-variant-numeric:tabular-nums">${Math.round(DOMAIN_WEIGHT[d]*100)}%</b></div>`}).join('')}
     <p style="font-size:.78rem;color:var(--muted);line-height:1.6;margin:.6rem 0">Exam shape: 50 scored questions + 15 unscored, pass at scaled 700/1000, compensatory scoring (you pass overall, not per domain - but weight still tells you where marks live). Tap any task to jump straight to its Study Notes lesson, then confirm with Recall Lab + mixed practice the same day.</p>
     <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border:1px dashed rgba(255,153,0,0.4);border-radius:12px;padding:.65rem .8rem;margin-bottom:.8rem;background:rgba(255,153,0,0.05)">
       <div style="flex:1;min-width:220px"><div style="font-size:.8rem;font-weight:800;color:var(--gold)">Offline study pack — for after 19:00</div><div style="font-size:.74rem;color:var(--muted);line-height:1.55">Your Telkom data cuts at 19:00, so download before then. The pack (HTML or PDF) is organised by domain (19 tasks), ends with a one-page memory sheet (clue keywords → correct answer → trap), and every note follows the same memory routine: recall first → understand → picture it → exam trap → self-test → teach it aloud → say it in one line.</div></div>
@@ -6537,7 +6537,7 @@ function renderStudyRoadmap(){
 <span style="font-weight:800;color:${dc}">Domain ${dn}: ${DOMAINS[dn-1]}</span>
 <span class="exp-tag">${Math.round(DOMAIN_WEIGHT[DOMAINS[dn-1]]*100)}% of exam</span>
 <span style="font-size:.72rem;color:var(--muted)">${mastered}/${tasks.length} tasks mastered in Study Notes</span>
-<div class="progress-wrap" style="flex:1;min-width:120px;height:7px"><div class="progress-fill" style="width:${tasks.length?Math.round(mastered/tasks.length*100):0}%"></div></div>
+<div class="progress-wrap bp-track" style="flex:1;min-width:120px;height:8px"><div class="progress-fill bp-fill" style="width:${tasks.length?Math.round(mastered/tasks.length*100):0}%;background:linear-gradient(90deg,color-mix(in srgb,${dc} 45%,#000000) 0%,${dc} 50%,color-mix(in srgb,${dc} 55%,#ffffff) 68%,${dc} 100%);box-shadow:0 0 12px ${dc}70,inset 0 1px 0 rgba(255,255,255,0.5)"></div></div>
 </div>
 <div style="display:grid;gap:.45rem">
 ${tasks.map(g=>{const st=(typeof mnState!=='undefined'?mnState[g[1]]?.streak:0)||0;const status=st>=3?'Mastered':st>0?`Streak ${st}`:'Not started';const sc=st>=3?'var(--ok)':st>0?'var(--gold)':'var(--muted)';return `<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border:1px solid ${dc}30;border-radius:11px;padding:.55rem .7rem;background:rgba(255,255,255,0.02)">

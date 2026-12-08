@@ -166,33 +166,67 @@ html #main-content .flashcard-back{background:linear-gradient(135deg,rgba(8,38,3
 
 /* ── Metallic typography system: silver chrome UI text, gold chrome page titles ── */
 h1, h2, h3, h4, .hero-title, .tb-title, .pod-hero-title, .pod-np-title, .pod-card-title, .pod-cat-title, .coach-title, .coach-step-title, .card-header-title, .cc-header-title, .cc-chart-title-left, .cc-intel-label, .cc-action-label, .sidebar-section-label, .sidebar-brand-name, .stat-num, .stat-label, .mp-title, .mp-panel-title, .mp-block-title, .mp-week-title, .mp-how-title, .mp-home-title, .mission-title, .challenge-title, .pmodal-title, .pmodal-label, .home-rec-title, .rec-method-title, .rec-day-title, .q-stem, .exp-section-label, .exp-feynman-label, .eww-label, .fc3-answer-label, .fc3-story-label, .pod-section-label, .kt-hook-label, .mission-label, .mission-clock-label, .challenge-label, .ach-label, .ach-card-label, .domain-card-name, .cc-countdown-compact-days, .cc-countdown-compact-label, .cc-countdown-compact-date, .confusion-count, .topbar-name, .domain-ring-label, .mp-ring-label, .gx-center-label, .gx-node-label, .cc-target-ring-label, .cc-domain-label, .hero-target-label, .home-rec-days-label, .home-rec-score-label, .rec-urgency-label{
-  background-image:linear-gradient(180deg,#ffffff 0%,#eef4fc 34%,#c3d4e8 52%,#f7fbff 72%,#ffffff 100%);
+  background-image:linear-gradient(180deg,#ffffff 0%,#ffeec2 30%,#e9b84a 52%,#fff3c4 72%,#ffffff 100%);
   -webkit-background-clip:text;background-clip:text;
   color:transparent!important;-webkit-text-fill-color:transparent;
   text-shadow:0 1px 2px rgba(0,0,0,0.6)!important;
 }
 h1,.hero-title,.pod-hero-title{
-  background-image:linear-gradient(180deg,#fff8e1 0%,#ffe9a8 24%,#e4ae3e 48%,#fff3c4 55%,#e9a92f 76%,#ffecb3 100%);
+  background-image:linear-gradient(180deg,#ffffff 0%,#ffeec2 30%,#e9b84a 52%,#fff3c4 72%,#ffffff 100%);
 }
 .btn{text-shadow:0 1px 0 rgba(255,255,255,0.22),0 -1px 2px rgba(0,0,0,0.45)}
 html[data-effects=off] :is(h1, h2, h3, h4, .hero-title, .tb-title, .pod-hero-title, .pod-np-title, .pod-card-title, .pod-cat-title, .coach-title, .coach-step-title, .card-header-title, .cc-header-title, .cc-chart-title-left, .cc-intel-label, .cc-action-label, .sidebar-section-label, .sidebar-brand-name, .stat-num, .stat-label, .mp-title, .mp-panel-title, .mp-block-title, .mp-week-title, .mp-how-title, .mp-home-title, .mission-title, .challenge-title, .pmodal-title, .pmodal-label, .home-rec-title, .rec-method-title, .rec-day-title, .q-stem, .exp-section-label, .exp-feynman-label, .eww-label, .fc3-answer-label, .fc3-story-label, .pod-section-label, .kt-hook-label, .mission-label, .mission-clock-label, .challenge-label, .ach-label, .ach-card-label, .domain-card-name, .cc-countdown-compact-days, .cc-countdown-compact-label, .cc-countdown-compact-date, .confusion-count, .topbar-name, .domain-ring-label, .mp-ring-label, .gx-center-label, .gx-node-label, .cc-target-ring-label, .cc-domain-label, .hero-target-label, .home-rec-days-label, .home-rec-score-label, .rec-urgency-label){
-  background-image:none!important;color:#e8f1fc!important;-webkit-text-fill-color:#e8f1fc!important;
+  background-image:none!important;color:#fff3da!important;-webkit-text-fill-color:#fff3da!important;
 }
 .opt-btn,.nav-btn{text-shadow:0 1px 0 rgba(255,255,255,0.16),0 0 10px rgba(120,170,255,0.16)}
 
 /* ── Ultra metallic all-words pass: every reading word gets chrome + purposeful glow ── */
-#main-content :is(p,li,td,th,span,strong,b,small,a,label,summary,dt,dd):not(.btn):not(.badge):not(.exp-tag):not(.nav-badge):not(.cc-action-count):not(.exp-status-badge):not(.nav-hist-btn):not([style*="background"]):not(:is(button,.btn,.badge,.exp-tag,.nav-badge,.nav-hist-btn,.cc-action-count,.cc-intel-value,.exp-status-badge) *),
+#main-content :is(p,li,td,th,span,strong,b,small,a,label,summary,dt,dd):not(.bp-pct):not(.bp-domain-name):not(.btn):not(.badge):not(.exp-tag):not(.nav-badge):not(.cc-action-count):not(.exp-status-badge):not(.nav-hist-btn):not([style*="background"]):not(:is(button,.btn,.badge,.exp-tag,.nav-badge,.nav-hist-btn,.cc-action-count,.cc-intel-value,.exp-status-badge) *),
 aside :is(span,strong,b,small):not([style*="background"]):not(.badge):not(.nav-badge){
   background-image:none!important;
   -webkit-background-clip:border-box!important;background-clip:border-box!important;
-  color:#f2f7ff!important;-webkit-text-fill-color:#f2f7ff!important;
+  color:#fff7e6!important;-webkit-text-fill-color:#fff7e6!important;
   text-shadow:0 1px 2px rgba(0,0,0,0.55)!important;
 }
 
 .nav-btn{text-shadow:0 0 8px rgba(150,190,255,0.35),0 1px 1px rgba(0,0,0,0.6)}
 html[data-effects=off] #main-content :is(p,li,td,th,span,strong,b,small,a,label,summary,dt,dd),
 html[data-effects=off] aside :is(span,strong,b,small){
-  background-image:none!important;color:#e8f1fc!important;-webkit-text-fill-color:#e8f1fc!important;text-shadow:none!important;
+  background-image:none!important;color:#fff3da!important;-webkit-text-fill-color:#fff3da!important;text-shadow:none!important;
 }
 h1,h2,.hero-title,.pod-hero-title{text-shadow:0 1px 2px rgba(0,0,0,0.6),0 0 14px rgba(150,190,255,0.28)!important}
 .nav-btn,.opt-btn{text-shadow:0 1px 2px rgba(0,0,0,0.6)}
+
+/* ── Gold-over-grey pass: warm muted text, gold progress system, blueprint category glow ── */
+:root{--muted:#d3b57e!important}
+body .progress-wrap{
+  background:linear-gradient(180deg,rgba(255,196,96,0.10),rgba(24,16,4,0.55));
+  border:1px solid rgba(255,196,96,0.14);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.6);
+  overflow:hidden;position:relative;
+}
+body .progress-fill{
+  background:linear-gradient(90deg,#8a6414 0%,#e9a92f 38%,#ffe9a8 55%,#e9a92f 72%,#fff3c4 100%);
+  box-shadow:0 0 12px rgba(233,169,47,0.55),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(0,0,0,0.3);
+  position:relative;
+}
+body .progress-fill::after{
+  content:'';position:absolute;top:0;bottom:0;left:-45%;width:38%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent);
+  animation:ccBarShine 3.8s ease-in-out infinite;
+}
+body .bp-track{
+  background:linear-gradient(180deg,rgba(255,196,96,0.16),rgba(24,16,4,0.65))!important;
+  border:1px solid rgba(255,196,96,0.22);
+  box-shadow:inset 0 1px 4px rgba(0,0,0,0.7),inset 0 -1px 0 rgba(255,220,150,0.12);
+  border-radius:999px;overflow:hidden;position:relative;
+}
+.bp-fill{border-radius:999px;position:relative}
+#main-content .bp-domain-name,#main-content .bp-pct{
+  background-image:linear-gradient(180deg,#ffffff 0%,var(--dc,#FFB020) 55%,#fff3c4 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent;
+  text-shadow:none!important;
+  filter:drop-shadow(0 0 6px color-mix(in srgb,var(--dc,#FFB020) 55%,transparent));
+}
+@media(prefers-reduced-motion:reduce){body .progress-fill::after{animation:none!important}}
