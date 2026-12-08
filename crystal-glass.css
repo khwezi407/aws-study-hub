@@ -78,3 +78,88 @@ html #main-content .flashcard-back{background:linear-gradient(135deg,rgba(8,38,3
 @keyframes ccDotFade{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 .cc-pt{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:reduce){.cc-intel-card::after,.cc-intel-card::before,.cc-intel-icon-wrap,.cc-intel-card-shine,.cc-domain-fill,.cc-domain-fill::before,.cc-intel-bar-fill,.cc-chart-line,.cc-chart-under,.cc-chart-card svg path[fill="url(#sgArea)"],.cc-pt,.cc-last-dot,.cc-last-halo{animation:none!important}}
+
+/* ── Ultra-premium metallic elevation: intel stat cards (pic3) + quick actions (pic2) ── */
+.cc-intel-card{
+  background:
+    radial-gradient(150px 90px at 88% -10%, var(--cc-card-glow,rgba(8,123,255,0.12)), transparent 65%),
+    linear-gradient(150deg, rgba(10,20,44,0.98) 0%, rgba(5,10,26,0.99) 58%, rgba(3,7,18,1) 100%)!important;
+  border:1px solid rgba(255,255,255,0.10);
+  box-shadow:0 6px 32px rgba(0,0,0,0.6),0 0 24px var(--cc-card-glow,rgba(8,123,255,0.12)),inset 0 1px 0 rgba(255,255,255,0.09),inset 0 -20px 34px rgba(0,0,0,0.35)!important;
+}
+.cc-intel-card::before{
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--cc-card-accent,rgba(8,123,255,0.5)),#ffffff,var(--cc-card-accent,rgba(8,123,255,0.5)),transparent);
+  background-size:200% 100%;
+  animation:ccMetalSlide 6s linear infinite;
+}
+@keyframes ccMetalSlide{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.cc-intel-value{
+  background:linear-gradient(180deg,#ffffff 0%,var(--cc-value,#8bcfff) 42%,var(--cc-value,#8bcfff) 58%,rgba(255,255,255,0.72) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent;
+  text-shadow:none!important;
+  filter:drop-shadow(0 0 14px var(--cc-card-accent,rgba(8,123,255,0.35))) drop-shadow(0 2px 6px rgba(0,0,0,0.45));
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+}
+.cc-intel-bar{
+  height:5px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.11),rgba(255,255,255,0.03));
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,0.65),inset 0 -1px 0 rgba(255,255,255,0.05);
+}
+.cc-intel-bar-fill{position:relative}
+.cc-intel-bar-fill::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,0.5),transparent 45%,rgba(0,0,0,0.28));
+}
+.cc-intel-bar-fill::before{
+  content:'';position:absolute;top:0;bottom:0;left:-45%;width:38%;border-radius:inherit;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);
+  animation:ccBarShine 3.8s ease-in-out infinite;
+}
+@keyframes ccBarShine{0%{left:-45%}55%{left:112%}100%{left:112%}}
+.cc-intel .cc-intel-card:nth-child(2) .cc-intel-bar-fill::before{animation-delay:-1.2s}
+.cc-intel .cc-intel-card:nth-child(3) .cc-intel-bar-fill::before{animation-delay:-2.4s}
+.cc-intel .cc-intel-card:nth-child(4) .cc-intel-bar-fill::before{animation-delay:-3.1s}
+.cc-action-btn{
+  background:
+    radial-gradient(130px 80px at 86% -12%, color-mix(in srgb,var(--cc-color,rgba(233,169,47,0.6)) 26%, transparent), transparent 65%),
+    linear-gradient(150deg,rgba(10,20,46,0.98),rgba(4,9,24,1));
+  border:1px solid rgba(255,255,255,0.10);
+  padding:1.1rem .85rem;
+  box-shadow:0 6px 28px rgba(0,0,0,0.55),0 0 18px color-mix(in srgb,var(--cc-color,rgba(233,169,47,0.6)) 12%, transparent),inset 0 1px 0 rgba(255,255,255,0.09),inset 0 -18px 30px rgba(0,0,0,0.35);
+}
+.cc-action-btn::before{
+  height:3px;transform:none;opacity:.95;
+  background:linear-gradient(90deg,transparent,var(--cc-color,rgba(233,169,47,0.6)),#fff6da,var(--cc-color,rgba(233,169,47,0.6)),transparent);
+  background-size:200% 100%;
+  animation:ccMetalSlide 3.5s linear infinite;
+}
+.cc-action-btn::after{opacity:.55;animation:ccActionGlow 7s ease-in-out infinite alternate}
+@keyframes ccActionGlow{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-26px,16px) scale(1.3)}}
+.cc-actions .cc-action-btn:nth-child(2)::after{animation-delay:-2s}
+.cc-actions .cc-action-btn:nth-child(3)::after{animation-delay:-4s}
+.cc-actions .cc-action-btn:nth-child(4)::after{animation-delay:-1s}
+.cc-action-btn:hover{
+  border-color:color-mix(in srgb,var(--cc-color,rgba(233,169,47,0.6)) 55%,rgba(255,255,255,0.18));
+  box-shadow:0 16px 46px rgba(0,0,0,0.6),0 0 32px color-mix(in srgb,var(--cc-color,rgba(233,169,47,0.6)) 32%, transparent),inset 0 1px 0 rgba(255,255,255,0.14),inset 0 -18px 30px rgba(0,0,0,0.3);
+}
+.cc-action-img{
+  width:46px;height:46px;
+  filter:drop-shadow(0 0 12px var(--cc-color,rgba(233,169,47,0.5))) drop-shadow(0 4px 10px rgba(0,0,0,0.55));
+  animation:ccIconFloat 5s ease-in-out infinite alternate;
+}
+@keyframes ccIconFloat{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
+.cc-actions .cc-action-btn:nth-child(2) .cc-action-img{animation-delay:-1.6s}
+.cc-actions .cc-action-btn:nth-child(3) .cc-action-img{animation-delay:-3.2s}
+.cc-actions .cc-action-btn:nth-child(4) .cc-action-img{animation-delay:-.8s}
+.cc-action-label{letter-spacing:.05em;text-shadow:0 1px 10px rgba(0,0,0,0.65)}
+.cc-action-count{
+  background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04));
+  border:1px solid color-mix(in srgb,var(--cc-color,rgba(233,169,47,0.6)) 45%,transparent);
+  color:#EAF2FF;font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.20),0 0 12px color-mix(in srgb,var(--cc-color,rgba(233,169,47,0.6)) 25%,transparent);
+}
+@media(prefers-reduced-motion:reduce){.cc-action-btn::before,.cc-action-btn::after,.cc-action-img,.cc-intel-card::before,.cc-intel-bar-fill::before{animation:none!important}}

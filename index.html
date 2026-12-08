@@ -2725,7 +2725,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <link rel="stylesheet" href="atelier-finish.css">
 <link rel="stylesheet" href="readability.css">
 <link rel="stylesheet" href="refined-glass.css">
-<link rel="stylesheet" href="crystal-glass.css?v=19">
+<link rel="stylesheet" href="crystal-glass.css?v=20">
 <link rel="stylesheet" href="dashboard-jewels.css">
 <link rel="stylesheet" href="mobile-adapt.css">
 <script src="readability.js"></script>
@@ -4057,7 +4057,7 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
       <div class="cc-intel-icon-wrap" style="background:linear-gradient(145deg,rgba(255,200,80,0.25),rgba(200,120,0,0.15));border:1px solid rgba(255,153,0,0.4);box-shadow:0 4px 16px rgba(255,153,0,0.3),inset 0 1px 0 rgba(255,220,100,0.3)">
         <img src="assets/09-aws-rocket.png" alt="" onerror="this.style.display='none';this.parentElement.textContent='🚀'">
       </div>
-      <div class="cc-intel-value" style="color:var(--gold);text-shadow:0 0 20px rgba(233,169,47,0.4)">${streak.count}</div>
+      <div class="cc-intel-value" style="--cc-value:var(--gold);color:var(--gold);text-shadow:0 0 20px rgba(233,169,47,0.4)">${streak.count}</div>
       <div class="cc-intel-label">Day Streak</div>
       <div class="cc-intel-sub">${streak.count>=7?'🔥 On Fire!':streak.count>=3?'⚡ Building!':'Start today'}</div>
       <div class="cc-intel-bar">
@@ -4071,7 +4071,7 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
       <div class="cc-intel-icon-wrap" style="background:linear-gradient(145deg,rgba(${scoreColorRgb},0.2),rgba(${scoreColorRgb},0.08));border:1px solid rgba(${scoreColorRgb},0.4);box-shadow:0 4px 16px rgba(${scoreColorRgb},0.3),inset 0 1px 0 rgba(255,255,255,0.15)">
         <img src="assets/04-aws-certified-badge.png" alt="" onerror="this.style.display='none';this.parentElement.textContent='🎯'">
       </div>
-      <div class="cc-intel-value" style="color:${scoreColor};text-shadow:0 0 20px ${scoreColor}60">${score}<span style="font-size:1.1rem">%</span></div>
+      <div class="cc-intel-value" style="--cc-value:${scoreColor};color:${scoreColor};text-shadow:0 0 20px ${scoreColor}60">${score}<span style="font-size:1.1rem">%</span></div>
       <div class="cc-intel-label">Exam Readiness</div>
       <div class="cc-intel-sub">${score>=90?'Exam ready!':score>=70?'Looking good':'Keep going'}</div>
       <div class="cc-intel-bar">
@@ -4085,7 +4085,7 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
       <div class="cc-intel-icon-wrap" style="background:linear-gradient(145deg,rgba(180,130,255,0.2),rgba(100,50,200,0.15));border:1px solid rgba(139,92,246,0.4);box-shadow:0 4px 16px rgba(139,92,246,0.3),inset 0 1px 0 rgba(200,170,255,0.3)">
         <img src="assets/05-crown-achievement.png" alt="" onerror="this.style.display='none';this.parentElement.textContent='⚡'">
       </div>
-      <div class="cc-intel-value" style="color:var(--purple2);text-shadow:0 0 20px rgba(128,85,245,0.4)">${xp>=1000?Math.floor(xp/1000)+'k':xp}</div>
+      <div class="cc-intel-value" style="--cc-value:var(--purple2);color:var(--purple2);text-shadow:0 0 20px rgba(128,85,245,0.4)">${xp>=1000?Math.floor(xp/1000)+'k':xp}</div>
       <div class="cc-intel-label">Total XP</div>
       <div class="cc-intel-sub">Level ${level} · ${200-xpInLevel} to next</div>
       <div class="cc-intel-bar">
@@ -4099,7 +4099,7 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
       <div class="cc-intel-icon-wrap" style="background:linear-gradient(145deg,rgba(8,123,255,0.2),rgba(0,100,200,0.15));border:1px solid rgba(8,123,255,0.4);box-shadow:0 4px 16px rgba(8,123,255,0.3),inset 0 1px 0 rgba(80,180,255,0.3)">
         <img src="aws_learning_galaxy_individual_icons/09-analytics.png" alt="" onerror="this.style.display='none';this.parentElement.textContent='📊'">
       </div>
-      <div class="cc-intel-value" style="color:var(--blue2);text-shadow:0 0 20px rgba(8,123,255,0.4)">${totalAttempted}</div>
+      <div class="cc-intel-value" style="--cc-value:var(--blue2);color:var(--blue2);text-shadow:0 0 20px rgba(8,123,255,0.4)">${totalAttempted}</div>
       <div class="cc-intel-label">Questions Done</div>
       <div class="cc-intel-sub">${totalQs>0?Math.round(totalAttempted/totalQs*100):0}% of ${totalQs} total</div>
       <div class="cc-intel-bar">
@@ -4125,7 +4125,7 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
       </div>
       <!-- Chart area -->
       <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(8,123,255,0.1);background:rgba(0,0,0,0.3)">
-        <svg viewBox="0 0 ${sparkW+64} ${sparkH+32}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;min-height:90px">
+        <svg viewBox="0 0 ${sparkW+64} ${sparkH+32}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;min-height:90px;font-variant-numeric:tabular-nums">
           <defs>
             <linearGradient id="sgArea" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="${scoreColor}" stop-opacity="0.26"/>
@@ -4153,6 +4153,15 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
               <stop offset="58%" stop-color="${scoreColor}"/>
               <stop offset="100%" stop-color="${scoreColor}" stop-opacity="0.55"/>
             </radialGradient>
+            <linearGradient id="sgNumSilver" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#C9D6EA"/><stop offset="58%" stop-color="#8FA3BF"/><stop offset="100%" stop-color="#E8EEF7"/>
+            </linearGradient>
+            <linearGradient id="sgNumGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF8E1"/><stop offset="38%" stop-color="#FFD97A"/><stop offset="56%" stop-color="#C98F1F"/><stop offset="78%" stop-color="#F5C860"/><stop offset="100%" stop-color="#FFE9A8"/>
+            </linearGradient>
+            <linearGradient id="sgPassNum" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8FF5D2"/><stop offset="55%" stop-color="#10C995"/><stop offset="100%" stop-color="#4AE3B5"/>
+            </linearGradient>
             <filter id="sgGlow"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
             <filter id="sgSoft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
             <filter id="dotGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -4160,12 +4169,13 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
           <!-- Y-axis labels -->
           ${[100,75,50,25,0].map((v,i)=>{
             const gy=16+((100-v)/100)*sparkH;
-            return `<text x="1" y="${gy+3}" font-size="7" fill="rgba(255,255,255,0.22)" font-weight="700" text-anchor="start">${v}</text>
+            return `<text x="24" y="${gy+3}" font-size="7.5" fill="url(#sgNumSilver)" opacity=".85" font-weight="700" text-anchor="end">${v}</text>
+                    <line x1="25.5" y1="${gy}" x2="28" y2="${gy}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
                     <line x1="28" y1="${gy}" x2="${sparkW+28}" y2="${gy}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>`;
           }).join('')}
           <!-- 70% pass line -->
           ${(()=>{const py=16+((100-70)/100)*sparkH;return `<line x1="28" y1="${py}" x2="${sparkW+28}" y2="${py}" stroke="rgba(16,201,149,0.14)" stroke-width="3.5"/><line x1="28" y1="${py}" x2="${sparkW+28}" y2="${py}" stroke="rgba(16,201,149,0.4)" stroke-width="1" stroke-dasharray="4 3"/>
-          <text x="32" y="${py-3}" text-anchor="start" font-size="7" fill="rgba(16,201,149,0.85)" font-weight="800">Pass — 70</text>`;})()}
+          <text x="32" y="${py-3}" text-anchor="start" font-size="7.5" fill="url(#sgPassNum)" font-weight="800" letter-spacing=".5">Pass — 70</text>`;})()}
           <!-- Area + line (offset by 28px for y-axis labels) -->
           <g transform="translate(28,16)">
             <path d="${linePath} L${sparkW},${sparkH} L0,${sparkH} Z" fill="url(#sgArea)"/>
@@ -4174,8 +4184,8 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
             <path d="${linePath}" fill="none" stroke="url(#sgSheen)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity=".5" style="mix-blend-mode:screen"/>
             ${sparkYs.map((y,i)=>{
               const last=i===sparkYs.length-1, v=sparkData[i], showLabel=v>0||i===0;
-              const lx=last?sparkW+20:sparkXs[i];
-              const ly=v>=90?y+16:(v>=58&&v<=82?y+17:y-9);
+              const lx=last?sparkW+20:(i===0?3:sparkXs[i]);
+              const ly=v>=90?y+16:y-10;
               const hollow=v===0&&!last;
               const delay=(0.35+i*0.12).toFixed(2);
               const ptAnim=last?`style="animation:ccDotFade .5s ease 1.15s both,ccDotPulse 1.8s ease-in-out 1.65s infinite alternate"`:`style="animation-delay:${delay}s"`;
@@ -4185,7 +4195,7 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
                   ? `<circle cx="${sparkXs[i]}" cy="${y}" r="3.2" fill="rgba(3,8,20,0.9)" stroke="${scoreColor}" stroke-width="1.3" opacity=".9"><title>Session ${i+1}: ${v}%</title></circle><circle cx="${sparkXs[i]}" cy="${y}" r="1" fill="${scoreColor}" opacity=".5"/>`
                   : `<circle cx="${sparkXs[i]}" cy="${y}" r="3.4" fill="url(#sgDot)" stroke="rgba(255,255,255,0.3)" stroke-width="0.7"><title>Session ${i+1}: ${v}%</title></circle><circle cx="${sparkXs[i]-1.1}" cy="${y-1.2}" r="1" fill="#ffffff" opacity=".85"/>`}
               </g>
-              ${showLabel?`<text x="${lx}" y="${ly}" text-anchor="${last?'end':'middle'}" font-size="8.5" fill="rgba(234,242,255,0.92)" font-weight="700" style="text-shadow:0 0 6px rgba(0,0,0,.65)">${v}%</text>`:''}`;
+              ${showLabel?`<text x="${lx}" y="${ly}" text-anchor="${last?'end':(i===0?'start':'middle')}" font-size="9" fill="url(#sgNumGold)" font-weight="800" style="paint-order:stroke;stroke:rgba(4,10,24,0.62);stroke-width:2.6px">${v}%</text>`:''}`;
             }).join('')}
           </g>
         </svg>
