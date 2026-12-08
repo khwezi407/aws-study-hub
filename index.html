@@ -2725,7 +2725,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <link rel="stylesheet" href="atelier-finish.css">
 <link rel="stylesheet" href="readability.css">
 <link rel="stylesheet" href="refined-glass.css">
-<link rel="stylesheet" href="crystal-glass.css?v=18">
+<link rel="stylesheet" href="crystal-glass.css?v=19">
 <link rel="stylesheet" href="dashboard-jewels.css">
 <link rel="stylesheet" href="mobile-adapt.css">
 <script src="readability.js"></script>
@@ -4125,19 +4125,36 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
       </div>
       <!-- Chart area -->
       <div style="position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(8,123,255,0.1);background:rgba(0,0,0,0.3)">
-        <svg viewBox="0 0 ${sparkW+40} ${sparkH+32}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;min-height:90px">
+        <svg viewBox="0 0 ${sparkW+64} ${sparkH+32}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;min-height:90px">
           <defs>
             <linearGradient id="sgArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${scoreColor}" stop-opacity="0.35"/>
-              <stop offset="60%" stop-color="${scoreColor}" stop-opacity="0.08"/>
+              <stop offset="0%" stop-color="${scoreColor}" stop-opacity="0.26"/>
+              <stop offset="40%" stop-color="${scoreColor}" stop-opacity="0.10"/>
+              <stop offset="75%" stop-color="${scoreColor}" stop-opacity="0.03"/>
               <stop offset="100%" stop-color="${scoreColor}" stop-opacity="0"/>
             </linearGradient>
             <linearGradient id="sgLine" x1="0" y1="0" x2="1" y2="0">
+              <animateTransform attributeName="gradientTransform" type="translate" values="-0.22 0;0.22 0;-0.22 0" dur="8s" repeatCount="indefinite"/>
               <stop offset="0%" stop-color="${scoreColor}"/>
-              <stop offset="62%" stop-color="#FFB020"/>
-              <stop offset="100%" stop-color="${score>=70?'#10C995':scoreColor}"/>
+              <stop offset="34%" stop-color="${scoreColor}"/>
+              <stop offset="50%" stop-color="#FFF6D8"/>
+              <stop offset="66%" stop-color="${scoreColor}"/>
+              <stop offset="100%" stop-color="${score>=70?'#10C995':'#FFE9A8'}"/>
             </linearGradient>
+            <linearGradient id="sgSheen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.14"/>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.16"/>
+            </linearGradient>
+            <radialGradient id="sgDot" cx="0.38" cy="0.3" r="0.85">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="32%" stop-color="#FFE9B0"/>
+              <stop offset="58%" stop-color="${scoreColor}"/>
+              <stop offset="100%" stop-color="${scoreColor}" stop-opacity="0.55"/>
+            </radialGradient>
             <filter id="sgGlow"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="sgSoft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter>
             <filter id="dotGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
           <!-- Y-axis labels -->
@@ -4147,19 +4164,28 @@ function renderHomeCommandCenter(days,due,overall,mockCount,totalAttempted,domai
                     <line x1="28" y1="${gy}" x2="${sparkW+28}" y2="${gy}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>`;
           }).join('')}
           <!-- 70% pass line -->
-          ${(()=>{const py=16+((100-70)/100)*sparkH;return `<line x1="28" y1="${py}" x2="${sparkW+28}" y2="${py}" stroke="rgba(16,201,149,0.35)" stroke-width="1" stroke-dasharray="4 3"/>
+          ${(()=>{const py=16+((100-70)/100)*sparkH;return `<line x1="28" y1="${py}" x2="${sparkW+28}" y2="${py}" stroke="rgba(16,201,149,0.14)" stroke-width="3.5"/><line x1="28" y1="${py}" x2="${sparkW+28}" y2="${py}" stroke="rgba(16,201,149,0.4)" stroke-width="1" stroke-dasharray="4 3"/>
           <text x="32" y="${py-3}" text-anchor="start" font-size="7" fill="rgba(16,201,149,0.85)" font-weight="800">Pass — 70</text>`;})()}
           <!-- Area + line (offset by 28px for y-axis labels) -->
           <g transform="translate(28,16)">
             <path d="${linePath} L${sparkW},${sparkH} L0,${sparkH} Z" fill="url(#sgArea)"/>
-            <path d="${linePath}" pathLength="100" fill="none" stroke="url(#sgLine)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#sgGlow)" opacity=".95"/>
+            <path class="cc-chart-under" d="${linePath}" pathLength="100" fill="none" stroke="${scoreColor}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" filter="url(#sgSoft)" opacity=".3"/>
+            <path class="cc-chart-line" d="${linePath}" pathLength="100" fill="none" stroke="url(#sgLine)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" filter="url(#sgGlow)" opacity=".97"/>
+            <path d="${linePath}" fill="none" stroke="url(#sgSheen)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity=".5" style="mix-blend-mode:screen"/>
             ${sparkYs.map((y,i)=>{
               const last=i===sparkYs.length-1, v=sparkData[i], showLabel=v>0||i===0;
-              const lx=last?sparkW+24:sparkXs[i];
+              const lx=last?sparkW+20:sparkXs[i];
               const ly=v>=90?y+16:(v>=58&&v<=82?y+17:y-9);
               const hollow=v===0&&!last;
-              return `<circle cx="${sparkXs[i]}" cy="${y}" r="4" ${last?'class="cc-last-dot"':''} fill="${hollow?'rgba(3,8,20,0.85)':scoreColor}" stroke="${scoreColor}" stroke-width="2" filter="url(#dotGlow)" opacity=".95"><title>Session ${i+1}: ${v}%</title></circle>
-              ${showLabel?`<text x="${lx}" y="${ly}" text-anchor="${last?'end':'middle'}" font-size="9" fill="rgba(255,255,255,0.85)" font-weight="800" style="text-shadow:0 0 6px rgba(0,0,0,.65)">${v}%</text>`:''}`;
+              const delay=(0.35+i*0.12).toFixed(2);
+              const ptAnim=last?`style="animation:ccDotFade .5s ease 1.15s both,ccDotPulse 1.8s ease-in-out 1.65s infinite alternate"`:`style="animation-delay:${delay}s"`;
+              return `<g class="cc-pt ${last?'cc-last-dot':''}" ${ptAnim}>
+                ${last?`<circle cx="${sparkXs[i]}" cy="${y}" r="9" fill="none" stroke="${scoreColor}" stroke-width="1.2" class="cc-last-halo" opacity=".4"/>`:''}
+                ${hollow
+                  ? `<circle cx="${sparkXs[i]}" cy="${y}" r="3.2" fill="rgba(3,8,20,0.9)" stroke="${scoreColor}" stroke-width="1.3" opacity=".9"><title>Session ${i+1}: ${v}%</title></circle><circle cx="${sparkXs[i]}" cy="${y}" r="1" fill="${scoreColor}" opacity=".5"/>`
+                  : `<circle cx="${sparkXs[i]}" cy="${y}" r="3.4" fill="url(#sgDot)" stroke="rgba(255,255,255,0.3)" stroke-width="0.7"><title>Session ${i+1}: ${v}%</title></circle><circle cx="${sparkXs[i]-1.1}" cy="${y-1.2}" r="1" fill="#ffffff" opacity=".85"/>`}
+              </g>
+              ${showLabel?`<text x="${lx}" y="${ly}" text-anchor="${last?'end':'middle'}" font-size="8.5" fill="rgba(234,242,255,0.92)" font-weight="700" style="text-shadow:0 0 6px rgba(0,0,0,.65)">${v}%</text>`:''}`;
             }).join('')}
           </g>
         </svg>
