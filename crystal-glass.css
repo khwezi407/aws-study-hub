@@ -166,13 +166,13 @@ html #main-content .flashcard-back{background:linear-gradient(135deg,rgba(8,38,3
 
 /* ── Metallic typography system: silver chrome UI text, gold chrome page titles ── */
 h1, h2, h3, h4, .hero-title, .tb-title, .pod-hero-title, .pod-np-title, .pod-card-title, .pod-cat-title, .coach-title, .coach-step-title, .card-header-title, .cc-header-title, .cc-chart-title-left, .cc-intel-label, .cc-action-label, .sidebar-section-label, .sidebar-brand-name, .stat-num, .stat-label, .mp-title, .mp-panel-title, .mp-block-title, .mp-week-title, .mp-how-title, .mp-home-title, .mission-title, .challenge-title, .pmodal-title, .pmodal-label, .home-rec-title, .rec-method-title, .rec-day-title, .q-stem, .exp-section-label, .exp-feynman-label, .eww-label, .fc3-answer-label, .fc3-story-label, .pod-section-label, .kt-hook-label, .mission-label, .mission-clock-label, .challenge-label, .ach-label, .ach-card-label, .domain-card-name, .cc-countdown-compact-days, .cc-countdown-compact-label, .cc-countdown-compact-date, .confusion-count, .topbar-name, .domain-ring-label, .mp-ring-label, .gx-center-label, .gx-node-label, .cc-target-ring-label, .cc-domain-label, .hero-target-label, .home-rec-days-label, .home-rec-score-label, .rec-urgency-label{
-  background-image:linear-gradient(180deg,#ffffff 0%,#ffeec2 30%,#e9b84a 52%,#fff3c4 72%,#ffffff 100%);
+  background-image:linear-gradient(180deg,#fff8e1 0%,#ffe9a8 30%,#f7d774 52%,#fff3c4 72%,#ffffff 100%);
   -webkit-background-clip:text;background-clip:text;
   color:transparent!important;-webkit-text-fill-color:transparent;
   text-shadow:0 1px 2px rgba(0,0,0,0.6)!important;
 }
 h1,.hero-title,.pod-hero-title{
-  background-image:linear-gradient(180deg,#ffffff 0%,#ffeec2 30%,#e9b84a 52%,#fff3c4 72%,#ffffff 100%);
+  background-image:linear-gradient(180deg,#fff8e1 0%,#ffe9a8 30%,#f7d774 52%,#fff3c4 72%,#ffffff 100%);
 }
 .btn{text-shadow:0 1px 0 rgba(255,255,255,0.22),0 -1px 2px rgba(0,0,0,0.45)}
 html[data-effects=off] :is(h1, h2, h3, h4, .hero-title, .tb-title, .pod-hero-title, .pod-np-title, .pod-card-title, .pod-cat-title, .coach-title, .coach-step-title, .card-header-title, .cc-header-title, .cc-chart-title-left, .cc-intel-label, .cc-action-label, .sidebar-section-label, .sidebar-brand-name, .stat-num, .stat-label, .mp-title, .mp-panel-title, .mp-block-title, .mp-week-title, .mp-how-title, .mp-home-title, .mission-title, .challenge-title, .pmodal-title, .pmodal-label, .home-rec-title, .rec-method-title, .rec-day-title, .q-stem, .exp-section-label, .exp-feynman-label, .eww-label, .fc3-answer-label, .fc3-story-label, .pod-section-label, .kt-hook-label, .mission-label, .mission-clock-label, .challenge-label, .ach-label, .ach-card-label, .domain-card-name, .cc-countdown-compact-days, .cc-countdown-compact-label, .cc-countdown-compact-date, .confusion-count, .topbar-name, .domain-ring-label, .mp-ring-label, .gx-center-label, .gx-node-label, .cc-target-ring-label, .cc-domain-label, .hero-target-label, .home-rec-days-label, .home-rec-score-label, .rec-urgency-label){
@@ -235,3 +235,13 @@ body .bp-track{
 body .progress-fill::after{animation:ccFillShine 3.4s ease-in-out infinite}
 @keyframes ccFillShine{0%{left:-40%;opacity:0}10%{opacity:1}46%{left:62%;opacity:1}56%{left:62%;opacity:0}100%{left:62%;opacity:0}}
 @media(prefers-reduced-motion:reduce){body .progress-fill::after{animation:none!important}}
+
+/* Vibrant gold surfaces: black text on gold for clarity */
+body .btn-primary{
+  background-image:linear-gradient(180deg,#fff3c4 0%,#ffd97a 30%,#f0b73c 55%,#e9a92f 78%,#c98f1f 100%)!important;
+  box-shadow:0 0 18px rgba(233,169,47,0.45),inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -2px 6px rgba(122,79,0,0.45)!important;
+  color:#241703!important;-webkit-text-fill-color:#241703!important;
+  text-shadow:0 1px 0 rgba(255,240,200,0.45)!important;
+}
+body .btn-primary *{color:#241703!important;-webkit-text-fill-color:#241703!important}
+body .btn-primary:hover{filter:brightness(1.07)}
