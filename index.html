@@ -3176,26 +3176,68 @@ const SVC_EXTRA={
 };
 for(const k in SVC_EXTRA){if(!SVC[k]) SVC[k]=SVC_EXTRA[k];}
 
+const SVC_CATEGORIES={
+ 'CloudTrail':'Security & Observability','CloudWatch':'Monitoring','Config':'Governance & Compliance',
+ 'Trusted Advisor':'Governance & Cost','Inspector':'Security','GuardDuty':'Security','Macie':'Security',
+ 'Security Hub':'Security','Detective':'Security','Shield':'Security','WAF':'Security','Shield Advanced':'Security',
+ 'KMS':'Security','CloudHSM':'Security','Secrets Manager':'Security','Certificate Manager':'Security','Artifact':'Compliance',
+ 'IAM':'Identity & Access','Cognito':'Identity','SSO':'Identity',
+ 'EC2':'Compute','Auto Scaling':'Compute','Lambda':'Compute','Fargate':'Compute','EKS':'Compute','Elastic Beanstalk':'Compute','OpsWorks':'Compute',
+ 'S3':'Storage','EBS':'Storage','EFS':'Storage','Storage Gateway':'Storage','Glacier':'Storage','Snowball':'Migration','Snowmobile':'Migration',
+ 'RDS':'Database','Aurora':'Database','DynamoDB':'Database','ElastiCache':'Database','Redshift':'Database','DocumentDB':'Database','Neptune':'Database','MemoryDB':'Database',
+ 'VPC':'Networking','Direct Connect':'Networking','VPN':'Networking','Transit Gateway':'Networking','Route 53':'Networking','CloudFront':'Networking','ELB':'Networking','App Mesh':'Networking','Global Accelerator':'Networking','PrivateLink':'Networking','VPC Peering':'Networking','Service Discovery':'Networking',
+ 'CloudFormation':'DevOps','CodeCommit':'DevOps','CodeBuild':'DevOps','CodePipeline':'DevOps','CodeDeploy':'DevOps','OpsWorks':'DevOps',
+ 'SQS':'Integration','SNS':'Integration','EventBridge':'Integration','Kinesis':'Integration','Step Functions':'Integration','AppSync':'Integration','MQ':'Integration','MSK':'Integration','DataSync':'Migration',
+ 'Glue':'Analytics','Athena':'Analytics','EMR':'Analytics','SageMaker':'Machine Learning','Kendra':'Machine Learning','Rekognition':'Machine Learning','Comprehend':'Machine Learning','Lex':'Machine Learning','Polly':'Machine Learning','Transcribe':'Machine Learning','Translate':'Machine Learning','Textract':'Machine Learning','Personalize':'Machine Learning','Forecast':'Machine Learning',
+ 'Organizations':'Governance','Control Tower':'Governance',
+ 'Billing':'Billing','Cost Explorer':'Billing','Cost and Usage Reports':'Billing','Budgets':'Billing','Savings Plans':'Billing','Reserved Instances':'Billing','Dedicated Hosts':'Billing','Dedicated Instances':'Billing','Spot Instances':'Billing','On-Demand':'Billing',
+ 'Support':'Support','Professional Services':'Support','AWS Marketplace':'Support','Partner Network':'Support'
+};
+function svcCategory(key){
+  const k=String(key||'');
+  const base=k.replace(/\s*\([^)]*\)$/,'').trim();
+  if(SVC_CATEGORIES[base]) return SVC_CATEGORIES[base];
+  if(SVC_CATEGORIES[k]) return SVC_CATEGORIES[k];
+  return 'AWS Service';
+}
 const EXAM_PATTERNS=[['who did what|who took this action|who deleted|API call|API activity','CloudTrail — records every API call with who, what, when and where'],['CPU utilization|metric|alarm|threshold|dashboard|monitor.*performance','CloudWatch — collects metrics, logs and triggers alarms'],['configuration change|compliance rule|resource.*state.*over time|drift','AWS Config — tracks resource configuration changes and checks compliance'],['best practice.*recommendation|cost optim.*recommend|service limit','Trusted Advisor — recommendations across cost, security, performance, fault tolerance'],['vulnerability|CVE|patch.*EC2|network exposure.*EC2','Inspector — scans EC2 instances and container images for vulnerabilities'],['threat|malicious|reconnaissance|compromis.*account|unusual.*API','GuardDuty — ML threat detection from CloudTrail, VPC Flow and DNS logs'],['sensitive data|PII|personally identifiable|classify.*S3','Macie — discovers and classifies sensitive data in S3'],['security finding.*aggregat|single.*pane.*security|consolidate.*security','Security Hub — aggregates findings from GuardDuty, Inspector, Macie'],['root cause.*security|investigat.*finding','Detective — investigates security findings using graph analysis'],['DDoS','Shield (Standard=free/auto, Advanced=$3000/mo) or WAF for Layer 7'],['SQL injection|XSS|cross-site scripting|web.*vulnerability|Layer 7','WAF — inspects HTTP/HTTPS requests and blocks web exploits'],['encryption key|encrypt.*data.*rest|KMS','KMS — manages encryption keys. CloudHSM for dedicated single-tenant HSMs'],['database password|secret.*rotat|API key.*rotat','Secrets Manager — stores and auto-rotates secrets via Lambda'],['SSL certificate|TLS certificate|HTTPS','Certificate Manager (ACM) — free with AWS services'],['compliance report|SOC|ISO 27001|PCI.*report|audit.*report','Artifact — portal for downloading compliance reports'],['temporary.*credential|role.*EC2|role.*Lambda','IAM Role — provides temporary credentials, no permanent access keys'],['least privilege','grant only the minimum permissions needed'],['MFA|multi-factor','adds a second factor on top of password'],['mobile.*auth|social.*identity|Google.*Facebook.*auth','Cognito — user authentication with social identity providers'],['multiple account|central.*billing|consolidate.*billing','Organizations — groups accounts, consolidated billing, SCP guardrails'],['guardrail.*override|prevent.*even.*admin','SCP — Service Control Policy, overrides even AdministratorAccess'],['landing zone|multi-account.*setup.*best practice','Control Tower — automates landing zone setup'],['infrastructure.*code|template.*resource|IaC','CloudFormation — define resources in JSON/YAML templates'],['NoSQL|key-value|single-digit.*millisecond','DynamoDB — managed serverless NoSQL'],['data warehouse|analytic.*SQL|petabyte|OLAP','Redshift — petabyte-scale data warehouse'],['in-memory cache|reduce.*read.*load|session.*cache','ElastiCache — managed Redis/Memcached cache'],['object storage|bucket|static website|unlimited storage','S3 — object storage, files in buckets'],['block storage|virtual hard drive|attached.*EC2','EBS — block storage attached to one EC2 instance, tied to one AZ'],['shared file|NFS|mount.*multiple.*EC2','EFS — managed NFS file system mountable by many EC2 instances'],['serverless|event.*triggered|no server.*manage','Lambda — serverless compute, runs code on events'],['container.*no.*EC2|serverless.*container','Fargate — serverless container runtime'],['Kubernetes','EKS — managed Kubernetes, AWS runs the control plane'],['deploy.*code.*automatic|PaaS|upload.*code.*AWS.*handle','Elastic Beanstalk — PaaS, upload code, AWS handles deployment'],['message queue|decouple|asynchronous.*process','SQS — managed queue, one consumer per message'],['pub.*sub|fan out|notification.*multiple','SNS — pub/sub, fans out one message to many subscribers'],['domain name|DNS|route.*latency|route.*geolocation','Route 53 — managed DNS with routing policies'],['CDN|content.*delivery|edge.*cache|low latency.*global','CloudFront — CDN, caches at edge locations globally'],['distribute.*traffic|load balanc|health check','ELB — distributes traffic across targets'],['scale.*in.*out|auto.*scal.*EC2|match.*demand','Auto Scaling — automatically adds/removes EC2 instances'],['large.*data.*transfer.*offline|physical device|100.*TB','Snowball/Snowmobile — physical devices for offline data transfer'],['private.*connection.*AWS|dedicated.*physical|bypass.*internet','Direct Connect — dedicated private physical network connection'],['hybrid.*storage|on-prem.*cloud','Storage Gateway — hybrid storage'],['migrate database|minimal downtime','DMS — Database Migration Service'],['SQL.*S3|query.*S3.*without.*load','Athena — serverless SQL on S3 data'],['ETL|extract.*transform.*load','Glue — serverless ETL service'],['cost.*spend.*visual|billing.*history','Cost Explorer — visualises spending'],['budget.*alert|spending.*threshold|notify.*cost.*exceed','Budgets — sets cost/usage thresholds and sends alerts'],['estimate.*cost.*before|pricing.*model','Pricing Calculator — estimates costs before deployment'],['spot.*interrupt|90%.*discount|spare capacity','Spot Instances — up to 90% discount, can be interrupted'],['reserved.*commit|1.*year.*3.*year','Reserved Instances — 1 or 3 year commitment, up to 72% discount'],['savings plan.*flexible','Savings Plans — commit to $/hour, up to 66% discount'],['dedicated.*physical.*server|BYOL|bring.*own.*license','Dedicated Hosts — physical server for you, supports BYOL'],['shared responsibility','AWS secures the cloud (hardware), customer secures in the cloud (data, OS, access)'],['elasticity|scale.*demand','ability to automatically scale resources in and out'],['CapEx.*OpEx|capital.*variable','cloud converts upfront capital expense to pay-as-you-go'],['economies of scale','AWS aggregates demand across millions, lowering per-unit costs'],['loose coupling|decouple','reduce dependencies — SQS and SNS enable this'],['design for failure','assume every component will fail and design to survive it'],['horizontal scal|scale out','adding more instances of the same size'],['high availability|minimal downtime|continue.*during.*failure','deploy across multiple AZs so if one fails, another continues'],['free tier.*12 month|750.*hour.*EC2','12-Month Free Tier: 750 hrs/mo t2.micro EC2, 5GB S3'],['always free|1 million.*Lambda','Always Free: Lambda 1M requests/mo, DynamoDB 25GB — never expires']];
 
 function genRationale(q){
   if(q.rationale&&q.rationale.length>10) return q.rationale;
   const stemLc=q.stem.toLowerCase();
   const correctOpts=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.')));
-  for(const [pattern,answer] of EXAM_PATTERNS){if(stemLc.match(pattern)) return answer+'. This matches the key concept tested.';}
+  for(const [pattern,answer] of EXAM_PATTERNS){if(stemLc.match(pattern)) return answer+'. The question is testing exactly this, so the key concept above is the reason this option is correct.';}
   const correctSvcs=[];
   for(const opt of correctOpts){const text=opt.replace(/^[A-E]\.\s*/,'');for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(text.includes(key)){correctSvcs.push({name:key,desc:SVC[key]});break;}}}
-  if(correctSvcs.length>0) return correctSvcs.map(s=>`${s.name} — ${s.desc}`).join('. ')+'.';
-  return `The correct answer is ${correctOpts.map(o=>o.replace(/^[A-E]\.\s*/,'')).join(', ')}. This best matches the question requirement.`;
+  if(correctSvcs.length>0) return `The correct answer is ${correctOpts.map(o=>o.replace(/^[A-E]\.\s*/,'')).join(', ')}. ${correctSvcs.map(s=>`${s.name} — ${s.desc}`).join('. ')}. This is the service that directly meets the requirement in the question.`;
+  return `The correct answer is ${correctOpts.map(o=>o.replace(/^[A-E]\.\s*/,'')).join(', ')}. It is the option that best matches the requirement asked in the question.`;
+}
+function svcNameOfOptText(text){
+  const t=String(text||'');
+  for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){ if(t.includes(key)) return key; }
+  return null;
 }
 function genWrongRationale(q){
   if(q.wrongRationale&&Object.keys(q.wrongRationale).length>0) return q.wrongRationale;
   const result={};
-  q.options.filter(o=>!q.correct.some(c=>o.startsWith(c+'.'))).forEach(opt=>{
+  const wrongOpts=q.options.filter(o=>!q.correct.some(c=>o.startsWith(c+'.')));
+  const correctTexts=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.'))).map(o=>o.replace(/^[A-E]\.\s*/,''));
+  for(const opt of wrongOpts){
     const letter=opt.charAt(0);const text=opt.replace(/^[A-E]\.\s*/,'');
-    let desc=null;for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(text.includes(key)){desc=`${key} — ${SVC[key]}`;break;}}
-    result[letter]=desc?desc+'. It does not match what the question asks for.':text+' does not address the specific requirement.';
-  });
+    const wrongKey=svcNameOfOptText(text);
+    let why;
+    const cat=wrongKey?svcCategory(wrongKey):null;
+    let correctCat=null;
+    for(const ct of correctTexts){ const ck=svcNameOfOptText(ct); if(ck) correctCat=svcCategory(ck); }
+    if(wrongKey && correctCat && cat && cat!==correctCat){
+      why=`${wrongKey} — ${SVC[wrongKey]}. It belongs to the ${cat} category, but this question is looking for the ${correctCat} answer, so it cannot satisfy the requirement here.`;
+    } else if(wrongKey){
+      why=`${wrongKey} — ${SVC[wrongKey]}. It can be related to the topic, but the question asks for a specific capability that does not match the requirement stated in the stem, so it is the trap option.`;
+    } else {
+      why=`"${text}" is plausible but does not address the specific requirement in the question stem. The correct option is the one that matches the scenario's key constraint.`;
+    }
+    result[letter]=why;
+  }
   return result;
 }
 function getRationale(q){return genRationale(q);}
@@ -5545,9 +5587,9 @@ function attachQuizListeners(){
 function wrongAnswerReason(q,letter,wrongRationale){
   const chosenText=((q.options.find(o=>o.startsWith(letter+'.'))||'').replace(/^[A-E]\.\s*/,'')).trim();
   const base=(wrongRationale&&wrongRationale[letter])||'';
-  let svcName=null;
+  if(base) return base;
+  const svcName=null;
   for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(chosenText.includes(key)){svcName=key;break;}}
-  if(base&&!/does not address the specific requirement/i.test(base)) return base;
   if(svcName) return `${svcName} — ${SVC[svcName]}. That is real AWS, but it does not answer what this question is asking for, so it is the trap option.`;
   return `"${chosenText}" is a plausible-sounding option, but it does not satisfy the exact requirement in the question stem. The correct option is the one that matches the scenario's key constraint.`;
 }

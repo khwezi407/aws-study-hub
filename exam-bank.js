@@ -1432,11 +1432,11 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0066",
   "domain": "Cloud Technology and Services",
   "type": "multi",
-  "stem": "Which tasks are the customer's responsibility according to the AWS shared responsibility model?",
+  "stem": "Which of the following tasks are the customer's responsibility according to the AWS shared responsibility model? (Choose TWO)",
   "options": [
    "A. Establish the global infrastructure.",
-   "B. Perform clientside data encryption.",
-   "C. Configure AM credentials.",
+   "B. Perform client-side data encryption.",
+   "C. Configure IAM credentials.",
    "D. Secure edge locations.",
    "E. Patch Amazon RDS DB instances."
   ],
@@ -1800,7 +1800,7 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0083",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "Which options are AWS cloud adoption framework AWS CAF (the AWS Cloud Adoption Framework) security perspective capabilities?",
+  "stem": "An organization is adopting AWS and wants to follow the AWS Cloud Adoption Framework (AWS CAF). Which of the following capabilities belong to the CAF security perspective? (Choose TWO)",
   "options": [
    "A. Observability",
    "B. Incident and problem management",
@@ -1848,10 +1848,10 @@ window.EXAM_BANK_QUESTIONS = [
   "type": "single",
   "stem": "A company needs to continuously run an experimental workload on an Amazon EC2 instance and stop the instance after 12 hours. Which instance purchasing option will meet this requirement most cost effectively?",
   "options": [
-   "A. Ondemand instances",
-   "B. Reserved instances",
-   "C. Spot instances",
-   "D. Dedicated instances"
+   "A. On-demand.",
+   "B. Spot Instances.",
+   "C. Reserved Instances.",
+   "D. Dedicated Hosts."
   ],
   "correct": [
    "A"
@@ -1892,9 +1892,9 @@ window.EXAM_BANK_QUESTIONS = [
   "type": "single",
   "stem": "Which option is an environment that consists of one or more data centers?",
   "options": [
-   "A. Amazon CloudFront,",
-   "B. Availability Zone,",
-   "C. VPC,",
+   "A. Amazon CloudFront.",
+   "B. Availability Zone.",
+   "C. VPC.",
    "D. AWS Outposts."
   ],
   "correct": [
@@ -4011,7 +4011,7 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0196",
   "domain": "Billing, Pricing, and Support",
   "type": "single",
-  "stem": "A user has a stateful workload that will run on Amazon EC2 for the next 3 years. What is the most coste effective pricing model for this workload?",
+  "stem": "A user has a stateful workload that will run on Amazon EC2 for the next three years without interruption. What is the most cost-effective pricing model for this workload?",
   "options": [
    "A. On demand instances",
    "B. reserved instances",
@@ -4288,7 +4288,7 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0208",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "Which AWS service will meet these requirements?",
+  "stem": "A company runs a public web application behind an Application Load Balancer and wants to block common web exploits such as SQL injection and cross-site scripting. Which AWS service will meet these requirements?",
   "options": [
    "A. AWS network firewall",
    "B. Amazon RDS for SQL server",
@@ -4311,12 +4311,12 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0209",
   "domain": "Billing, Pricing, and Support",
   "type": "single",
-  "stem": "Which EC2 pricing option is the most cost-effective for the company's workload?",
+  "stem": "A company will run a steady-state production workload on Amazon EC2 for the next three years with no plan to change the instance type. Which EC2 pricing option is the most cost-effective for the company's workload?",
   "options": [
    "A. On-demand",
-   "B. dedicated hosts",
-   "C. spot instances",
-   "D. reserved instances"
+   "B. Dedicated hosts",
+   "C. Spot instances",
+   "D. Reserved instances"
   ],
   "correct": [
    "D"
@@ -4519,12 +4519,12 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0218",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "This is an example of which pillar of the AWS Well-Architected Framework?",
+  "stem": "A company automates its deployments, monitors application health and continuously improves its processes based on metrics. This is an example of which pillar of the AWS Well-Architected Framework?",
   "options": [
    "A. Security",
-   "B. performance efficiency",
-   "C. operational excellence",
-   "D. reliability"
+   "B. Performance efficiency",
+   "C. Operational excellence",
+   "D. Reliability"
   ],
   "correct": [
    "C"
@@ -4565,7 +4565,7 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0220",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which AWS service or feature should the company use to right-size the EC2 instances?",
+  "stem": "A company suspects its Amazon EC2 instances are larger than its workloads require and wants AWS to recommend instance types based on utilization data. Which AWS service or feature should the company use to right-size the EC2 instances?",
   "options": [
    "A. AWS Config",
    "B. AWS Cost Anomaly Detection",
@@ -4798,10 +4798,10 @@ window.EXAM_BANK_QUESTIONS = [
   "stem": "Which aspect of security is the customer's responsibility, according to the AWS shared responsibility model?",
   "options": [
    "A. Patch and configuration management",
-   "B. service and communications protection",
-   "C. or zone security",
-   "D. physical and environmental controls",
-   "E. awareness and training"
+   "B. Service and communications protection",
+   "C. Availability Zone security",
+   "D. Physical and environmental controls",
+   "E. Awareness and training"
   ],
   "correct": [
    "A"
@@ -5144,12 +5144,12 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0245",
   "domain": "Billing, Pricing, and Support",
   "type": "single",
-  "stem": "What is the most costeffective billing model for this use case?",
+  "stem": "A company needs to run a two-week batch workload on Amazon EC2 that cannot be interrupted and does not want any upfront payment or long-term commitment. What is the most cost-effective billing model for this use case?",
   "options": [
    "A. Standard reserved instances",
-   "B. convertible reserved instances",
-   "C. ondemand capacity reservations",
-   "D. ondemand instances"
+   "B. Convertible reserved instances",
+   "C. On-demand capacity reservations",
+   "D. On-demand instances"
   ],
   "correct": [
    "D"
@@ -5190,12 +5190,12 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0247",
   "domain": "Billing, Pricing, and Support",
   "type": "single",
-  "stem": "What is the most coste effective Amazon EC2 pricing model that will meet these requirements?",
+  "stem": "A company runs a fault-tolerant batch workload that can be interrupted and resumed at any time, and wants the lowest possible compute cost without a long-term commitment. What is the most cost-effective Amazon EC2 pricing model that will meet these requirements?",
   "options": [
    "A. Reserved instances",
-   "B. ondemand instances",
-   "C. spot instances",
-   "D. dedicated hosts"
+   "B. On-demand instances",
+   "C. Spot instances",
+   "D. Dedicated hosts"
   ],
   "correct": [
    "C"
@@ -5305,7 +5305,7 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0252",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "A company wants to test a new application. Which AWS principle will help the company test the application?",
+  "stem": "A company wants to test a new application for one week and then shut it down, without buying hardware or committing to a long-term contract. Which AWS principle will help the company test the application?",
   "options": [
    "A. Make long-term commitments in exchange for a cost discount.",
    "B. Scale up and down when needed without any long-term commitments.",

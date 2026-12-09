@@ -134,7 +134,7 @@ window.EXTERNAL_QUESTIONS = [
    "A. Deploy the application across multiple Availability Zones and Edge locations.",
    "B. Deploy the application across multiple Availability Zones and subnets.",
    "C. Deploy the application across multiple Regions and Availability Zones.",
-   "D. Deploy the application across multiple VPC’s and subnets."
+   "D. Deploy the application across multiple VPC's and subnets."
   ],
   "correct": [
    "C"
@@ -293,7 +293,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0015",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "What is the advantage of the AWS-recommended practice of “decoupling” applications?",
+  "stem": "What is the advantage of the AWS-recommended practice of \"decoupling\" applications?",
   "options": [
    "A. Allows treating an application as a single, cohesive unit.",
    "B. Reduces inter-dependencies so that failures do not impact other components of the application.",
@@ -335,7 +335,7 @@ window.EXTERNAL_QUESTIONS = [
   "type": "single",
   "stem": "What do you gain from setting up consolidated billing for five different AWS accounts under another master account?",
   "options": [
-   "A. AWS services’ costs will be reduced to half the original price.",
+   "A. AWS services' costs will be reduced to half the original price.",
    "B. The consolidated billing feature is just for organizational purpose.",
    "C. Each AWS account gets volume discounts.",
    "D. Each AWS account gets five times the free-tier services capacity."
@@ -375,7 +375,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0019",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "One of the most important AWS best-practices to follow is the cloud architecture principle of elasticity. How does this principle improve your architecture’s design?",
+  "stem": "One of the most important AWS best-practices to follow is the cloud architecture principle of elasticity. How does this principle improve your architecture's design?",
   "options": [
    "A. By automatically scaling your on-premises resources based on changes in demand.",
    "B. By automatically scaling your AWS resources using an Elastic Load Balancer.",
@@ -437,7 +437,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0022",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "What does the “Principle of Least Privilege” refer to?",
+  "stem": "What does the \"Principle of Least Privilege\" refer to?",
   "options": [
    "A. You should grant your users only the permissions they need when they need them and nothing more.",
    "B. All IAM users should have at least the necessary permissions to access the core AWS services.",
@@ -539,7 +539,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0027",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "A company is deploying a new two-tier web application in AWS. Where should the most frequently accessed data be stored so that the application’s response time is optimal?",
+  "stem": "A company is deploying a new two-tier web application in AWS. Where should the most frequently accessed data be stored so that the application's response time is optimal?",
   "options": [
    "A. AWS OpsWorks.",
    "B. AWS Storage Gateway.",
@@ -761,7 +761,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0038",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "In order to implement best practices when dealing with a “Single Point of Failure,” you should attempt to build as much automation as possible in both detecting and reacting to failure. Which of the following AWS services would help? (Choose TWO)",
+  "stem": "In order to implement best practices when dealing with a \"Single Point of Failure,\" you should attempt to build as much automation as possible in both detecting and reacting to failure. Which of the following AWS services would help? (Choose TWO)",
   "options": [
    "A. ELB.",
    "B. Auto Scaling.",
@@ -885,7 +885,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0044",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "You have deployed your application on multiple Amazon EC2 instances. Your customers complain that sometimes they can’t reach your application. Which AWS service allows you to monitor the performance of your EC2 instances to assist in troubleshooting these issues?",
+  "stem": "You have deployed your application on multiple Amazon EC2 instances. Your customers complain that sometimes they can't reach your application. Which AWS service allows you to monitor the performance of your EC2 instances to assist in troubleshooting these issues?",
   "options": [
    "A. AWS Lambda.",
    "B. AWS Config.",
@@ -931,7 +931,7 @@ window.EXTERNAL_QUESTIONS = [
    "B. Amazon S3 can run any type of application or backend system.",
    "C. Amazon S3 stores any number of objects, but with object size limits.",
    "D. Amazon S3 can be scaled manually to store and retrieve any amount of data from anywhere.",
-   "E. Amazon S3 provides 99.999999999% (11 9’s) of data durability."
+   "E. Amazon S3 provides 99.999999999% (11 9's) of data durability."
   ],
   "correct": [
    "B",
@@ -1271,7 +1271,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0063",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "The principle “design for failure and nothing will fail” is very important when designing your AWS Cloud architecture. Which of the following would help adhere to this principle? (Choose TWO)",
+  "stem": "The principle \"design for failure and nothing will fail\" is very important when designing your AWS Cloud architecture. Which of the following would help adhere to this principle? (Choose TWO)",
   "options": [
    "A. Multi-factor authentication.",
    "B. Availability Zones.",
@@ -1728,7 +1728,7 @@ window.EXTERNAL_QUESTIONS = [
   "stem": "AWS has created a large number of Edge Locations as part of its Global Infrastructure. Which of the following is NOT a benefit of using Edge Locations?",
   "options": [
    "A. Edge locations are used by CloudFront to cache the most recent responses.",
-   "B. Edge locations are used by CloudFront to improve your end users’ experience when uploading files.",
+   "B. Edge locations are used by CloudFront to improve your end users' experience when uploading files.",
    "C. Edge locations are used by CloudFront to distribute traffic across multiple instances to reduce latency.",
    "D. Edge locations are used by CloudFront to distribute content to global users with low latency."
   ],
@@ -1869,7 +1869,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0092",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "What is the AWS service/feature that takes advantage of Amazon CloudFront’s globally distributed edge locations to transfer files to S3 with higher upload speeds?",
+  "stem": "What is the AWS service/feature that takes advantage of Amazon CloudFront's globally distributed edge locations to transfer files to S3 with higher upload speeds?",
   "options": [
    "A. S3 Transfer Acceleration.",
    "B. AWS WAF.",
@@ -2199,7 +2199,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0108",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Sarah has deployed an application in the Northern California (us-west-1) region. After examining the application’s traffic, she notices that about 30% of the traffic is coming from Asia. What can she do to reduce latency for the users in Asia?",
+  "stem": "Sarah has deployed an application in the Northern California (us-west-1) region. After examining the application's traffic, she notices that about 30% of the traffic is coming from Asia. What can she do to reduce latency for the users in Asia?",
   "options": [
    "A. Replicate the current resources across multiple Availability Zones within the same region.",
    "B. Migrate the application to a hosting provider in Asia.",
@@ -2279,13 +2279,13 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0112",
   "domain": "Cloud Technology and Services",
   "type": "multi",
-  "stem": "Amazon Glacier is an Amazon S3 storage class that is suitable for storing […] & […]. (Choose TWO)",
+  "stem": "Amazon S3 Glacier is a low-cost storage class designed for data that is rarely accessed or must be kept for the long term. Which of the following would be appropriate uses of Amazon S3 Glacier? (Choose TWO)",
   "options": [
-   "A. Active archives.",
-   "B. Dynamic websites’ assets.",
-   "C. Long-term analytic data.",
-   "D. Active databases.",
-   "E. Cached data."
+   "A. Archived data that must be retained for years",
+   "B. Dynamic website assets that change constantly",
+   "C. Long-term analytic data",
+   "D. Active databases",
+   "E. Cached data"
   ],
   "correct": [
    "A",
@@ -2383,7 +2383,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0117",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Your application has recently experienced significant global growth, and international users are complaining of high latency. What is the AWS characteristic that can help improve your international users’ experience?",
+  "stem": "Your application has recently experienced significant global growth, and international users are complaining of high latency. What is the AWS characteristic that can help improve your international users' experience?",
   "options": [
    "A. Elasticity.",
    "B. Global reach.",
@@ -2673,7 +2673,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0131",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which of the following statements describes the AWS Cloud’s agility?",
+  "stem": "Which of the following statements describes the AWS Cloud's agility?",
   "options": [
    "A. AWS allows you to host your applications in multiple regions around the world.",
    "B. AWS provides customizable hardware at the lowest possible cost.",
@@ -3249,7 +3249,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0159",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "What is the AWS’ recommendation regarding access keys?",
+  "stem": "What is the AWS' recommendation regarding access keys?",
   "options": [
    "A. Delete all access keys and use passwords instead.",
    "B. Only share them with trusted people.",
@@ -3683,7 +3683,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0180",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Both AWS and traditional IT distributors provide a wide range of virtual servers to meet their customers’ requirements. What is the name of these virtual servers in AWS?",
+  "stem": "Both AWS and traditional IT distributors provide a wide range of virtual servers to meet their customers' requirements. What is the name of these virtual servers in AWS?",
   "options": [
    "A. Amazon EBS Snapshots.",
    "B. Amazon VPC.",
@@ -4323,11 +4323,11 @@ window.EXTERNAL_QUESTIONS = [
   "type": "multi",
   "stem": "Which of the following factors should be considered when determining the region in which AWS Resources will be deployed? (Choose TWO)",
   "options": [
-   "A. The AWS Region’s security level.",
+   "A. The AWS Region's security level.",
    "B. Data sovereignty.",
    "C. Cost.",
    "D. The planned number of VPCs.",
-   "E. Geographic proximity to the company’s location."
+   "E. Geographic proximity to the company's location."
   ],
   "correct": [
    "B",
@@ -4403,7 +4403,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0215",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "Which of the following are examples of the customer’s responsibility to implement “security IN the cloud”? (Choose TWO)",
+  "stem": "Which of the following are examples of the customer's responsibility to implement \"security IN the cloud\"? (Choose TWO)",
   "options": [
    "A. Building a schema for an application.",
    "B. Replacing physical hardware.",
@@ -4547,7 +4547,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0222",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "An external auditor is requesting a log of all accesses to the AWS resources in the company’s account. Which of the following services will provide the auditor with the requested information?",
+  "stem": "An external auditor is requesting a log of all accesses to the AWS resources in the company's account. Which of the following services will provide the auditor with the requested information?",
   "options": [
    "A. AWS CloudTrail.",
    "B. Amazon CloudFront.",
@@ -4587,7 +4587,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0224",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "A user has opened a “Production System Down” support case to get help from AWS Support after a production system disruption. What is the expected response time for this type of support case?",
+  "stem": "A user has opened a \"Production System Down\" support case to get help from AWS Support after a production system disruption. What is the expected response time for this type of support case?",
   "options": [
    "A. 12 hours.",
    "B. 15 minutes.",
@@ -4751,7 +4751,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0232",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "A company is migrating a web application to AWS. The application’s compute capacity is continually utilized throughout the year. Which of the below options offers the company the most cost-effective solution?",
+  "stem": "A company is migrating a web application to AWS. The application's compute capacity is continually utilized throughout the year. Which of the below options offers the company the most cost-effective solution?",
   "options": [
    "A. On-demand Instances.",
    "B. Dedicated Hosts.",
@@ -4913,7 +4913,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0240",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "What should you do if you see resources, which you don’t remember creating, in the AWS Management Console? (Choose TWO)",
+  "stem": "What should you do if you see resources, which you don't remember creating, in the AWS Management Console? (Choose TWO)",
   "options": [
    "A. Stop all running services and open an investigation.",
    "B. Give your root account password to AWS Support so that they can assist in troubleshooting and securing the account.",
@@ -4999,8 +4999,8 @@ window.EXTERNAL_QUESTIONS = [
   "options": [
    "A. Lambda only supports Python and Node.js, but third party plugins are available to convert code in other languages to these formats.",
    "B. Lambda natively supports a number of programming languages such as Node.js, Python, and Java.",
-   "C. Lambda is AWS’ proprietary programming language for microservices.",
-   "D. Lambda doesn’t support programming languages; it is a serverless compute service.",
+   "C. Lambda is AWS' proprietary programming language for microservices.",
+   "D. Lambda doesn't support programming languages; it is a serverless compute service.",
    "E. Lambda can support any programming language using an API."
   ],
   "correct": [
@@ -5227,7 +5227,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0255",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "A company’s AWS workflow requires that it periodically perform large-scale image and video processing jobs. The customer is seeking to minimize cost and has stated that the amount of time it takes to process these jobs is not critical, but that cost minimization is the most important factor in designing the solution. Which EC2 instance class is best suited for this processing?",
+  "stem": "A company's AWS workflow requires that it periodically perform large-scale image and video processing jobs. The customer is seeking to minimize cost and has stated that the amount of time it takes to process these jobs is not critical, but that cost minimization is the most important factor in designing the solution. Which EC2 instance class is best suited for this processing?",
   "options": [
    "A. EC2 On-Demand Instances.",
    "B. EC2 Reserved Instances - No Upfront.",
@@ -5593,7 +5593,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0273",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "What does the term “Economies of scale” mean?",
+  "stem": "What does the term \"Economies of scale\" mean?",
   "options": [
    "A. It means that you save more when you consume more.",
    "B. It means as more time passes using AWS, you pay more for its services.",
@@ -5737,7 +5737,7 @@ window.EXTERNAL_QUESTIONS = [
   "type": "single",
   "stem": "What best describes penetration testing?",
   "options": [
-   "A. Testing your application’s response time from different locations.",
+   "A. Testing your application's response time from different locations.",
    "B. Testing your network to find security vulnerabilities that an attacker could exploit.",
    "C. Testing your instances to check for the unhealthy ones.",
    "D. Testing your software for bugs and errors."
@@ -5777,7 +5777,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0282",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Your CTO has asked you to contact AWS support using the chat feature to ask for guidance related to EBS. However, when you open the AWS support center you can’t see a way to contact support via Chat. What should you do?",
+  "stem": "Your CTO has asked you to contact AWS support using the chat feature to ask for guidance related to EBS. However, when you open the AWS support center you can't see a way to contact support via Chat. What should you do?",
   "options": [
    "A. There is no chat feature in AWS support.",
    "B. The chat feature is available for all plans for an additional fee, but you have to request it first.",
@@ -5797,7 +5797,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0283",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "A developer wants to quickly deploy and manage his application in the AWS Cloud, but he doesn’t have any experience with cloud computing. Which of the following AWS services would help the developer achieve his goal?",
+  "stem": "A developer wants to quickly deploy and manage his application in the AWS Cloud, but he doesn't have any experience with cloud computing. Which of the following AWS services would help the developer achieve his goal?",
   "options": [
    "A. AWS Fargate.",
    "B. AWS Batch.",
@@ -6783,8 +6783,8 @@ window.EXTERNAL_QUESTIONS = [
   "type": "single",
   "stem": "How does AWS help customers achieve compliance in the cloud?",
   "options": [
-   "A. It’s not possible to meet regulatory compliance requirements in the Cloud.",
-   "B. AWS applies the most common Cloud security standards, and is responsible for complying with customers’ applicable laws and regulations.",
+   "A. It's not possible to meet regulatory compliance requirements in the Cloud.",
+   "B. AWS applies the most common Cloud security standards, and is responsible for complying with customers' applicable laws and regulations.",
    "C. AWS has many common assurance certifications such as ISO 9001 and HIPAA.",
    "D. Many AWS services are assessed regularly to comply with local laws and regulations."
   ],
@@ -6845,7 +6845,7 @@ window.EXTERNAL_QUESTIONS = [
   "options": [
    "A. Control access to AWS services.",
    "B. Help organizations design and maintain an accelerated path to successful cloud adoption.",
-   "C. Manage your organization’s payment methods.",
+   "C. Manage your organization's payment methods.",
    "D. Help organization achieve their desired business outcomes with AWS.",
    "E. Consolidate billing across multiple AWS accounts."
   ],
@@ -7129,7 +7129,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0348",
   "domain": "Billing, Pricing and Support",
   "type": "multi",
-  "stem": "What does the AWS “Business” support plan provide? (Choose TWO)",
+  "stem": "What does the AWS \"Business\" support plan provide? (Choose TWO)",
   "options": [
    "A. Access to the full set of Trusted Advisor checks.",
    "B. Support Concierge Service.",
@@ -7215,7 +7215,7 @@ window.EXTERNAL_QUESTIONS = [
   "type": "multi",
   "stem": "Which statement is true regarding AWS pricing? (Choose TWO)",
   "options": [
-   "A. With the AWS pay-as-you-go pricing model, you don’t have to pay any upfront fee.",
+   "A. With the AWS pay-as-you-go pricing model, you don't have to pay any upfront fee.",
    "B. You have no responsibility for third-party software license costs.",
    "C. You only pay for the individual services that you need with no long-term contracts.",
    "D. For some services, you have to pay a startup fee in order to get the service running.",
@@ -7279,7 +7279,7 @@ window.EXTERNAL_QUESTIONS = [
   "options": [
    "A. Amazon EBS.",
    "B. Amazon RDS.",
-   "C. You can’t run a database inside an Amazon EC2 instance.",
+   "C. You can't run a database inside an Amazon EC2 instance.",
    "D. Amazon DynamoDB."
   ],
   "correct": [
@@ -7401,7 +7401,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0361",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which database service should you use if your application and data schema require “joins” or complex transactions?",
+  "stem": "Which database service should you use if your application and data schema require \"joins\" or complex transactions?",
   "options": [
    "A. Amazon RDS.",
    "B. AWS Outposts.",
@@ -7481,7 +7481,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0365",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "How can you increase your application’s fault-tolerance while it is being hosted in AWS?",
+  "stem": "How can you increase your application's fault-tolerance while it is being hosted in AWS?",
   "options": [
    "A. Deploy your application across multiple EC2 instances.",
    "B. Deploy your application across multiple Availability Zones.",
@@ -7545,7 +7545,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0368",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which of the following is a benefit of the “Loose Coupling” architecture principle?",
+  "stem": "Which of the following is a benefit of the \"Loose Coupling\" architecture principle?",
   "options": [
    "A. It eliminates the need for change management.",
    "B. It allows for Cross-Region Replication.",
@@ -7647,7 +7647,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0373",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "You are planning to launch an advertising campaign over the coming weekend to promote a new digital product. It is expected that there will be heavy spikes in load during the campaign period, and you can’t afford any downtime. You need additional compute resources to handle the additional load. What is the most cost-effective EC2 instance purchasing option for this job?",
+  "stem": "You are planning to launch an advertising campaign over the coming weekend to promote a new digital product. It is expected that there will be heavy spikes in load during the campaign period, and you can't afford any downtime. You need additional compute resources to handle the additional load. What is the most cost-effective EC2 instance purchasing option for this job?",
   "options": [
    "A. Savings Plans.",
    "B. Spot Instances.",
@@ -7777,7 +7777,7 @@ window.EXTERNAL_QUESTIONS = [
   "options": [
    "A. They provide free capacity when testing your new applications.",
    "B. They are cheaper than all other EC2 options.",
-   "C. They remove the need to buy “safety net” capacity to handle periodic traffic spikes.",
+   "C. They remove the need to buy \"safety net\" capacity to handle periodic traffic spikes.",
    "D. They only require 1-2 days for setup and configuration.",
    "E. You can increase or decrease your compute capacity depending on the demands of your application."
   ],
@@ -7815,7 +7815,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0381",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "AWS provides disaster recovery capability by allowing customers to deploy infrastructure into multiple […].",
+  "stem": "AWS provides disaster recovery capability by allowing customers to deploy infrastructure into multiple AWS Regions.",
   "options": [
    "A. Regions.",
    "B. Transportation devices.",
@@ -7835,7 +7835,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0382",
   "domain": "Security and Compliance",
   "type": "multi",
-  "stem": "A financial services company decides to migrate one of its applications to AWS. The application deals with sensitive data, such as credit card information, and must run on a PCI-compliant environment. Which of the following is the company’s responsibility when building a PCI-compliant environment in AWS? (Choose TWO)",
+  "stem": "A financial services company decides to migrate one of its applications to AWS. The application deals with sensitive data, such as credit card information, and must run on a PCI-compliant environment. Which of the following is the company's responsibility when building a PCI-compliant environment in AWS? (Choose TWO)",
   "options": [
    "A. Start the migration process immediately as all AWS services are PCI compliant.",
    "B. Ensure that AWS services are configured properly to meet all PCI DSS standards.",
@@ -7920,7 +7920,7 @@ window.EXTERNAL_QUESTIONS = [
   "stem": "Which of the following steps should be taken by a customer when conducting penetration testing on AWS?",
   "options": [
    "A. Conduct penetration testing using Amazon Inspector, and then notify AWS support.",
-   "B. Request and wait for approval from the customer’s internal security team, and then conduct testing.",
+   "B. Request and wait for approval from the customer's internal security team, and then conduct testing.",
    "C. Notify AWS support, and then conduct testing immediately.",
    "D. Request and wait for approval from AWS support, and then conduct testing."
   ],
@@ -7997,7 +7997,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0390",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "The AWS Cloud’s multiple Regions are an example of:",
+  "stem": "The AWS Cloud's multiple Regions are an example of:",
   "options": [
    "A. Agility.",
    "B. Global infrastructure.",
@@ -8322,7 +8322,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0406",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "Which AWS service identifies security groups that allow unrestricted access to a user’s AWS resources?",
+  "stem": "Which AWS service identifies security groups that allow unrestricted access to a user's AWS resources?",
   "options": [
    "A. AWS Trusted Advisor.",
    "B. Amazon Inspector.",
@@ -8424,7 +8424,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0411",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "Which AWS feature will reduce the customer’s total cost of ownership (TCO)?",
+  "stem": "Which AWS feature will reduce the customer's total cost of ownership (TCO)?",
   "options": [
    "A. Shared responsibility security model.",
    "B. Single tenancy.",
@@ -8506,7 +8506,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0415",
   "domain": "Security and Compliance",
   "type": "multi",
-  "stem": "Under the AWS shared responsibility model, which of the following activities are the customer’s responsibility? (Select TWO)",
+  "stem": "Under the AWS shared responsibility model, which of the following activities are the customer's responsibility? (Select TWO)",
   "options": [
    "A. Patching operating system components for Amazon Relational Database Server (Amazon RDS).",
    "B. Encrypting data on the client-side.",
@@ -8568,9 +8568,9 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0418",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "How do customers benefit from Amazon’s massive economies of scale?",
+  "stem": "How do customers benefit from Amazon's massive economies of scale?",
   "options": [
-   "A. Periodic price reductions as the result of Amazon’s operational efficiencies.",
+   "A. Periodic price reductions as the result of Amazon's operational efficiencies.",
    "B. New Amazon EC2 instance types providing the latest hardware.",
    "C. The ability to scale up and down when needed.",
    "D. Increased reliability in the underlying hardware of Amazon EC2 instances."
@@ -9206,7 +9206,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0449",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "Which of the following is the customer’s responsibility under the AWS shared responsibility model?",
+  "stem": "Which of the following is the customer's responsibility under the AWS shared responsibility model?",
   "options": [
    "A. Patching underlying infrastructure",
    "B. Physical security",
@@ -9599,10 +9599,10 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0468",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "Access keys in AWS Identity and Access Management (IM1) are used to:",
+  "stem": "Access keys in AWS Identity and Access Management (IAM) are used to:",
   "options": [
    "A. Log in to the AWS Management Console.",
-   "B. Make programmatic calls to AWS from AWS APIs.",
+   "B. Make programmatic calls to AWS from applications using the AWS SDK.",
    "C. Log in to Amazon EC2 instances.",
    "D. Authenticate to AWS CodeCommit repositories."
   ],
@@ -9644,7 +9644,7 @@ window.EXTERNAL_QUESTIONS = [
    "A. It supplies an online IT ticketing platform for resource requests.",
    "B. It supports automatic code validation services.",
    "C. It provides the ability to programmatically provision existing resources.",
-   "D. It automates the resource request process from a company’s IT vendor list."
+   "D. It automates the resource request process from a company's IT vendor list."
   ],
   "correct": [
    "C"
@@ -10025,7 +10025,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0489",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "A company’s web application currently has light dependencies on underlying components so when one component fails the entire web application fails. Applying which AWS Cloud design principle will address the current design issue?",
+  "stem": "A company's web application currently has light dependencies on underlying components so when one component fails the entire web application fails. Applying which AWS Cloud design principle will address the current design issue?",
   "options": [
    "A. Implementing elasticity enabling the application to scale up or scale down as demand changes.",
    "B. Enabling several EC2 instances to run in parallel to achieve better performance.",
@@ -10167,7 +10167,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0496",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "Which of the following will enhance the security of access to the AWS Management Console’? (Select TWO)",
+  "stem": "Which of the following will enhance the security of access to the AWS Management Console'? (Select TWO)",
   "options": [
    "A. AWS Secrets Manager.",
    "B. AWS Certificate Manager.",
@@ -10237,7 +10237,7 @@ window.EXTERNAL_QUESTIONS = [
    "B. Service limits increasing by default in all accounts.",
    "C. A fixed discount on the monthly bill.",
    "D. Potential volume discounts, as usage in all accounts is combined.",
-   "E. The automatic extension of the master account’s AWS support plan to all accounts."
+   "E. The automatic extension of the master account's AWS support plan to all accounts."
   ],
   "correct": [
    "A",
@@ -10297,10 +10297,10 @@ window.EXTERNAL_QUESTIONS = [
   "type": "single",
   "stem": "Why is it beneficial to use Elastic Load Balancers with applications?",
   "options": [
-   "A. They allow for the conversion from Application Load.",
-   "B. Balancers to Classic Load Balancers.",
-   "C. They are capable of handling constant changes in network traffic patterns.",
-   "D. They automatically adjust capacity. They are provided at no charge to users."
+   "A. They convert Application Load Balancers into Classic Load Balancers.",
+   "B. They automatically adjust capacity in response to traffic changes.",
+   "C. They can handle constant changes in network traffic patterns.",
+   "D. They are provided at no additional charge to users."
   ],
   "correct": [
    "C"
@@ -10863,11 +10863,11 @@ window.EXTERNAL_QUESTIONS = [
   "type": "multi",
   "stem": "Which of the following AWS services can be used to serve large amounts of online video content with the lowest possible latency? (Select TWO)",
   "options": [
-   "A. appGateway.",
+   "A. Amazon API Gateway.",
    "B. Amazon S3.",
    "C. Amazon Elastic File System (EFS).",
    "D. Amazon Glacier.",
-   "E. Amazom CloudFront."
+   "E. Amazon CloudFront."
   ],
   "correct": [
    "B",
@@ -10925,7 +10925,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0533",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service provides a customized view of the health of specific AWS services that power a customer’s workloads running on AWS?",
+  "stem": "Which AWS service provides a customized view of the health of specific AWS services that power a customer's workloads running on AWS?",
   "options": [
    "A. AWS Service Health Dashboard.",
    "B. AWS X-Ray.",
@@ -10948,7 +10948,7 @@ window.EXTERNAL_QUESTIONS = [
   "stem": "One of the advantages to moving infrastructure from an on-premises data center to the AWS Cloud is:",
   "options": [
    "A. It allows the business to eliminate IT bills.",
-   "B. It allows the business to put a server in each customer’s data center.",
+   "B. It allows the business to put a server in each customer's data center.",
    "C. It allows the business to focus on business activities.",
    "D. It allows the business to leave servers unpatched."
   ],
@@ -11029,7 +11029,7 @@ window.EXTERNAL_QUESTIONS = [
   "options": [
    "A. A company wants to move its main website to AWS from an on-premises web server.",
    "B. A company has a number of application services whose Service Level Agreement (SLA) requires 99.999% uptime.",
-   "C. A company’s heavily used legacy database is currently running on-premises.",
+   "C. A company's heavily used legacy database is currently running on-premises.",
    "D. A company has a number of infrequent, interruptible jobs that are currently using On-Demand Instances."
   ],
   "correct": [
@@ -11045,13 +11045,13 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0539",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "A customer is deploying a new application and needs to choose an AWS Region. Which of the following factors could influence the customer’s decision? (Select TWO)",
+  "stem": "A customer is deploying a new application and needs to choose an AWS Region. Which of the following factors could influence the customer's decision? (Select TWO)",
   "options": [
    "A. Reduced latency to users.",
-   "B. The application’s presentation in the local language.",
+   "B. The application's presentation in the local language.",
    "C. Data sovereignty compliance.",
    "D. Cooling costs in hotter climates.",
-   "E. Proximity to the customer’s office for on-site visits."
+   "E. Proximity to the customer's office for on-site visits."
   ],
   "correct": [
    "A",
@@ -11067,7 +11067,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0540",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service provides alerts when an AWS event may impact a company’s AWS resources?",
+  "stem": "Which AWS service provides alerts when an AWS event may impact a company's AWS resources?",
   "options": [
    "A. AWS Personal Health Dashboard.",
    "B. AWS Service Health Dashboard.",
@@ -11107,7 +11107,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0542",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which service’s PRIMARY purpose is software version control?",
+  "stem": "Which service's PRIMARY purpose is software version control?",
   "options": [
    "A. Amazon CodeStar.",
    "B. AWS Command Line Interface (AWS CLI).",
@@ -11313,7 +11313,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0552",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which feature of the AWS Cloud will support an international company’s requirement for low latency to all of its customers?",
+  "stem": "Which feature of the AWS Cloud will support an international company's requirement for low latency to all of its customers?",
   "options": [
    "A. Fault tolerance.",
    "B. Global reach.",
@@ -11502,8 +11502,8 @@ window.EXTERNAL_QUESTIONS = [
    "A. Use the AWS Service Catalog to identify a list of on-premises resources that can be migrated",
    "B. Build a VPN connection between an on-premises device and a virtual private gateway in the new VPC",
    "C. Use Amazon Athena to query data from the on-premises database servers",
-   "D. Connect the company’s on-premises data center to AWS using AWS Direct Connect",
-   "E. Leverage Amazon CloudFront to restrict access to static web content provided through the company’s on-premises web servers"
+   "D. Connect the company's on-premises data center to AWS using AWS Direct Connect",
+   "E. Leverage Amazon CloudFront to restrict access to static web content provided through the company's on-premises web servers"
   ],
   "correct": [
    "B",
@@ -11707,7 +11707,7 @@ window.EXTERNAL_QUESTIONS = [
   "options": [
    "A. They automatically add more instances across multiple AWS Regions based on global demand of the application.",
    "B. They automatically add or replace instances across multiple Availability Zones when the application needs it.",
-   "C. They enable the application’s stalk: content to reside closer to end users.",
+   "C. They enable the application's stalk: content to reside closer to end users.",
    "D. They are able to distribute incoming requests across a tier of web server instances."
   ],
   "correct": [
@@ -11783,7 +11783,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0575",
   "domain": "Security and Compliance",
   "type": "multi",
-  "stem": "Under the shared responsibility model which of the following areas are the customer’s responsibility? (Select TWO)",
+  "stem": "Under the shared responsibility model which of the following areas are the customer's responsibility? (Select TWO)",
   "options": [
    "A. Firmware upgrades of network infrastructure.",
    "B. Patching of operating systems.",
@@ -11805,7 +11805,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0576",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "A company is looking for a scalable data warehouse solution. Which of the following AWS solutions would meet the company’s needs?",
+  "stem": "A company is looking for a scalable data warehouse solution. Which of the following AWS solutions would meet the company's needs?",
   "options": [
    "A. Amazon Simple Storage Service (Amazon S3).",
    "B. Amazon DynamoDB.",
@@ -11935,7 +11935,7 @@ window.EXTERNAL_QUESTIONS = [
    "B. Service limits increasing by default in all accounts.",
    "C. A fixed discount on the monthly bill.",
    "D. Potential volume discounts, as usage in all accounts is combined.",
-   "E. The automatic extension of the master account’s AWS support plan to all accounts."
+   "E. The automatic extension of the master account's AWS support plan to all accounts."
   ],
   "correct": [
    "A",
@@ -11971,7 +11971,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0584",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "Which of the following AWS programs can a customer take advantage of to achieve that outcome?",
+  "stem": "A company wants to migrate a large application to AWS, but the company has no cloud migration experience and needs an AWS-accredited partner to design and run the migration. Which of the following AWS programs can a customer take advantage of to achieve that outcome?",
   "options": [
    "A. AWS Partner Network Technology Partners",
    "B. AWS Marketplace",
@@ -11991,7 +11991,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0587",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which service should the company use?",
+  "stem": "A company runs a custom application on a virtual server and needs the application's data to live on a durable virtual hard disk that survives stopping or restarting the instance and supports snapshots. Which service should the company use?",
   "options": [
    "A. Amazon Redshift",
    "B. Amazon DynamoDB",
@@ -12031,7 +12031,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0591",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service should they use?",
+  "stem": "A company needs a fully managed relational database that is compatible with MySQL, automatically replicates data across Availability Zones and scales storage as data grows. Which AWS service should they use?",
   "options": [
    "A. Amazon Aurora",
    "B. Amazon Redshift",
@@ -12051,7 +12051,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0592",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "How can the customer take advantage of volume discounts with minimal impact to the AWS resources?",
+  "stem": "A company has multiple AWS accounts and wants to combine their usage so AWS can offer volume discounts. How can the customer take advantage of volume discounts with minimal operational impact to the AWS resources?",
   "options": [
    "A. Create one global AWS account and move all AWS resources to that account.",
    "B. Sign up for three years of Reserved Instance pricing up front.",
@@ -12071,13 +12071,13 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0594",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "Which of the following factors could influence the customer’s decision? (Select TWO.)",
+  "stem": "A company is choosing the AWS Region for a new application that will serve users in Europe, and the application stores personal data of European citizens. Which of the following factors could influence the customer's decision? (Select TWO.)",
   "options": [
    "A. Reduced latency to users",
-   "B. The application’s presentation in the local language",
+   "B. The application's presentation in the local language",
    "C. Data sovereignty compliance",
    "D. Cooling costs in hotter climates",
-   "E. Proximity to the customer’s office for on-site visits"
+   "E. Proximity to the customer's office for on-site visits"
   ],
   "correct": [
    "A",
@@ -12093,7 +12093,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0595",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which of the following AWS solutions would meet the company’s needs?",
+  "stem": "A company needs to run petabyte-scale analytics with complex SQL queries over structured data collected from many sources. Which AWS solution would meet the company's needs?",
   "options": [
    "A. Amazon Simple Storage Service (Amazon S3)",
    "B. Amazon DynamoDB",
@@ -12113,7 +12113,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0596",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "What term would describe this model?",
+  "stem": "A company keeps its customer database in its own data center for compliance reasons while running its web application on AWS. The two environments are linked by a private connection and behave as one environment. What term would describe this model?",
   "options": [
    "A. Cloud-native",
    "B. Partner network",
@@ -12173,7 +12173,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0601",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Where can the administrator find assistance?",
+  "stem": "An administrator is migrating a standard three-tier web application to AWS and must deploy it quickly without designing the architecture from scratch. Where can the administrator find assistance?",
   "options": [
    "A. AWS Well-Architected Framework documentation",
    "B. Amazon CloudFront",
@@ -12233,7 +12233,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0606",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which service would meet that need by enabling serverless architectures?",
+  "stem": "A company wants to run code in response to events without provisioning or managing any servers, and it wants to pay only for the compute time actually consumed. Which service would meet this need by enabling serverless architectures?",
   "options": [
    "A. Amazon Elastic Compute Cloud (Amazon EC2)",
    "B. AWS Lambda",
@@ -12583,7 +12583,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0625",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service will achieve this?",
+  "stem": "A company has acquired several smaller businesses, each running its own AWS account, and its finance team wants a single consolidated bill and shared volume discounts across all accounts. Which AWS service will achieve this?",
   "options": [
    "A. AWS Cost and Usage Reports",
    "B. AWS Organizations",
@@ -12603,7 +12603,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0626",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which of the following services will help fulfill this requirement?",
+  "stem": "A media company stores video files in an Amazon S3 bucket and distributes them to viewers around the world. The company wants to reduce latency for global audiences. Which of the following services will help fulfill this requirement?",
   "options": [
    "A. Amazon CloudFront",
    "B. AWS Direct Connect",
@@ -12646,8 +12646,8 @@ window.EXTERNAL_QUESTIONS = [
   "stem": "How is asset management on AWS easier than asset management in a physical data center?",
   "options": [
    "A. AWS provides a Configuration Management Database that users can maintain.",
-   "B. AWS performs infrastructure discovery scans on the customer’s behalf.",
-   "C. Amazon EC2 automatically generates an asset report and places it in the customer’s specified Amazon S3 bucket.",
+   "B. AWS performs infrastructure discovery scans on the customer's behalf.",
+   "C. Amazon EC2 automatically generates an asset report and places it in the customer's specified Amazon S3 bucket.",
    "D. Users can gather asset metadata reliably with a few API calls."
   ],
   "correct": [
@@ -13109,7 +13109,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0651",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which of the following services is a MySQL-compatible database that automatically grows storage as needed?",
+  "stem": "A company needs a MySQL-compatible database that automatically grows its storage as data increases and replicates across multiple Availability Zones. Which of the following services meets these requirements?",
   "options": [
    "A. Amazon Elastic Compute Cloud (Amazon EC2)",
    "B. Amazon Relational Database Service (Amazon RDS) for MySQL",
@@ -13149,7 +13149,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0653",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which tool can be used to perform this comparison?",
+  "stem": "A company is comparing the cost of running its own data center for the next three years against the cost of running the same workloads on AWS, including hardware, power, cooling and staff. Which tool can be used to perform this comparison?",
   "options": [
    "A. AWS Simple Monthly Calculator",
    "B. AWS Total Cost of Ownership (TCO) Calculator",
@@ -13353,7 +13353,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0663",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which of the following is a characteristic of the AWS Cloud that would meet this specific need?",
+  "stem": "A company can provision new environments in minutes instead of waiting weeks for hardware, which lets its teams experiment and launch products faster. Which characteristic of the AWS Cloud would meet this specific need?",
   "options": [
    "A. Elasticity",
    "B. Reliability",
@@ -13598,7 +13598,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0675",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which tool is suitable for this scenario?",
+  "stem": "A company wants to compare the total cost of owning and operating its on-premises servers with the cost of running the same workloads on AWS, including power, cooling and staff. Which tool is suitable for this scenario?",
   "options": [
    "A. AWS Budgets",
    "B. Cost Explorer",
@@ -13682,7 +13682,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0679",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service should the company use?",
+  "stem": "A company wants to monitor the CPU utilization of its Amazon EC2 instances and receive an alarm when utilization exceeds 80% for five minutes. Which AWS service should the company use?",
   "options": [
    "A. AWS CloudTrail",
    "B. Amazon CloudWatch",
@@ -13744,7 +13744,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0682",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "For how much time will the customer be billed?",
+  "stem": "A customer runs an On-Demand Linux Amazon EC2 instance for 3 hours, 5 minutes and 6 seconds. For how much time will the customer be billed?",
   "options": [
    "A. 3 hours, 5 minutes",
    "B. 3 hours, 5 minutes, and 6 seconds",
@@ -13910,7 +13910,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0690",
   "domain": "Security and Compliance",
   "type": "multi",
-  "stem": "Under the shared responsibility model; which of the following areas are the customer’s responsibility? (Choose two.)",
+  "stem": "Under the shared responsibility model; which of the following areas are the customer's responsibility? (Choose two.)",
   "options": [
    "A. Firmware upgrades of network infrastructure",
    "B. Patching of operating systems",
@@ -13992,7 +13992,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0695",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Who should the user contact FIRST about this situation?",
+  "stem": "A user discovers that an unknown party is using the user's AWS account to send unsolicited email and launch attacks against other hosts. Who should the user contact FIRST about this situation?",
   "options": [
    "A. AWS Premium Support",
    "B. AWS Technical Account Manager",
@@ -14316,13 +14316,13 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0711",
   "domain": "Cloud Technology and Services",
   "type": "multi",
-  "stem": "What combination of actions will enable the company to accomplish this goal? (Choose two.)",
+  "stem": "A company is migrating an application to a new Amazon VPC and needs both a private encrypted site-to-site connection from the company's on-premises data center for daily traffic and a dedicated private connection for large recurring data transfers. What combination of actions will enable the company to accomplish this goal? (Choose two.)",
   "options": [
    "A. Use the AWS Service Catalog to identify a list of on-premises resources that can be migrated.",
    "B. Build a VPN connection between an on-premises device and a virtual private gateway in the new VPC.",
    "C. Use Amazon Athena to query data from the on-premises database servers.",
-   "D. Connect the company’s on-premises data center to AWS using AWS Direct Connect.",
-   "E. Leverage Amazon CloudFront to restrict access to static web content provided through the company’s on-premises web servers."
+   "D. Connect the company's on-premises data center to AWS using AWS Direct Connect.",
+   "E. Leverage Amazon CloudFront to restrict access to static web content provided through the company's on-premises web servers."
   ],
   "correct": [
    "B",
@@ -14458,7 +14458,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0718",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service will provide this assessment report?",
+  "stem": "A security team needs a single report that lists vulnerabilities and missing patches across its Amazon EC2 fleet, with severity ratings for each finding. Which AWS service will provide this assessment report?",
   "options": [
    "A. EC2 security groups",
    "B. AWS Config",
@@ -14518,7 +14518,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0721",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "Which AWS service will meet this requirement at the LOWEST cost?",
+  "stem": "A company must retain 500 TB of compliance records for seven years. The records are rarely accessed and the company needs storage at the lowest possible cost. Which AWS service will meet this requirement at the LOWEST cost?",
   "options": [
    "A. Amazon S3",
    "B. AWS Snowball",
@@ -14870,7 +14870,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0738",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "What is one of the customer’s responsibilities according to the AWS shared responsibility model?",
+  "stem": "What is one of the customer's responsibilities according to the AWS shared responsibility model?",
   "options": [
    "A. Virtualization infrastructure",
    "B. Network infrastructure",
@@ -15090,7 +15090,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0749",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "Which of the following is AWS’s responsibility under the AWS shared responsibility model?",
+  "stem": "Which of the following is AWS's responsibility under the AWS shared responsibility model?",
   "options": [
    "A. Configuring third-party applications",
    "B. Maintaining physical hardware",
@@ -15130,7 +15130,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0751",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "How would a system administrator add an additional layer of login security to a user’s AWS Management Console?",
+  "stem": "How would a system administrator add an additional layer of login security to a user's AWS Management Console?",
   "options": [
    "A. Use AWS Cloud Directory",
    "B. Audit AWS Identity and Access Management (IAM) roles",
@@ -15294,11 +15294,11 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0759",
   "domain": "Cloud Concepts",
   "type": "multi",
-  "stem": "How can the company get this support? (Choose two.)",
+  "stem": "A company wants expert help to migrate its on-premises workloads to AWS and to set up a secure multi-account landing zone, but the company has no cloud staff available. How can the company get this support? (Choose two.)",
   "options": [
-   "A. Ask for a quote from the AWS Marketplace team to perform a migration into the company’s AWS account.",
+   "A. Ask for a quote from the AWS Marketplace team to perform a migration into the company's AWS account.",
    "B. Contact AWS Support and open a case for assistance",
-   "C. Use AWS Professional Services to provide guidance and to set up an AWS Landing Zone in the company’s AWS account",
+   "C. Use AWS Professional Services to provide guidance and to set up an AWS Landing Zone in the company's AWS account",
    "D. Select a partner from the AWS Partner Network (APN) to assist with the migration",
    "E. Use Amazon Connect to create a new request for proposal (RFP) for expert assistance in migrating to the AWS Cloud."
   ],
@@ -15356,7 +15356,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0762",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "According to best practices, to meet these requirements, the EC2 instances must be placed in at least two:",
+  "stem": "A company is deploying a web application on Amazon EC2 instances and must keep the application available if a single data center fails. According to best practices, to meet these requirements, the EC2 instances must be placed in at least two:",
   "options": [
    "A. AWS Regions",
    "B. Availability Zones",
@@ -15606,7 +15606,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0774",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "This strategy involves which pillar of the AWS Well-Architected Framework?",
+  "stem": "A company designs its application to detect failures automatically and recover without manual intervention, and it tests these recovery processes on a regular basis. This strategy involves which pillar of the AWS Well-Architected Framework?",
   "options": [
    "A. Performance efficiency",
    "B. Reliability",
@@ -15668,7 +15668,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0777",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service will support this use case?",
+  "stem": "A company needs a managed relational database for an application that requires ACID transactions, complex joins and a familiar SQL interface. Which AWS service will support this use case?",
   "options": [
    "A. Amazon RDS",
    "B. Amazon DynamoDB",
@@ -15708,7 +15708,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0779",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "Which Amazon EC2 instance pricing option will meet these requirements?",
+  "stem": "A company must run its own licensed software on Amazon EC2 and needs visibility of the underlying physical capacity to comply with per-core license terms. Which Amazon EC2 instance pricing option will meet these requirements?",
   "options": [
    "A. Dedicated Hosts",
    "B. Dedicated Instances",
@@ -15894,7 +15894,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0788",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS Cloud feature can provide this?",
+  "stem": "A company can experiment with new ideas cheaply and turn an idea into a running test environment in minutes, then shut the environment down again if the idea fails. Which AWS Cloud feature can provide this?",
   "options": [
    "A. Elasticity",
    "B. High availability",
@@ -15976,7 +15976,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0792",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service or tool will support this effort?",
+  "stem": "A company wants to buy a third-party security solution that is already configured for AWS, deploy it quickly and be billed through its own AWS account. Which AWS service or tool will support this effort?",
   "options": [
    "A. AWS Marketplace",
    "B. AWS Partner Network (APN)",
@@ -16098,7 +16098,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0798",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which service will support these requirements?",
+  "stem": "A company runs a global application with static IP addresses and needs to route users to the nearest healthy endpoint to improve performance and availability without caching content. Which service will support these requirements?",
   "options": [
    "A. Amazon Inspector",
    "B. Amazon CloudWatch",
@@ -16222,7 +16222,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0804",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "How can this be achieved using AWS services or features?",
+  "stem": "A company has 20 separate AWS accounts created by different teams and wants one consolidated bill plus a single place to apply guardrails while keeping each team's account separate. How can this be achieved using AWS services or features?",
   "options": [
    "A. Forward monthly invoices for each account. Then create IAM roles to allow cross-account access.",
    "B. Create a new AWS account. Then configure AWS Organizations and invite all existing accounts to join.",
@@ -16322,7 +16322,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0809",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service will support these requirements?",
+  "stem": "A company hosts a global website with static images and videos in an Amazon S3 bucket and wants to reduce latency for users around the world while lowering load on the bucket. Which AWS service will support these requirements?",
   "options": [
    "A. Amazon ElastiCache",
    "B. Amazon CloudFront",
@@ -16362,11 +16362,11 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0811",
   "domain": "Security and Compliance",
   "type": "multi",
-  "stem": "Which tasks are the customer’s responsibility in the AWS shared responsibility model? (Choose two.)",
+  "stem": "Which tasks are the customer's responsibility in the AWS shared responsibility model? (Choose two.)",
   "options": [
    "A. Infrastructure facilities access management",
    "B. Cloud infrastructure hardware lifecycle management",
-   "C. Configuration management of user’s applications",
+   "C. Configuration management of user's applications",
    "D. Networking infrastructure protection",
    "E. Security groups configuration"
   ],
@@ -16384,7 +16384,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0812",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "This is an example of which principle of cloud architecture design?",
+  "stem": "An application writes messages to an Amazon SQS queue and a separate worker process reads and processes them, so the web tier keeps working even when the worker is unavailable. This is an example of which principle of cloud architecture design?",
   "options": [
    "A. Scalability",
    "B. Loose coupling",
@@ -16489,7 +16489,7 @@ window.EXTERNAL_QUESTIONS = [
   "stem": "How can this be accomplished?",
   "options": [
    "A. Enable S3 Block Public Access from the AWS Management Console.",
-   "B. Hold a team meeting to discuss the importance if only uploading private S3 objects.",
+   "B. Hold a team meeting to discuss the importance of only uploading private S3 objects.",
    "C. Require all S3 objects to be manually approved before uploading.",
    "D. Create a service to monitor all S3 uploads and remove any public uploads."
   ],
@@ -16506,7 +16506,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0818",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which action can be taken to resolve this?",
+  "stem": "A company notices that its AWS bill is much higher than expected and it cannot tell from the cost charts which service caused the increase. Which action can be taken to resolve this?",
   "options": [
    "A. Open a detailed case related to billing and submit it to AWS Support for help.",
    "B. Upload data describing the issue to a new object in a private Amazon S3 bucket.",
@@ -16812,7 +16812,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0833",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Where can all this information be found in one location?",
+  "stem": "A company wants a single report that combines cost optimization, security, fault tolerance, performance and service limit checks for its AWS account. Where can all this information be found in one location?",
   "options": [
    "A. Amazon QuickSight dashboard",
    "B. AWS CloudTrail trails",
@@ -16912,7 +16912,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0838",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which of the following meets these requirements?",
+  "stem": "A company must keep its application available during a large-scale disaster and wants independent copies of its data in separate geographic areas that are close enough to stay low-latency. Which of the following meets these requirements?",
   "options": [
    "A. AWS Accounts",
    "B. AWS Regions",
@@ -17098,7 +17098,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0847",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Based on this situation, the Amazon EC2 instances should be deployed:",
+  "stem": "A company runs its web application on Amazon EC2 instances in a single AWS Region and must keep the application available if one Availability Zone fails. Based on this situation, the Amazon EC2 instances should be deployed:",
   "options": [
    "A. in a single Availability Zone in one AWS Region",
    "B. with multiple Elastic Network Interfaces belonging to different subnets",
@@ -17178,7 +17178,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0851",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS hybrid storage service enables a user’s on-premises applications to seamlessly use AWS Cloud storage?",
+  "stem": "Which AWS hybrid storage service enables a user's on-premises applications to seamlessly use AWS Cloud storage?",
   "options": [
    "A. AWS Backup",
    "B. Amazon Connect",
@@ -17380,7 +17380,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0861",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS service will provide this capability?",
+  "stem": "A company must create and control the encryption keys used to protect data at rest in AWS services, and it must be able to audit how those keys are used. Which AWS service will provide this capability?",
   "options": [
    "A. AWS Secrets Manager",
    "B. AWS Systems Manager",
@@ -17522,7 +17522,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0868",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "What type of architecture is this?",
+  "stem": "A company runs its databases in its own data center and its web servers in the AWS Cloud, and the environments are linked by a site-to-site VPN. What type of architecture is this?",
   "options": [
    "A. Virtual private network",
    "B. Virtual private cloud",
@@ -17602,7 +17602,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0872",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS managed service will meet these requirements?",
+  "stem": "A company needs managed protection against large-scale distributed denial of service (DDoS) attacks, 24/7 access to the AWS DDoS Response Team, and cost protection while traffic scales during an attack. Which AWS managed service will meet these requirements?",
   "options": [
    "A. AWS Shield Advanced",
    "B. AWS Firewall Manager",
@@ -17642,7 +17642,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0874",
   "domain": "Security and Compliance",
   "type": "multi",
-  "stem": "Under the AWS shared responsibility model, what are the customer’s responsibilities? (Choose two.)",
+  "stem": "Under the AWS shared responsibility model, what are the customer's responsibilities? (Choose two.)",
   "options": [
    "A. Physical and environmental security",
    "B. Physical network devices including firewalls",
@@ -17724,7 +17724,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0878",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Who should the developer contact for this level of support?",
+  "stem": "A developer has a technical question about how a specific AWS service works and the company is on the Business Support plan. Who should the developer contact for this level of support?",
   "options": [
    "A. AWS Support using a support case",
    "B. AWS Professional Services",
@@ -17764,7 +17764,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0880",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "How can these requirements be met?",
+  "stem": "A company runs a production relational database on Amazon RDS and requires automatic failover to a standby database in another Availability Zone with no data loss. How can these requirements be met?",
   "options": [
    "A. Use multiple Amazon Route 53 routes to the standby database instance endpoint hosted on AWS Storage Gateway.",
    "B. Configure Amazon RDS Multi-Availability Zone deployments with automatic failover to the standby.",
@@ -17851,9 +17851,9 @@ window.EXTERNAL_QUESTIONS = [
   "stem": "Fault tolerance refers to:",
   "options": [
    "A. the ability of an application to accommodate growth without changing design",
-   "B. how well and how quickly an application’s environment can have lost data restored",
+   "B. how well and how quickly an application's environment can have lost data restored",
    "C. how secure your application is",
-   "D. the built-in redundancy of an application’s components"
+   "D. the built-in redundancy of an application's components"
   ],
   "correct": [
    "D"
@@ -17868,7 +17868,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0885",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "How can this be achieved?",
+  "stem": "A company wants to separate the billing and resource limits of its development, test and production environments while keeping them under one organization. How can this be achieved?",
   "options": [
    "A. Use multiple AWS accounts",
    "B. Use resource tagging",
@@ -18010,7 +18010,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0892",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which action should the user take?",
+  "stem": "A user is launching a set of Amazon EC2 instances that must stay available if a single data center fails, and must not duplicate the whole environment in another geographic area. Which action should the user take?",
   "options": [
    "A. Launch the instances across multiple Availability Zones in a single AWS Region.",
    "B. Launch the instances as EC2 Reserved Instances in the same AWS Region and the same Availability Zone.",
@@ -18296,7 +18296,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0906",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "What AWS benefit refers to a customer’s ability to deploy applications that scale up and down the meet variable demand?",
+  "stem": "What AWS benefit refers to a customer's ability to deploy applications that scale up and down the meet variable demand?",
   "options": [
    "A. Elasticity",
    "B. Agility",
@@ -18316,7 +18316,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0907",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which service should be used to submit this request?",
+  "stem": "A company's auditor needs to download AWS compliance reports such as SOC 2 and ISO 27001. Which service should be used to obtain these documents?",
   "options": [
    "A. AWS Personal Health Dashboard",
    "B. AWS Trusted Advisor",
@@ -18336,7 +18336,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0908",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which configuration will meet these requirements?",
+  "stem": "A company runs its application in two Availability Zones in one AWS Region and must survive the failure of an entire AWS Region. Which configuration will meet these requirements?",
   "options": [
    "A. Run on two Availability Zones in one AWS Region, using the additional Availability Zones in the AWS Region for the disaster recovery site.",
    "B. Run on two Availability Zones in one AWS Region, using another AWS Region for the disaster recovery site.",
@@ -18700,7 +18700,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0926",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS Cloud concept can BEST address this issue?",
+  "stem": "A company's application experiences a large predictable spike in traffic every evening, and the company wants compute capacity to grow automatically during the spike and shrink afterwards so it only pays for what it uses. Which AWS Cloud concept can BEST address this issue?",
   "options": [
    "A. High availability",
    "B. Elasticity",
@@ -18786,8 +18786,8 @@ window.EXTERNAL_QUESTIONS = [
   "options": [
    "A. Grant the developer access to only the AWS resources needed to perform the job.",
    "B. Share the AWS account root user credentials with the developer.",
-   "C. Add the developer to the administrator’s group in AWS IAM.",
-   "D. Configure a password policy that ensures the developer’s password cannot be changed.",
+   "C. Add the developer to the administrator's group in AWS IAM.",
+   "D. Configure a password policy that ensures the developer's password cannot be changed.",
    "E. Ensure the account password policy requires a minimum length."
   ],
   "correct": [
@@ -18966,10 +18966,10 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0939",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which set of tasks would meet this requirement?",
+  "stem": "A company runs a relational database on a single Amazon EC2 instance and needs automatic failover to a standby in another Availability Zone, plus AWS management of database patching and backups. Which set of tasks would meet this requirement?",
   "options": [
    "A. Add an Application Load Balancer in front of the EC2 instance",
-   "B. Configure EC2 Auto Recovery to move the instance to another Availability Zone",
+   "B. Configure EC2 Auto Scaling to move the instance to another Availability Zone",
    "C. Migrate to Amazon RDS and enable Multi-AZ",
    "D. Enable termination protection for the EC2 instance to avoid outages"
   ],
@@ -19006,7 +19006,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0941",
   "domain": "Security and Compliance",
   "type": "single",
-  "stem": "Under the AWS shared responsibility model, which of the following is the customer’s responsibility?",
+  "stem": "Under the AWS shared responsibility model, which of the following is the customer's responsibility?",
   "options": [
    "A. Patching guest OS and applications",
    "B. Patching and fixing flaws in the infrastructure",
@@ -19050,7 +19050,7 @@ window.EXTERNAL_QUESTIONS = [
   "options": [
    "A. Example Corp. must submit a request to its AWS solutions architect or AWS technical account manager to link the accounts and consolidate billing.",
    "B. AnyCompany must create a new support case in the AWS Support Center requesting that both bills be combined.",
-   "C. Send an invitation to join the organization from AnyCompany’s AWS Organizations master account to Example Corp.",
+   "C. Send an invitation to join the organization from AnyCompany's AWS Organizations master account to Example Corp.",
    "D. Migrate the Example Corp. VPCs, Amazon EC2 instances, and other resources into the AnyCompany AWS account."
   ],
   "correct": [
@@ -19252,7 +19252,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0953",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which of the following is the customer’s responsibility when using Amazon RDS?",
+  "stem": "Which of the following is the customer's responsibility when using Amazon RDS?",
   "options": [
    "A. Patching the operating system of underlying hardware",
    "B. Controlling traffic to and from the database through security groups",
@@ -19272,7 +19272,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0954",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "What is the customer’s responsibility when using AWS Lambda?",
+  "stem": "What is the customer's responsibility when using AWS Lambda?",
   "options": [
    "A. Operating system configuration",
    "B. Application management",
@@ -19556,10 +19556,10 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0968",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "What it the SIMPLEST way to provide this information?",
+  "stem": "What is the SIMPLEST way to provide this information?",
   "options": [
    "A. Create an IAM user account for the auditor, granting the auditor administrator permissions.",
-   "B. Take a screenshot of each user’s page in the AWS Management Console, then provide the screenshots to the auditor.",
+   "B. Take a screenshot of each user's page in the AWS Management Console, then provide the screenshots to the auditor.",
    "C. Download the IAM credential report, then provide the report to the auditor.",
    "D. Download the AWS Trusted Advisor report, then provide the report to the auditor."
   ],
@@ -19598,7 +19598,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0970",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which Amazon EC2 instance type should the company use to meet these requirements?",
+  "stem": "A company needs to run a short, unpredictable batch job on Amazon EC2 for a few hours, cannot tolerate interruption and does not want any upfront commitment. Which Amazon EC2 instance purchasing option should the company use?",
   "options": [
    "A. On-Demand Instances",
    "B. Spot Instances",
@@ -19618,7 +19618,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0971",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "Which AWS feature can be used to meet this requirement?",
+  "stem": "A company must continuously check that its Amazon S3 buckets do not allow public read access and must be notified when a configuration change violates the check. Which AWS feature can be used to meet this requirement?",
   "options": [
    "A. AWS Cost and Usage Report",
    "B. AWS Organizations service control policies (SCPs)",
@@ -19638,7 +19638,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0972",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "Which approach can the company use to accomplish this in a cost effective manner?",
+  "stem": "A company stores video content in an Amazon S3 bucket in one Region and serves it to users around the world. The company wants to reduce latency and data transfer costs for repeated views. Which approach can the company use to accomplish this in a cost-effective manner?",
   "options": [
    "A. Deliver the content through Amazon CloudFront.",
    "B. Store the content on Amazon S3 and enable S3 cross-region replication.",
@@ -19698,7 +19698,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0975",
   "domain": "Billing, Pricing and Support",
   "type": "single",
-  "stem": "Which AWS service or feature should the company use to help simplify management and reduce operational costs?",
+  "stem": "A company has many Amazon VPCs and an on-premises network, and wants to connect all of them through a single central hub instead of managing a full mesh of peering connections. Which AWS service or feature should the company use to help simplify management and reduce operational costs?",
   "options": [
    "A. VPC endpoint",
    "B. AWS Direct Connect",
@@ -19718,7 +19718,7 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0976",
   "domain": "Cloud Concepts",
   "type": "single",
-  "stem": "How can AWS enable a company to control expenses as an application’s usage changes unpredictably?",
+  "stem": "How can AWS enable a company to control expenses as an application's usage changes unpredictably?",
   "options": [
    "A. AWS will refund the cost difference if a customer moves to larger servers.",
    "B. The application can be built to scale up or down automatically as resources are needed",
