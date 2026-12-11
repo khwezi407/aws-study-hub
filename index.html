@@ -3009,7 +3009,91 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
       <div class="mission-clock-foot"><span id="mc-date">—</span><span id="mc-phase">—</span></div>
     </div>
 
-    <button class="nav-btn nav-today active" data-tab="home"><span class="nav-icon"><img src="aws_premium_sidebar_icons/01-home.svg" width="22" height="22" alt=""></span>Today<span class="nav-badge new">LOOP</span></button>
+    <!-- Today loop: first thing -->
+    <div class="sidebar-today" id="sidebar-today">
+      <div class="sidebar-today-label">Today</div>
+      <div class="sidebar-today-loop" id="sidebar-today-loop">Loop: 5 steps · 0 due</div>
+    </div>
+
+    <!-- Service categories at the top — clicking a service opens its schema profile -->
+    <div class="sidebar-service-categories" id="sidebar-service-categories">
+      <!-- Category: Core Services -->
+      <div class="sidebar-service-category" data-category="core">
+        <div class="sidebar-service-category-head">🔧 Core Services</div>
+        <button class="sidebar-service-btn" data-svc="AWS IAM" onclick="openServiceProfile('AWS IAM')">IAM</button>
+        <button class="sidebar-service-btn" data-svc="Amazon S3" onclick="openServiceProfile('Amazon S3')">S3</button>
+        <button class="sidebar-service-btn" data-svc="Amazon EC2" onclick="openServiceProfile('Amazon EC2')">EC2</button>
+        <button class="sidebar-service-btn" data-svc="AWS Lambda" onclick="openServiceProfile('AWS Lambda')">Lambda</button>
+      </div>
+
+      <div class="sidebar-service-category" data-category="core">
+        <div class="sidebar-service-category-head">🔧 Core Services</div>
+        <button class="sidebar-service-btn" data-svc="AWS IAM" onclick="openServiceProfile('AWS IAM')">IAM</button>
+        <button class="sidebar-service-btn" data-svc="Amazon S3" onclick="openServiceProfile('Amazon S3')">S3</button>
+        <button class="sidebar-service-btn" data-svc="Amazon EC2" onclick="openServiceProfile('Amazon EC2')">EC2</button>
+        <button class="sidebar-service-btn" data-svc="AWS Lambda" onclick="openServiceProfile('AWS Lambda')">Lambda</button>
+      </div>
+
+      <!-- Category: Storage -->
+      <div class="sidebar-service-category" data-category="storage">
+        <div class="sidebar-service-category-head">💾 Storage</div>
+        <button class="sidebar-service-btn" data-svc="Amazon EBS" onclick="openServiceProfile('Amazon EBS')">EBS</button>
+        <button class="sidebar-service-btn" data-svc="Amazon RDS" onclick="openServiceProfile('Amazon RDS')">RDS</button>
+        <button class="sidebar-service-btn" data-svc="AWS DynamoDB" onclick="openServiceProfile('AWS DynamoDB')">DynamoDB</button>
+      </div>
+
+      <div class="sidebar-service-category" data-category="storage">
+        <div class="sidebar-service-category-head">💾 Storage</div>
+        <button class="sidebar-service-btn" data-svc="Amazon EBS" onclick="openServiceProfile('Amazon EBS')">EBS</button>
+        <button class="sidebar-service-btn" data-svc="Amazon RDS" onclick="openServiceProfile('Amazon RDS')">RDS</button>
+        <button class="sidebar-service-btn" data-svc="AWS DynamoDB" onclick="openServiceProfile('AWS DynamoDB')">DynamoDB</button>
+      </div>
+
+      <!-- Category: Security -->
+      <div class="sidebar-service-category" data-category="security">
+        <div class="sidebar-service-category-head">🔒 Security</div>
+        <button class="sidebar-service-btn" data-svc="AWS IAM" onclick="openServiceProfile('AWS IAM')">IAM</button>
+        <button class="sidebar-service-btn" data-svc="Amazon GuardDuty" onclick="openServiceProfile('Amazon GuardDuty')">GuardDuty</button>
+        <button class="sidebar-service-btn" data-svc="AWS KMS" onclick="openServiceProfile('AWS KMS')">KMS</button>
+      </div>
+
+      <div class="sidebar-service-category" data-category="security">
+        <div class="sidebar-service-category-head">🔒 Security</div>
+        <button class="sidebar-service-btn" data-svc="AWS IAM" onclick="openServiceProfile('AWS IAM')">IAM</button>
+        <button class="sidebar-service-btn" data-svc="Amazon GuardDuty" onclick="openServiceProfile('Amazon GuardDuty')">GuardDuty</button>
+        <button class="sidebar-service-btn" data-svc="AWS KMS" onclick="openServiceProfile('AWS KMS')">KMS</button>
+      </div>
+
+      <!-- Category: Networking -->
+      <div class="sidebar-service-category" data-category="networking">
+        <div class="sidebar-service-category-head">🌐 Networking</div>
+        <button class="sidebar-service-btn" data-svc="Amazon VPC" onclick="openServiceProfile('Amazon VPC')">VPC</button>
+        <button class="sidebar-service-btn" data-svc="AWS Direct Connect" onclick="openServiceProfile('AWS Direct Connect')">Direct Connect</button>
+        <button class="sidebar-service-btn" data-svc="AWS Route 53" onclick="openServiceProfile('AWS Route 53')">Route 53</button>
+      </div>
+
+      <div class="sidebar-service-category" data-category="networking">
+        <div class="sidebar-service-category-head">🌐 Networking</div>
+        <button class="sidebar-service-btn" data-svc="Amazon VPC" onclick="openServiceProfile('Amazon VPC')">VPC</button>
+        <button class="sidebar-service-btn" data-svc="AWS Direct Connect" onclick="openServiceProfile('AWS Direct Connect')">Direct Connect</button>
+        <button class="sidebar-service-btn" data-svc="AWS Route 53" onclick="openServiceProfile('AWS Route 53')">Route 53</button>
+      </div>
+
+      <!-- Category: Management -->
+      <div class="sidebar-service-category" data-category="management">
+        <div class="sidebar-service-category-head">🛠️ Management</div>
+        <button class="sidebar-service-btn" data-svc="AWS CloudFormation" onclick="openServiceProfile('AWS CloudFormation')">CloudFormation</button>
+        <button class="sidebar-service-btn" data-svc="AWS Config" onclick="openServiceProfile('AWS Config')">Config</button>
+        <button class="sidebar-service-btn" data-svc="AWS CloudTrail" onclick="openServiceProfile('AWS CloudTrail')">CloudTrail</button>
+      </div>
+
+      <div class="sidebar-service-category" data-category="management">
+        <div class="sidebar-service-category-head">🛠️ Management</div>
+        <button class="sidebar-service-btn" data-svc="AWS CloudFormation" onclick="openServiceProfile('AWS CloudFormation')">CloudFormation</button>
+        <button class="sidebar-service-btn" data-svc="AWS Config" onclick="openServiceProfile('AWS Config')">Config</button>
+        <button class="sidebar-service-btn" data-svc="AWS CloudTrail" onclick="openServiceProfile('AWS CloudTrail')">CloudTrail</button>
+      </div>
+    </div>
 
     <div class="sidebar-nav-groups">
       <div class="nav-group" data-group="learn">
@@ -3075,6 +3159,9 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 
     <div class="sidebar-xp" id="sidebar-xp"></div>
   </nav>
+
+  <!-- Frosted glass backdrop for sidebar/submenu focus -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
   <!-- ═══ MAIN WRAPPER ═══════════════════════════════════════ -->
   <div class="main-wrapper">
