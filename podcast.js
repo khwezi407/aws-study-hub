@@ -96,8 +96,20 @@
       return '<button class="pod-chip' + (d === filter ? ' active' : '') + '" data-f="' + d + '">' + (d === 'All' ? 'All' : d) + '</button>';
     }).join('');
 
+    var schemaBridge =
+      '<div class="schema-learn-cta" style="margin:0 0 .9rem">' +
+      '<div class="schema-learn-cta-copy">' +
+      '<div class="schema-learn-eyebrow">Listen → lock it in</div>' +
+      '<div class="schema-learn-title">Hear the story, then <em>retrieve the profile</em>.</div>' +
+      '<div class="schema-learn-sub">Audio builds the mental picture. A five-minute schema loop turns it into an answer you can produce under exam pressure.</div>' +
+      '</div>' +
+      '<div class="schema-learn-cta-actions">' +
+      '<button type="button" class="btn btn-primary btn-sm" onclick="navigate(\'schemas\')">📚 Schema Library</button>' +
+      '<button type="button" class="btn btn-secondary btn-sm" onclick="if(window.SCHEMA)SCHEMA.focusDue()">🧠 Study due</button>' +
+      '</div></div>';
+
     var html =
-      '<div id="pod-root">' + hero + np +
+      '<div id="pod-root">' + hero + schemaBridge + np +
       '<div class="pod-chips">' + chips + '</div>' +
       '<div id="pod-sections">' + buildSections() + '</div>' +
       '<div class="pod-section-label" id="pod-transcript-label">📜 Transcript · tap any line to jump</div>' +

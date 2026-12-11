@@ -2972,6 +2972,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <link rel="stylesheet" href="dashboard-jewels.css">
 <link rel="stylesheet" href="mobile-adapt.css">
 <link rel="stylesheet" href="frosted-premium.css?v=4">
+<link rel="stylesheet" href="schema.css?v=1">
 <script src="readability.js"></script>
 </head>
 <body>
@@ -3008,41 +3009,63 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
       <div class="mission-clock-foot"><span id="mc-date">—</span><span id="mc-phase">—</span></div>
     </div>
 
-    <div class="sidebar-section-label">Home</div>
-    <button class="nav-btn active" data-tab="home"><span class="nav-icon"><img src="aws_premium_sidebar_icons/01-home.svg" width="22" height="22" alt=""></span>Home</button>
+    <button class="nav-btn nav-today active" data-tab="home"><span class="nav-icon"><img src="aws_premium_sidebar_icons/01-home.svg" width="22" height="22" alt=""></span>Today<span class="nav-badge new">LOOP</span></button>
 
-    <div class="sidebar-section-label">Plan</div>
-    <button class="nav-btn" data-tab="roadmap"><span class="nav-icon"><img src="aws_premium_sidebar_icons/12-study-roadmap.svg" width="22" height="22" alt=""></span>Study Roadmap</button>
-    <button class="nav-btn" data-tab="study-notes"><span class="nav-icon"><img src="assets/atelier-icons/book.svg" width="22" height="22" alt=""></span>Study Notes</button>
-    <button class="nav-btn" data-tab="academy"><span class="nav-icon"><img src="assets/atelier-icons/book.svg" width="22" height="22" alt=""></span>Academy Recall Lab</button>
-    <button class="nav-btn" data-tab="mastery"><span class="nav-icon"><img src="aws_premium_sidebar_icons/14-mastery-path.svg" width="22" height="22" alt=""></span>Mastery Path<span class="nav-badge new">90D</span></button>
+    <div class="sidebar-nav-groups">
+      <div class="nav-group" data-group="learn">
+        <button class="nav-group-head" type="button" data-group="learn" onclick="toggleNavGroup('learn')" aria-expanded="false" aria-controls="nav-group-learn">
+          <span class="nav-group-ico"><img src="aws_premium_sidebar_icons/02-learn.svg" width="22" height="22" alt=""></span>
+          <span class="nav-group-label">Learn</span>
+          <span class="nav-group-count">8</span>
+          <span class="nav-group-chev">▾</span>
+        </button>
+        <div class="nav-group-items" id="nav-group-learn">
+          <button class="nav-btn" data-tab="schemas"><span class="nav-icon"><img src="aws_premium_sidebar_icons/06-terminology-gym.svg" width="22" height="22" alt=""></span>Schema Library<span class="nav-badge new">NEW</span></button>
+          <button class="nav-btn" data-tab="learn"><span class="nav-icon"><img src="aws_premium_sidebar_icons/02-learn.svg" width="22" height="22" alt=""></span>Learn Hub</button>
+          <button class="nav-btn" data-tab="terminology"><span class="nav-icon"><img src="aws_premium_sidebar_icons/06-terminology-gym.svg" width="22" height="22" alt=""></span>Terminology</button>
+          <button class="nav-btn" data-tab="cram"><span class="nav-icon"><img src="aws_premium_sidebar_icons/06-terminology-gym.svg" width="22" height="22" alt=""></span>Cram Sheet</button>
+          <button class="nav-btn" data-tab="weekly-flashcards"><span class="nav-icon"><img src="aws_premium_sidebar_icons/11-week-flashcards.svg" width="22" height="22" alt=""></span>Week Flashcards</button>
+          <button class="nav-btn nav-btn-podcast" data-tab="podcast"><span class="nav-icon"><img src="aws_premium_sidebar_icons/11-week-flashcards.svg" width="22" height="22" alt=""></span>Audio Academy<span class="nav-badge new">NEW</span></button>
+          <button class="nav-btn" data-tab="universe"><span class="nav-icon"><img src="aws_premium_sidebar_icons/07-architecture-lab.svg" width="22" height="22" alt=""></span>Architecture Lab</button>
+          <button class="nav-btn" data-tab="academy"><span class="nav-icon"><img src="assets/atelier-icons/book.svg" width="22" height="22" alt=""></span>Academy Recall Lab</button>
+        </div>
+      </div>
 
-    <div class="sidebar-section-label">Study</div>
-    <button class="nav-btn" data-tab="learn"><span class="nav-icon"><img src="aws_premium_sidebar_icons/02-learn.svg" width="22" height="22" alt=""></span>Learn</button>
-    <button class="nav-btn" data-tab="cram"><span class="nav-icon"><img src="aws_premium_sidebar_icons/06-terminology-gym.svg" width="22" height="22" alt=""></span>Cram Sheet</button>
-    <button class="nav-btn" data-tab="weekly-flashcards"><span class="nav-icon"><img src="aws_premium_sidebar_icons/11-week-flashcards.svg" width="22" height="22" alt=""></span>Week Flashcards</button>
-    <button class="nav-btn" data-tab="terminology"><span class="nav-icon"><img src="aws_premium_sidebar_icons/06-terminology-gym.svg" width="22" height="22" alt=""></span>Terminology Gym</button>
-    <button class="nav-btn" data-tab="universe"><span class="nav-icon"><img src="aws_premium_sidebar_icons/07-architecture-lab.svg" width="22" height="22" alt=""></span>Architecture Lab</button>
-    <button class="nav-btn nav-btn-podcast" data-tab="podcast"><span class="nav-icon"><img src="aws_premium_sidebar_icons/11-week-flashcards.svg" width="22" height="22" alt=""></span>Audio Academy<span class="nav-badge new">NEW</span></button>
+      <div class="nav-group" data-group="practice">
+        <button class="nav-group-head" type="button" data-group="practice" onclick="toggleNavGroup('practice')" aria-expanded="false" aria-controls="nav-group-practice">
+          <span class="nav-group-ico"><img src="aws_premium_sidebar_icons/03-practice.svg" width="22" height="22" alt=""></span>
+          <span class="nav-group-label">Practice</span>
+          <span class="nav-group-count">5</span>
+          <span class="nav-group-chev">▾</span>
+        </button>
+        <div class="nav-group-items" id="nav-group-practice">
+          <button class="nav-btn" data-tab="practice"><span class="nav-icon"><img src="aws_premium_sidebar_icons/03-practice.svg" width="22" height="22" alt=""></span>Practice</button>
+          <button class="nav-btn" data-tab="review"><span class="nav-icon"><img src="aws_premium_sidebar_icons/15-review-queue.svg" width="22" height="22" alt=""></span>Review Queue<span class="nav-badge due" id="review-due-badge" style="display:none">0</span></button>
+          <button class="nav-btn" data-tab="mock"><span class="nav-icon"><img src="aws_premium_sidebar_icons/04-exam-mode.svg" width="22" height="22" alt=""></span>Exam Mode</button>
+          <button class="nav-btn" data-tab="diagnostic"><span class="nav-icon"><img src="aws_premium_sidebar_icons/08-interview-prep.svg" width="22" height="22" alt=""></span>Diagnostic Scan</button>
+          <button class="nav-btn" data-tab="games"><span class="nav-icon"><img src="aws_premium_sidebar_icons/05-games-arena.svg" width="22" height="22" alt=""></span>Games Arena</button>
+        </div>
+      </div>
 
-    <div class="sidebar-section-label">Practise</div>
-    <button class="nav-btn" data-tab="practice"><span class="nav-icon"><img src="aws_premium_sidebar_icons/03-practice.svg" width="22" height="22" alt=""></span>Practice</button>
-    <button class="nav-btn" data-tab="review"><span class="nav-icon"><img src="aws_premium_sidebar_icons/15-review-queue.svg" width="22" height="22" alt=""></span>Review Queue<span class="nav-badge due" id="review-due-badge" style="display:none">0</span></button>
-    <button class="nav-btn" data-tab="mock"><span class="nav-icon"><img src="aws_premium_sidebar_icons/04-exam-mode.svg" width="22" height="22" alt=""></span>Exam Mode</button>
-    <button class="nav-btn" data-tab="diagnostic"><span class="nav-icon"><img src="aws_premium_sidebar_icons/08-interview-prep.svg" width="22" height="22" alt=""></span>Diagnostic Scan</button>
-    <button class="nav-btn" data-tab="games">
-      <span class="nav-icon"><img src="aws_premium_sidebar_icons/05-games-arena.svg" width="22" height="22" alt=""></span>Games Arena
-    </button>
+      <div class="nav-group" data-group="progress">
+        <button class="nav-group-head" type="button" data-group="progress" onclick="toggleNavGroup('progress')" aria-expanded="false" aria-controls="nav-group-progress">
+          <span class="nav-group-ico"><img src="aws_premium_sidebar_icons/09-progress.svg" width="22" height="22" alt=""></span>
+          <span class="nav-group-label">Progress</span>
+          <span class="nav-group-count">6</span>
+          <span class="nav-group-chev">▾</span>
+        </button>
+        <div class="nav-group-items" id="nav-group-progress">
+          <button class="nav-btn" data-tab="progress"><span class="nav-icon"><img src="aws_premium_sidebar_icons/09-progress.svg" width="22" height="22" alt=""></span>Progress</button>
+          <button class="nav-btn" data-tab="achievements"><span class="nav-icon"><img src="aws_premium_sidebar_icons/10-achievements.svg" width="22" height="22" alt=""></span>Achievements</button>
+          <button class="nav-btn" data-tab="mastery"><span class="nav-icon"><img src="aws_premium_sidebar_icons/14-mastery-path.svg" width="22" height="22" alt=""></span>Mastery Path<span class="nav-badge new">90D</span></button>
+          <button class="nav-btn" data-tab="roadmap"><span class="nav-icon"><img src="aws_premium_sidebar_icons/12-study-roadmap.svg" width="22" height="22" alt=""></span>Study Roadmap</button>
+          <button class="nav-btn" data-tab="study-notes"><span class="nav-icon"><img src="assets/atelier-icons/book.svg" width="22" height="22" alt=""></span>Study Notes</button>
+          <button class="nav-btn" data-tab="recommendation"><span class="nav-icon"><img src="aws_premium_sidebar_icons/09-progress.svg" width="22" height="22" alt=""></span>Study Method</button>
+        </div>
+      </div>
+    </div>
 
-    <div class="sidebar-section-label">Track</div>
-    <button class="nav-btn" data-tab="progress"><span class="nav-icon"><img src="aws_premium_sidebar_icons/09-progress.svg" width="22" height="22" alt=""></span>Progress</button>
-    <button class="nav-btn" data-tab="achievements"><span class="nav-icon"><img src="aws_premium_sidebar_icons/10-achievements.svg" width="22" height="22" alt=""></span>Achievements</button>
-    <button class="nav-btn" data-tab="recommendation"><span class="nav-icon"><img src="aws_premium_sidebar_icons/09-progress.svg" width="22" height="22" alt=""></span>Study Method</button>
-
-    <div class="sidebar-section-label">System</div>
-    <button class="nav-btn" data-tab="settings"><span class="nav-icon"><img src="aws_premium_sidebar_icons/13-settings.svg" width="22" height="22" alt=""></span>Settings</button>
-
-    <div style="flex:1"></div>
+    <button class="nav-btn nav-settings-pinned" data-tab="settings"><span class="nav-icon"><img src="aws_premium_sidebar_icons/13-settings.svg" width="22" height="22" alt=""></span>Settings</button>
 
     <!-- Dream card -->
     <div class="sidebar-dream-card">
@@ -3096,13 +3119,11 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 
   <!-- BOTTOM NAV (mobile) -->
   <nav class="bottom-nav" id="bottom-nav">
-    <button class="nav-btn" data-tab="home"><span class="nav-icon">🏠</span>Home</button>
-    <button class="nav-btn" data-tab="roadmap"><span class="nav-icon">🗺️</span>Roadmap</button>
-    <button class="nav-btn" data-tab="study-notes"><span class="nav-icon"><img src="assets/atelier-icons/book.svg" width="22" height="22" alt=""></span>Study Notes</button>
-    <button class="nav-btn" data-tab="academy"><span class="nav-icon"><img src="assets/atelier-icons/book.svg" width="22" height="22" alt=""></span>Academy Recall Lab</button>
-    <button class="nav-btn" data-tab="practice"><span class="nav-icon">🎯</span>Practice</button>
-    <button class="nav-btn" data-tab="mock"><span class="nav-icon">⏱️</span>Exam</button>
-    <button class="nav-btn" data-tab="progress"><span class="nav-icon">📊</span>Progress</button>
+    <button class="nav-btn" data-tab="home"><span class="nav-icon"><img src="aws_premium_sidebar_icons/01-home.svg" width="22" height="22" alt=""></span>Today</button>
+    <button class="nav-btn" data-tab="learn"><span class="nav-icon"><img src="aws_premium_sidebar_icons/02-learn.svg" width="22" height="22" alt=""></span>Learn</button>
+    <button class="nav-btn" data-tab="schemas"><span class="nav-icon"><img src="aws_premium_sidebar_icons/06-terminology-gym.svg" width="22" height="22" alt=""></span>Schemas</button>
+    <button class="nav-btn" data-tab="practice"><span class="nav-icon"><img src="aws_premium_sidebar_icons/03-practice.svg" width="22" height="22" alt=""></span>Practice</button>
+    <button class="nav-btn" data-tab="progress"><span class="nav-icon"><img src="aws_premium_sidebar_icons/09-progress.svg" width="22" height="22" alt=""></span>Progress</button>
   </nav>
 </div>
 <div class="toast" id="toast"></div>
@@ -3811,7 +3832,9 @@ function navForward(){ if(navIdx<navStack.length-1){ navIdx++; navigate(navStack
 
 function navigate(tab, fromHist){
   const prevTab=currentTab;
+  if(tab==='architecture lab') tab='universe';
   currentTab=tab;
+  window.__currentTab=tab;
   if(!fromHist){
     if(navStack[navIdx]!==tab){ navStack=navStack.slice(0,navIdx+1); navStack.push(tab); navIdx=navStack.length-1; }
   }
@@ -3831,6 +3854,7 @@ function navigate(tab, fromHist){
       if(tab==='home') el.innerHTML=renderHome();
       else if(tab==='diagnostic'||tab==='interview prep') el.innerHTML=renderDiagnosticMenu();
       else if(tab==='learn') el.innerHTML=renderLearnHub();
+      else if(tab==='schemas') el.innerHTML=(typeof window.renderSchemaLibrary==='function')?window.renderSchemaLibrary():'<div class="glass-card"><p class="muted">Loading Schema Library…</p></div>';
       else if(tab==='practice') el.innerHTML=renderPracticeMenu();
       else if(tab==='mock') el.innerHTML=`<div class="mn-roadmap-link">Practice bank includes legacy community questions not independently verified for current AWS scope. Use official AWS practice resources for final readiness.</div>`+renderMockMenu();
       else if(tab==='progress') el.innerHTML=renderProgress();
@@ -3851,6 +3875,7 @@ function navigate(tab, fromHist){
       else if(tab==='weekly-flashcards') el.innerHTML=renderWeeklyFlashcards();
       else el.innerHTML=renderHome();
       attachTabListeners(tab==='flashcards'||tab==='terminology'?'practice':tab);
+      try{ if(window.SCHEMA&&typeof SCHEMA.afterTabRender==='function') SCHEMA.afterTabRender(tab); }catch(e){}
     }catch(err){
       console.error('render error on tab', tab, err);
       // Show a user-visible recovery message instead of leaving a blank page
@@ -4930,22 +4955,35 @@ function renderLearnHub(){
     <span style="font-size:.8rem;color:var(--muted)">Structured concept study · Understand before you practice</span>
   </div>
 
+  <!-- SCHEMA-FIRST CTA -->
+  <div class="schema-learn-cta">
+    <div class="schema-learn-cta-copy">
+      <div class="schema-learn-eyebrow">The method · one card per service</div>
+      <div class="schema-learn-title">Learn the <em>shape</em> of each service, not a paragraph.</div>
+      <div class="schema-learn-sub">What it does · when to use it · what it is not for · the memory hook. Then retrieve it from the clue words in Focus Mode.</div>
+    </div>
+    <div class="schema-learn-cta-actions">
+      <button class="btn btn-primary btn-sm" onclick="navigate('schemas')">📚 Open Schema Library</button>
+      <button class="btn btn-secondary btn-sm" onclick="if(window.SCHEMA)SCHEMA.focusDue();else navigate('schemas')">🧠 5-minute recall</button>
+    </div>
+  </div>
+
   <!-- HOW TO USE THIS PAGE -->
   <div style="padding:.75rem 1.1rem;border-radius:var(--radius-lg);background:linear-gradient(135deg,rgba(8,123,255,0.1),rgba(16,201,149,0.05));border:1px solid rgba(8,123,255,0.22);margin-bottom:1.1rem;border-left:3px solid var(--blue);position:relative;overflow:hidden">
     <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--blue),var(--blue2),transparent)"></div>
-    <div style="font-size:.72rem;font-weight:800;color:var(--blue2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem">📖 Learn → Practice → Flashcard workflow</div>
+    <div style="font-size:.72rem;font-weight:800;color:var(--blue2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem">📖 Learn → Recall → Apply → Review</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem">
       <div style="display:flex;align-items:flex-start;gap:.5rem;font-size:.78rem;color:var(--muted);line-height:1.5">
         <span style="color:var(--blue2);font-weight:900;flex-shrink:0">1.</span>
-        <span>Read each topic. Click any topic to <strong style="color:var(--text)">practice questions</strong> from its domain.</span>
+        <span><strong style="color:var(--text)">Learn</strong> the domain map below, then open the service profile for the exact card.</span>
       </div>
       <div style="display:flex;align-items:flex-start;gap:.5rem;font-size:.78rem;color:var(--muted);line-height:1.5">
         <span style="color:var(--blue2);font-weight:900;flex-shrink:0">2.</span>
-        <span>Hit <strong style="color:var(--text)">Practice 10 Qs</strong> to test the full domain with scored feedback.</span>
+        <span><strong style="color:var(--text)">Recall</strong> with Focus Mode: clue words first, answer second.</span>
       </div>
       <div style="display:flex;align-items:flex-start;gap:.5rem;font-size:.78rem;color:var(--muted);line-height:1.5">
         <span style="color:var(--blue2);font-weight:900;flex-shrink:0">3.</span>
-        <span>Use <strong style="color:var(--text)">Week Flashcards</strong> to drill terms before you sleep.</span>
+        <span><strong style="color:var(--text)">Apply</strong> with 10 questions, then let the review queue bring it back.</span>
       </div>
     </div>
   </div>
@@ -4988,8 +5026,8 @@ function renderLearnHub(){
         </div>
         <div style="display:flex;gap:.5rem;padding:.85rem 1rem;border-top:1px solid rgba(255,255,255,0.05);flex-wrap:wrap">
           <button class="btn btn-primary btn-sm" onclick="startPractice('domain','${item.d}',10)" style="background:linear-gradient(135deg,${item.col}cc,${item.col}88);border:none;box-shadow:0 4px 16px ${item.col}40">▶ Practice 10 Qs</button>
-          <button class="btn btn-secondary btn-sm" onclick="startPractice('domain','${item.d}',20)">20 Qs</button>
-          <button class="btn btn-secondary btn-sm" onclick="startPractice('domain','${item.d}',0)">All</button>
+          <button class="btn btn-secondary btn-sm" onclick="(window.SCHEMA&&SCHEMA.openLibrary)?SCHEMA.openLibrary('${item.d}'):navigate('schemas')">🧠 Schemas →</button>
+          <button class="btn btn-secondary btn-sm" onclick="startPractice('domain','${item.d}',0)">All Qs</button>
           <button class="btn btn-secondary btn-sm" onclick="navigate('weekly-flashcards')" style="margin-left:auto">🃏 Flashcards →</button>
         </div>
       </div>`;
@@ -6106,6 +6144,8 @@ function submitQuizAnswer(chosen){
         <div class="exp-rationale-text">${rationale}</div>
       </div>
 
+      ${(window.SCHEMA&&typeof window.SCHEMA.explainHTML==='function')?window.SCHEMA.explainHTML(q):''}
+
       ${feynmanPrompt}${mentalModelFix}
 
       <!-- ── OTHER OPTIONS ── -->
@@ -7006,6 +7046,15 @@ function renderWeeklyFlashcards(){
     <span style="font-size:.8rem;color:var(--muted)">${window.FLASHCARD_DECKS.reduce((s,d)=>s+d.cards.length,0)} total cards across all weeks</span>
   </div>
 
+  <div class="schema-drill-banner">
+    <div class="copy">
+      <b>🃏 Answer face → schema face</b>
+      <span>If the card names a service, open its profile and link the fact to the What / When / Not-for / Hook shape. One card, one slot.</span>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="navigate('schemas')">📚 Open Schema Library</button>
+    <button class="btn btn-secondary btn-sm" onclick="if(window.SCHEMA)SCHEMA.focusDue()">🧠 Study due</button>
+  </div>
+
   <!-- DECK SELECTOR -->
   <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem">
     ${window.FLASHCARD_DECKS.map((d,i)=>`
@@ -7063,6 +7112,7 @@ function renderWeeklyFlashcards(){
 function renderWeekCard(deck,idx){
   const card=deck.cards[idx];
   const {story,keywords}=getWFCData(card);
+  const mention=(window.SCHEMA&&typeof SCHEMA.findMention==='function')?SCHEMA.findMention(card.q+' '+card.a):null;
   return `
   <div class="flashcard-3d" id="wfc-card" onclick="toggleWFC()">
     <div class="flashcard-3d-inner" id="wfc-inner">
@@ -7088,6 +7138,7 @@ function renderWeekCard(deck,idx){
           ${card.tip}
         </div>`:''}
         ${keywords.length?`<div style="padding:.5rem .8rem;background:rgba(59,168,255,0.08);border-left:3px solid var(--blue2);border-radius:0 10px 10px 0;font-size:.76rem;line-height:1.6;width:100%;text-align:left;flex-shrink:0;margin-bottom:.5rem"><span style="font-size:.56rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blue2);font-weight:900;display:block;margin-bottom:.2rem">🔑 Clue words → answer</span>${keywords.join(' · ')} → ${card.a.split('.')[0]}</div>`:''}
+        ${mention?`<button type="button" class="fc3-schema-link" data-svc="${mention.name}" onclick="event.stopPropagation();if(window.SCHEMA)SCHEMA.focus([this.dataset.svc])">🧠 Open the ${mention.name} profile →</button>`:''}
         ${story?`<div class="fc3-story" style="flex-shrink:0"><div class="fc3-story-label">🎬 Remember it</div>${story}</div>`:''}
       </div>
     </div>
@@ -8419,8 +8470,20 @@ function renderTerminologyGym(){
 
   return `
   <div class="section-header" style="margin-bottom:1rem">
-    <h1 style="display:flex;align-items:center;gap:.6rem"><span style="font-size:1.5rem">🏋️</span> Terminology Gym</h1>
-    <span style="font-size:.8rem;color:var(--muted)">Service cram sheet · Keyword → Answer · Click any service for its definition and keywords</span>
+    <h1 style="display:flex;align-items:center;gap:.6rem"><span style="font-size:1.5rem">🏋️</span> Terminology & Profiles</h1>
+    <span style="font-size:.8rem;color:var(--muted)">Every in-scope service · keyword → definition → memory hook</span>
+  </div>
+
+  <div class="schema-learn-cta">
+    <div class="schema-learn-cta-copy">
+      <div class="schema-learn-eyebrow">Profile-first revision</div>
+      <div class="schema-learn-title">Every row now opens the <em>full service profile</em>.</div>
+      <div class="schema-learn-sub">Definition, trigger keywords, when to use it, what it is not for and the memory hook — the same card you will see in the Schema Library.</div>
+    </div>
+    <div class="schema-learn-cta-actions">
+      <button class="btn btn-primary btn-sm" onclick="navigate('schemas')">📚 Schema Library</button>
+      <button class="btn btn-secondary btn-sm" onclick="if(window.SCHEMA)SCHEMA.focusDue()">🧠 Study due</button>
+    </div>
   </div>
 
   <!-- HOW IT WORKS -->
@@ -8523,58 +8586,33 @@ function gymShowService(svcName, catIdx, groupId, fromSearch){
   const col = profile.color || '#E9A92F';
   const keywords = profile.keywords || [];
   const practiceDomain = profile.domain || 'Cloud Technology and Services';
-  panel.innerHTML = `
-  <div class="gym-svc-card" style="--sc:${col};--sc-soft:${col}14;--sc-line:${col}55">
-    <div class="gym-svc-topline"></div>
-    <div class="gym-svc-head">
-      <div class="gym-svc-head-copy">
-        <div class="gym-svc-domain">${gymEsc(profile.domain)}</div>
-        <div class="gym-svc-title-row">
-          <img class="gym-svc-icon" src="${profile.icon || profile.groupIcon || 'assets/atelier-icons/cloud.svg'}" alt="" loading="lazy">
+  const schema = (window.SCHEMA && typeof SCHEMA.get === 'function') ? SCHEMA.get(profile.name) : null;
+  const card = schema
+    ? SCHEMA.cardHTML(schema, { actions: false })
+    : `<div class="gym-svc-card" style="--sc:${col};--sc-soft:${col}14;--sc-line:${col}55">
+        <div class="gym-svc-head"><div class="gym-svc-head-copy">
+          <div class="gym-svc-domain">${gymEsc(profile.domain)}</div>
           <div class="gym-svc-title">${gymEsc(profile.name)}</div>
-          ${profile.groupTitle ? `<span class="gym-svc-group">${gymEsc(profile.groupTitle)}</span>` : ''}
+          <div class="gym-svc-tagline">${gymEsc(profile.tagline)}</div>
+        </div></div>
+        <div class="gym-svc-kw-block"><div class="gym-kw-dots">${keywords.map(k => `<span class="gym-kw-chip">${gymEsc(k)}</span>`).join('')}</div></div>
+        <div class="gym-svc-grid">
+          <div class="gym-svc-box"><div class="gym-svc-box-title">📌 What it does</div><div class="gym-svc-line">${gymEsc(profile.what)}</div></div>
+          <div class="gym-svc-box gym-svc-box-use"><div class="gym-svc-box-title">✅ Use it when</div>${profile.when.map(w => `<div class="gym-svc-line gym-svc-bullet"><span>•</span><span>${gymEsc(w)}</span></div>`).join('')}</div>
+          <div class="gym-svc-box gym-svc-box-avoid"><div class="gym-svc-box-title">❌ NOT for</div>${profile.notFor.map(n => `<div class="gym-svc-line gym-svc-bullet"><span>•</span><span>${gymEsc(n)}</span></div>`).join('')}</div>
         </div>
-        <div class="gym-svc-tagline">${gymEsc(profile.tagline)}</div>
-      </div>
-      <div class="gym-svc-actions">
-        <button class="btn btn-primary btn-sm gym-svc-practice" onclick="startPractice('domain','${gymEsc(practiceDomain)}',15)">⚡ Practice 15 Qs →</button>
-        ${profile.groupId ? `<button class="btn btn-secondary btn-sm" onclick="gymScrollToService('${gymEsc(profile.name)}')">Find in cram sheet</button>` : ''}
-        <button class="btn btn-secondary btn-sm" onclick="gymCloseService()">✕ Close</button>
-      </div>
-    </div>
-
-    <div class="gym-svc-kw-block">
-      <div class="gym-svc-kw-label">Trigger keywords</div>
-      <div class="gym-kw-dots">${keywords.length
-        ? keywords.map(k => `<span class="gym-kw-chip">${gymEsc(k)}</span>`).join('')
-        : `<span class="gym-svc-kw-none">No trigger words stored yet — use the definition below.</span>`}</div>
-    </div>
-
+        <div class="gym-svc-hook"><span class="gym-svc-hook-icon">🧠</span><div><div class="gym-svc-hook-label">Memory Hook</div><div class="gym-svc-hook-text">${gymEsc(profile.trick)}</div></div></div>
+      </div>`;
+  panel.innerHTML = `
     ${!profile.inCram ? `<div class="gym-svc-outscope"><b>Reference only.</b> This service is not in the CLF-C02 in-scope cram sheet. It can appear as a distractor, but never choose it as the correct answer.</div>` : ''}
-
-    <div class="gym-svc-grid">
-      <div class="gym-svc-box">
-        <div class="gym-svc-box-title">📌 What it does</div>
-        <div class="gym-svc-line">${gymEsc(profile.what)}</div>
-      </div>
-      <div class="gym-svc-box gym-svc-box-use">
-        <div class="gym-svc-box-title">✅ Use it when</div>
-        ${profile.when.map(w => `<div class="gym-svc-line gym-svc-bullet"><span>•</span><span>${gymEsc(w)}</span></div>`).join('')}
-      </div>
-      <div class="gym-svc-box gym-svc-box-avoid">
-        <div class="gym-svc-box-title">❌ NOT for</div>
-        ${profile.notFor.map(n => `<div class="gym-svc-line gym-svc-bullet"><span>•</span><span>${gymEsc(n)}</span></div>`).join('')}
-      </div>
-    </div>
-
-    <div class="gym-svc-hook">
-      <span class="gym-svc-hook-icon">🧠</span>
-      <div>
-        <div class="gym-svc-hook-label">Memory Hook</div>
-        <div class="gym-svc-hook-text">${gymEsc(profile.trick)}</div>
-      </div>
-    </div>
-  </div>`;
+    ${card}
+    <div class="gym-svc-schema-actions">
+      <button class="btn btn-primary btn-sm gym-svc-practice" onclick="startPractice('domain','${gymEsc(practiceDomain)}',15)">⚡ Practice 15 Qs →</button>
+      <button class="btn btn-secondary btn-sm" data-svc="${gymEsc(profile.name)}" onclick="if(window.SCHEMA)SCHEMA.focus([this.dataset.svc])">🧠 Study schema</button>
+      <button class="btn btn-secondary btn-sm" data-svc="${gymEsc(profile.name)}" onclick="if(window.SCHEMA)SCHEMA.openCompare(this.dataset.svc)">⇄ Compare</button>
+      ${profile.groupId ? `<button class="btn btn-secondary btn-sm" onclick="gymScrollToService('${gymEsc(profile.name)}')">Find in cram sheet</button>` : ''}
+      <button class="btn btn-secondary btn-sm" onclick="gymCloseService()">✕ Close</button>
+    </div>`;
 
   panel.style.display = 'block';
   if(!fromSearch){
@@ -9065,15 +9103,39 @@ function dismissSplash(){
   setTimeout(()=>{ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 420);
 }
 
+let _bootScroll=null;
+function restoreBootScroll(){
+  try{
+    const r=_bootScroll;
+    if(!r||window.__currentTab!==r.tab) return false;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    if(max<r.y-2) return false; // page still shorter than the saved position
+    window.scrollTo(0,Math.min(r.y,max));
+    return true;
+  }catch(e){ return false; }
+}
+window.__restoreBootScroll=restoreBootScroll;
 function bootToPage(){
-  const validTabs=['home','learn','practice','mock','progress','achievements','terminology','universe','games','settings','roadmap','study-notes','academy','mastery','review','cram','recommendation','weekly-flashcards','flashcards','interview prep','diagnostic','podcast','architecture lab'];
+  const validTabs=['home','learn','schemas','practice','mock','progress','achievements','terminology','universe','games','settings','roadmap','study-notes','academy','mastery','review','cram','recommendation','weekly-flashcards','flashcards','interview prep','diagnostic','podcast','architecture lab'];
   let bootTab=''; try{ bootTab=decodeURIComponent(_bootHash); }catch(e){ bootTab=_bootHash; }
   const lastTab=load('clf_last_tab','');
-  const tab=validTabs.includes(bootTab)?bootTab:(validTabs.includes(lastTab)?lastTab:'home');
+  let tab=validTabs.includes(bootTab)?bootTab:(validTabs.includes(lastTab)?lastTab:'home');
+  if(tab==='architecture lab') tab='universe';
+  window.__currentTab=tab;
   navStack=[tab]; navIdx=0;
   navigate(tab, true);
   updateTopbar();
-  try{ const sc=load('clf_scroll',null); if(sc&&sc.tab===tab&&sc.y>0){ [150,750].forEach(d=>setTimeout(()=>{ if(currentTab===tab) window.scrollTo(0,sc.y); },d)); } }catch(e){}
+  try{
+    const sc=load('clf_scroll',null);
+    if(sc&&sc.tab===tab&&sc.y>0){
+      _bootScroll={tab,y:sc.y};
+      // Re-attempt as late-loading styles, fonts and schema content settle.
+      [150,700,1500,2400,3200].forEach(d=>setTimeout(restoreBootScroll,d));
+      // Never fight the reader: any real interaction cancels the restore.
+      ['wheel','touchstart','pointerdown','keydown'].forEach(evt=>window.addEventListener(evt,()=>{_bootScroll=null;},{once:true,passive:true}));
+      setTimeout(()=>{_bootScroll=null;},4200);
+    }
+  }catch(e){}
   // Dismiss loading splash once the first page is in-flight
   setTimeout(dismissSplash, 220);
 }
@@ -9118,5 +9180,6 @@ window.addEventListener('pagehide',()=>{ saveAll(); saveScroll(); });
 <script src="academy-labs.js?v=17"></script>
 <script src="silk-upgrade.js?v=17"></script>
 <script src="atelier-finish.js"></script>
+<script src="schema.js?v=1"></script>
 </body>
 </html>

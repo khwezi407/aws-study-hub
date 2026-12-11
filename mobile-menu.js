@@ -30,15 +30,36 @@
   function buildContent() {
     var sidebar = document.getElementById('sidebar');
     var html = '<div class="mobile-sheet-handle" id="mobile-sheet-handle"><span></span></div>';
+    function pushBtn(ch) {
+      if (!ch || !ch.classList || !ch.classList.contains('nav-btn') || !ch.dataset || !ch.dataset.tab) return;
+      var clone = ch.cloneNode(true);
+      clone.classList.remove('active');
+      clone.classList.add('mobile-sheet-item');
+      html += clone.outerHTML;
+    }
+    function pushGroup(group) {
+      var head = group.querySelector('.nav-group-head .nav-group-label');
+      if (head) html += '<div class="mobile-sheet-label">' + (head.textContent || '').trim() + '</div>';
+      Array.prototype.forEach.call(group.querySelectorAll('.nav-group-items .nav-btn'), pushBtn);
+    }
     if (sidebar) {
       Array.prototype.forEach.call(sidebar.children, function (ch) {
-        if (ch.classList && ch.classList.contains('sidebar-section-label')) {
+        if (!ch.classList) return;
+        if (ch.classList.contains('sidebar-section-label')) {
           html += '<div class="mobile-sheet-label">' + (ch.textContent || '').trim() + '</div>';
-        } else if (ch.classList && ch.classList.contains('nav-btn') && ch.dataset && ch.dataset.tab) {
-          var clone = ch.cloneNode(true);
-          clone.classList.remove('active');
-          clone.classList.add('mobile-sheet-item');
-          html += clone.outerHTML;
+        } else if (ch.classList.contains('nav-settings-pinned')) {
+          html += '<div class="mobile-sheet-label">System</div>';
+          pushBtn(ch);
+        } else if (ch.classList.contains('nav-btn') && ch.dataset && ch.dataset.tab) {
+          pushBtn(ch);
+        } else if (ch.classList.contains('nav-group')) {
+          pushGroup(ch);
+        } else if (ch.classList.contains('sidebar-nav-groups')) {
+          Array.prototype.forEach.call(ch.children, function (child) {
+            if (!child.classList) return;
+            if (child.classList.contains('nav-group')) pushGroup(child);
+            else pushBtn(child);
+          });
         }
       });
     }

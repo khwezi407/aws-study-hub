@@ -209,6 +209,7 @@
     const keywords = (() => {
       try { return typeof gymKeywordsFor === 'function' ? gymKeywordsFor(name) : []; } catch (e) { return []; }
     })();
+    const schema = (window.SCHEMA && typeof window.SCHEMA.get === 'function') ? window.SCHEMA.get(name) : null;
     const prior = document.getElementById('svc-detail-overlay');
     if (prior) prior.remove();
     const el = document.createElement('div');
@@ -218,14 +219,15 @@
       <button type="button" class="svc-detail-x" aria-label="Close" onclick="closeServiceDetail()">✕</button>
       <div class="pmodal-label">AWS service${cat !== 'AWS Service' ? ' · ' + esc(cat) : ''}</div>
       <div class="pmodal-title">${esc(name)}</div>
-      <p class="svc-detail-desc">${esc(desc || 'No plain-English definition is stored for this service yet.')}</p>
-      ${keywords.length ? `<div class="svc-detail-kws">
+      ${!schema ? `<p class="svc-detail-desc">${esc(desc || 'No plain-English definition is stored for this service yet.')}</p>` : ''}
+      ${schema ? `<div class="svc-detail-schema">${window.SCHEMA.cardHTML(schema, { compact: true, actions: false })}</div>` : (keywords.length ? `<div class="svc-detail-kws">
         <div class="svc-detail-kw-label">Trigger keywords</div>
         <div class="gym-kw-dots">${keywords.map(k => `<span class="gym-kw-chip">${esc(k)}</span>`).join('')}</div>
-      </div>` : ''}
+      </div>` : '')}
       <div class="svc-detail-actions">
-        <button type="button" class="btn btn-primary" id="svc-open-terminology">Open in Terminology Gym →</button>
-        <button type="button" class="btn" onclick="closeServiceDetail();startPractice('domain','${domain}',10)">Practise 10 questions</button>
+        <button type="button" class="btn btn-primary" id="svc-open-terminology">Open full profile →</button>
+        <button type="button" class="btn btn-secondary" data-svc="${esc(name)}" onclick="closeServiceDetail();if(window.SCHEMA)SCHEMA.focus([this.dataset.svc])">🧠 Study schema</button>
+        <button type="button" class="btn btn-secondary" onclick="closeServiceDetail();startPractice('domain','${domain}',10)">Practise 10 questions</button>
       </div>
       <p class="svc-detail-foot">Search again with <b>Ctrl K</b> — type a service, a page, or an action.</p>
     </div>`;
@@ -263,6 +265,7 @@
       { g: 'Plan', ico: '🧭', label: '90-Day Mastery Path', hint: '2h/day', run: () => navigate('mastery') },
       { g: 'Plan', ico: '🏠', label: 'Home dashboard', run: () => navigate('home') },
       { g: 'Study', ico: '📚', label: 'Learn hub', run: () => navigate('learn') },
+      { g: 'Study', ico: '🧠', label: 'Schema Library — every service profile', run: () => navigate('schemas') },
       { g: 'Study', ico: '🧾', label: 'Cram Sheet — one-page revision', run: () => navigate('cram') },
       { g: 'Study', ico: '🃏', label: 'Week Flashcards', run: () => navigate('weekly-flashcards') },
       { g: 'Study', ico: '🧠', label: 'Terminology Gym', run: () => navigate('terminology') },
@@ -280,6 +283,7 @@
       { g: 'Actions', ico: '🎧', label: 'Start 25-minute focus block', run: () => openFocusMode(25) },
       { g: 'Actions', ico: '⚡', label: 'Start the 10-minute win (guided)', run: () => openCoach() },
       { g: 'Actions', ico: '⏱️', label: 'Start 50-minute deep work block', run: () => openFocusMode(50) },
+      { g: 'Actions', ico: '🧠', label: 'Study due service schemas', run: () => { if (window.SCHEMA) window.SCHEMA.focusDue(); } },
       { g: 'Actions', ico: '📌', label: 'Review due items', run: () => startPractice('due') },
       { g: 'Actions', ico: '⏱️', label: 'Start full mock exam (65 Qs)', run: () => startMockExam() },
       { g: 'Actions', ico: '⚡', label: 'Quick practice — 10 questions', run: () => startPractice('domain', DOMAINS[Math.floor(Math.random() * DOMAINS.length)], 10) },
@@ -586,6 +590,10 @@
   const keywordIcons = {"codebuild": "assets/aws-glass-icons/developer/codebuild.webp", "codedeploy": "assets/aws-glass-icons/developer/codedeploy.webp", "codeartifact": "assets/aws-glass-icons/developer/codeartifact.webp", "github": "assets/aws-glass-icons/developer/github.svg", "terraform": "assets/aws-glass-icons/developer/terraform.svg", "codepipeline": "assets/aws-glass-icons/developer/codepipeline.webp", "codecommit": "assets/aws-glass-icons/developer/codecommit.webp", "amplify": "assets/aws-glass-icons/developer/amplify.svg", "eventbridge": "assets/aws-glass-icons/integration/eventbridge.webp", "swf": "assets/aws-glass-icons/integration/swf.webp", "sqs": "assets/aws-glass-icons/integration/sqs.webp", "appsync": "assets/aws-glass-icons/integration/appsync.webp", "sns": "assets/aws-glass-icons/integration/sns.webp", "mq": "assets/aws-glass-icons/integration/mq.webp", "step-functions": "assets/aws-glass-icons/integration/step-functions.webp", "nat-gateway": "assets/aws-glass-icons/networking/nat-gateway.svg", "internet-gateway": "assets/aws-glass-icons/networking/internet-gateway.svg", "vpc-endpoint": "assets/aws-glass-icons/networking/vpc-endpoint.svg", "direct-connect": "assets/aws-glass-icons/networking/direct-connect.webp", "elastic-load-balancing": "assets/aws-glass-icons/simulator/elastic-load-balancing.webp", "route-53": "assets/aws-glass-icons/simulator/route-53.webp", "network-load-balancer": "assets/aws-glass-icons/networking/network-load-balancer.svg", "api-gateway": "assets/aws-glass-icons/networking/api-gateway.webp", "transit-gateway": "assets/aws-glass-icons/networking/transit-gateway.webp", "vpc": "assets/aws-glass-icons/networking/vpc.webp", "cloudfront": "assets/aws-glass-icons/simulator/cloudfront.webp", "privatelink": "assets/aws-glass-icons/networking/privatelink.webp", "comprehend": "assets/aws-glass-icons/ai/comprehend.webp", "translate": "assets/aws-glass-icons/ai/translate.webp", "textract": "assets/aws-glass-icons/ai/textract.webp", "rekognition": "assets/aws-glass-icons/ai/rekognition.webp", "redshift": "assets/aws-glass-icons/database/redshift.webp", "documentdb": "assets/aws-glass-icons/database/documentdb.webp", "aurora": "assets/aws-glass-icons/database/aurora.webp", "dynamodb": "assets/aws-glass-icons/database/dynamodb.webp", "elasticache": "assets/aws-glass-icons/database/elasticache.webp", "rds": "assets/aws-glass-icons/simulator/rds.webp", "keyspaces": "assets/aws-glass-icons/database/keyspaces.webp", "neptune": "assets/aws-glass-icons/database/neptune.webp", "control-tower": "assets/aws-glass-icons/management/control-tower.svg", "opsworks": "assets/aws-glass-icons/management/opsworks.webp", "config": "assets/aws-glass-icons/management/config.webp", "cloudformation": "assets/aws-glass-icons/management/cloudformation.webp", "cloudtrail": "assets/aws-glass-icons/management/cloudtrail.webp", "organizations": "assets/aws-glass-icons/management/organizations.svg", "cloudwatch": "assets/aws-glass-icons/simulator/cloudwatch.webp", "health": "assets/aws-glass-icons/management/health.webp", "systems-manager": "assets/aws-glass-icons/management/systems-manager.webp", "trusted-advisor": "assets/aws-glass-icons/management/trusted-advisor.webp", "kms": "assets/aws-glass-icons/security/kms.webp", "security-hub": "assets/aws-glass-icons/security/security-hub.svg", "waf": "assets/aws-glass-icons/security/waf.webp", "macie": "assets/aws-glass-icons/security/macie.svg", "inspector": "assets/aws-glass-icons/security/inspector.svg", "detective": "assets/aws-glass-icons/security/detective.webp", "iam": "assets/aws-glass-icons/simulator/iam.webp", "shield": "assets/aws-glass-icons/security/shield.webp", "secrets-manager": "assets/aws-glass-icons/security/secrets-manager.webp", "acm": "assets/aws-glass-icons/security/acm.webp", "cognito": "assets/aws-glass-icons/security/cognito.webp", "guardduty": "assets/aws-glass-icons/security/guardduty.svg", "s3": "assets/aws-glass-icons/storage/s3.webp", "ec2": "assets/aws-glass-icons/compute/ec2.webp", "fsx": "assets/aws-glass-icons/storage/fsx.webp", "efs": "assets/aws-glass-icons/storage/efs.webp", "backup": "assets/aws-glass-icons/storage/backup.webp", "s3-glacier": "assets/aws-glass-icons/storage/s3-glacier.webp", "storage-gateway": "assets/aws-glass-icons/storage/storage-gateway.webp", "ebs": "assets/aws-glass-icons/storage/ebs.webp", "ecs": "assets/aws-glass-icons/compute/ecs.webp", "eks": "assets/aws-glass-icons/compute/eks.webp", "kubernetes": "assets/aws-glass-icons/containers/kubernetes.webp", "docker": "assets/aws-glass-icons/containers/docker.webp", "ecr": "assets/aws-glass-icons/containers/ecr.webp", "auto-scaling": "assets/aws-glass-icons/compute/auto-scaling.svg", "fargate": "assets/aws-glass-icons/compute/fargate.webp", "lambda": "assets/aws-glass-icons/compute/lambda.webp", "lightsail": "assets/aws-glass-icons/compute/lightsail.webp", "elastic-beanstalk": "assets/aws-glass-icons/compute/elastic-beanstalk.webp", "batch": "assets/aws-glass-icons/compute/batch.webp", "outposts": "assets/aws-glass-icons/compute/outposts.webp", "emr": "assets/aws-glass-icons/analytics/emr.webp", "athena": "assets/aws-glass-icons/analytics/athena.webp", "bedrock": "assets/aws-glass-icons/analytics/bedrock.webp", "kinesis": "assets/aws-glass-icons/analytics/kinesis.svg", "quicksight": "assets/aws-glass-icons/analytics/quicksight.webp", "sagemaker": "assets/aws-glass-icons/analytics/sagemaker.webp", "glue": "assets/aws-glass-icons/analytics/glue.webp"};
   function renderCramSheet() {
     const chip = (label, active) => `<button class="cram-tab${active ? ' active' : ''}" onclick="cramFilter('${label}',this)">${label}</button>`;
+    const resolveCramSvc = v => {
+      const base = String(v || '').split(' / ')[0].split(' + ')[0].replace(/\s*\(.*\)\s*$/, '').trim();
+      try { const hit = (typeof gymFindService === 'function') ? gymFindService(base) : null; return hit ? hit.name : null; } catch (e) { return null; }
+    };
     return `<div class="cram-hero animate-in">
       <div style="position:relative">
         <div class="mt-eyebrow">Emergency Revision · ${daysLeft()} days out</div>
@@ -599,13 +607,24 @@
         </div>
       </div>
     </div>
+    <div class="schema-learn-cta" style="margin:.15rem 0 .9rem">
+      <div class="schema-learn-cta-copy">
+        <div class="schema-learn-eyebrow">Emergency revision → durable recall</div>
+        <div class="schema-learn-title">Tap any service to open its <em>full profile</em>.</div>
+        <div class="schema-learn-sub">The cram sheet gives you the trigger. The profile gives you what it does, when to use it, what it is not for and the hook that makes it stick.</div>
+      </div>
+      <div class="schema-learn-cta-actions">
+        <button class="btn btn-primary btn-sm" onclick="navigate('schemas')">📚 Schema Library</button>
+        <button class="btn btn-secondary btn-sm" onclick="if(window.SCHEMA)SCHEMA.focusDue()">🧠 Study due</button>
+      </div>
+    </div>
     <div class="cram-tabs">
       ${chip('All', true)}${chip('Triggers')}${chip('Numbers')}${chip('Traps')}${chip('Domains')}
     </div>
     <div id="cram-body">
       <div class="cram-grid" data-cat="Triggers">
         <div class="cram-section-intro"><h2>Keyword → Service</h2><p>Scan the scenario for a clue, then match it to the service. Use these categories to revise one topic at a time.</p></div>
-        ${[["Audit & monitoring", "management/cloudwatch.webp", 0, 4], ["Threat protection", "security/shield.webp", 4, 10], ["Encryption & certificates", "security/kms.webp", 10, 14], ["Messaging & integration", "integration/sqs.webp", 14, 16], ["Compute & containers", "compute/fargate.webp", 16, 18], ["Storage", "storage/s3.webp", 18, 21], ["Databases & analytics", "database/rds.webp", 21, 25], ["Networking & delivery", "networking/route-53.webp", 25, 28], ["Governance & automation", "management/cloudformation.webp", 28, 31], ["Migration & hybrid cloud", "storage/storage-gateway.webp", 31, 34]].map(([title,icon,from,to])=>`<section class="cram-card keyword-topic"><div class="cram-card-title"><img class="keyword-icon" src="assets/aws-glass-icons/${icon}" alt="">${title}<small>${to-from} services</small></div>${TRIGGERS.slice(from,to).map(([k,v])=>`<div class="keyword-row"><img class="keyword-service-icon" src="${keywordIcons[v.toLowerCase().replaceAll(' ','-')]||'assets/aws-glass-icons/'+icon}" alt=""><div><b>${esc(v)}</b><span>${esc(k)}</span></div></div>`).join('')}</section>`).join('')}
+        ${[["Audit & monitoring", "management/cloudwatch.webp", 0, 4], ["Threat protection", "security/shield.webp", 4, 10], ["Encryption & certificates", "security/kms.webp", 10, 14], ["Messaging & integration", "integration/sqs.webp", 14, 16], ["Compute & containers", "compute/fargate.webp", 16, 18], ["Storage", "storage/s3.webp", 18, 21], ["Databases & analytics", "database/rds.webp", 21, 25], ["Networking & delivery", "networking/route-53.webp", 25, 28], ["Governance & automation", "management/cloudformation.webp", 28, 31], ["Migration & hybrid cloud", "storage/storage-gateway.webp", 31, 34]].map(([title,icon,from,to])=>`<section class="cram-card keyword-topic"><div class="cram-card-title"><img class="keyword-icon" src="assets/aws-glass-icons/${icon}" alt="">${title}<small>${to-from} services</small></div>${TRIGGERS.slice(from,to).map(([k,v])=>{const svc=resolveCramSvc(v);return `<div class="keyword-row${svc?' has-svc':''}" ${svc?`data-svc="${esc(svc)}" role="button" tabindex="0" onclick="cramOpenSchema('${esc(svc)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cramOpenSchema('${esc(svc)}')}"`:''}><img class="keyword-service-icon" src="${keywordIcons[v.toLowerCase().replaceAll(' ','-')]||'assets/aws-glass-icons/'+icon}" alt=""><div><b>${esc(v)}</b><span>${esc(k)}</span></div>${svc?'<span class="cram-row-open">↗</span>':''}</div>`;}).join('')}</section>`).join('')}
       </div>
       <div class="cram-grid" data-cat="Numbers">
         <div class="cram-card">
@@ -645,6 +664,12 @@
     $$('#cram-body [data-cat]').forEach(el => {
       el.style.display = (cat === 'All' || el.dataset.cat === cat) ? '' : 'none';
     });
+  };
+
+  window.cramOpenSchema = function (name) {
+    if (typeof window.openTerminologyService === 'function') { window.openTerminologyService(name); return; }
+    if (window.SCHEMA && typeof window.SCHEMA.focus === 'function') { window.SCHEMA.focus([name]); return; }
+    try { navigate('schemas'); } catch (e) { }
   };
 
   /* ─────────────────────────────────────────────
