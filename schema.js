@@ -1208,7 +1208,6 @@
         head.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
     });
-    updateSubmenuBackdrop();
   }
 
   function toggleNavGroup(group) {
@@ -1218,7 +1217,6 @@
       el.classList.remove('open');
       const head = el.querySelector('.nav-group-head');
       if (head) head.setAttribute('aria-expanded', 'false');
-      updateSubmenuBackdrop();
       return;
     }
     document.querySelectorAll('.nav-group').forEach(g => {
@@ -1229,17 +1227,6 @@
     el.classList.add('open');
     const head = el.querySelector('.nav-group-head');
     if (head) head.setAttribute('aria-expanded', 'true');
-    updateSubmenuBackdrop();
-  }
-
-  function updateSubmenuBackdrop() {
-    const anyOpen = document.querySelectorAll('.nav-group.open').length > 0;
-    const el = document.documentElement || document.body;
-    if (anyOpen) {
-      el.classList.add('submenu-open');
-    } else {
-      el.classList.remove('submenu-open');
-    }
   }
 
   /* ── Inject the loop into existing pages ───────────────────── */

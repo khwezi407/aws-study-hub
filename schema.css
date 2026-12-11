@@ -3,21 +3,11 @@
    Premium dark glass · gold accents · one clear next action
 ═══════════════════════════════════════════════════════════════ */
 
-/* ── SIDEBAR: drop‑down submenus + glass frost ───── */
-/* Width is fluid – the JS will set the final width via –sidebar-w */
-:root{--sidebar-w:260px}
-/* Sidebar wrapper: relative for positioned submenus, glass when open */
-.sidebar{position:relative;overflow:hidden;transition:background .3s}
-/* Frosted backdrop that appears when the sidebar OR a submenu is open */
-.sidebar-backdrop{
-  position:fixed;inset:0;z-index:8;
-  backdrop-filter:blur(6px) saturate(180%);
-  -webkit-backdrop-filter:blur(6px) saturate(180%);
-  background:rgba(5,11,26,0.85);opacity:0;pointer-events:none;
-  transition:opacity .3s;
-}
-.sidebar.open .sidebar-backdrop,
-.submenu-open .sidebar-backdrop{opacity:1;pointer-events:auto}
+/* ── SIDEBAR: four small groups instead of six long lists ───── */
+/* A little more room makes 14px labels readable without wrapping. */
+:root{--sidebar-w:250px}
+/* Keep Today and Settings pinned; only the group stack scrolls. */
+.sidebar{overflow:hidden}
 .sidebar-nav-groups{
   display:flex;flex-direction:column;gap:.15rem;
   padding:.15rem .45rem .3rem;
@@ -68,27 +58,21 @@
   font-size:.62rem;color:rgba(255,255,255,.28);
   transition:transform .22s ease;flex-shrink:0;
 }
-/* ── NAV GROUP DROP‑DOWN TO THE RIGHT ───── */
-/* Submenu appears to the right of the open group, between sidebar and main content */
+.nav-group.open .nav-group-chev{transform:rotate(180deg);color:rgba(255,215,122,.7)}
 .nav-group-items{
-  position:absolute;right:100%;top:0;margin:0 0 0 .12rem;
-  min-width:220px;padding:.6rem 1rem;
-  border-radius:12px;background:rgba(10,18,42,0.96);
-  border:1px solid rgba(233,169,47,.18);
-  box-shadow:0 12px 40px rgba(0,0,0,.4);
-  display:none;z-index:5;overflow-y:auto;max-height:calc(100vh - 80px);
+  display:none;
+  margin:0 0 .18rem 1.35rem;padding:.1rem 0 .12rem .45rem;
+  border-left:1px solid rgba(233,169,47,.16);
 }
-.nav-group.open .nav-group-items{display:block}
+.nav-group.open .nav-group-items{display:block;animation:schemaNavIn .18s ease both}
+@keyframes schemaNavIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 .nav-group-items .nav-btn{gap:.32rem;padding:.3rem .38rem;font-size:13px!important;border-radius:9px;white-space:nowrap}
 .nav-group-items .nav-btn .nav-icon{width:22px;height:22px;border-radius:8px}
 .nav-group-items .nav-btn .nav-icon img{width:13px;height:13px}
 .nav-group-items .nav-btn .nav-badge{font-size:.45rem;padding:.05rem .26rem;letter-spacing:.02em;margin-left:auto}
 .nav-group-items .nav-btn.active{padding-left:.42rem}
-.nav-group-chev{
-  font-size:.62rem;color:rgba(255,255,255,.28);
-  transition:transform .22s ease;flex-shrink:0;
-}
-.nav-group.open .nav-group-chev{transform:rotate(-90deg);color:rgba(255,215,122,.7)}
+
+/* ── TODAY: the next loop, one action ───────────────────────── */
 .schema-today{
   position:relative;overflow:hidden;
   margin:0 0 1rem;padding:1.15rem 1.3rem 1.2rem;
