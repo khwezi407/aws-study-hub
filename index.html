@@ -1457,6 +1457,257 @@ input,select{font:inherit}
 @keyframes confettiFall{0%{transform:translateY(-10px) rotateZ(0deg);opacity:1}100%{transform:translateY(80px) rotateZ(360deg);opacity:0}}
 .confetti-piece{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:999;animation:confettiFall .7s ease-out forwards}
 
+/* ── SERVICE CRAM SHEET (Terminology Gym) ── */
+.gym-jump-cram{
+  border-color:rgba(233,169,47,0.35)!important;
+  background:rgba(233,169,47,0.08)!important;
+  color:var(--gold2)!important;
+}
+.gym-jump-cram:hover{
+  border-color:rgba(233,169,47,0.7)!important;
+  background:rgba(233,169,47,0.14)!important;
+  color:var(--gold3)!important;
+}
+.gym-cram-wrap{margin-bottom:1.2rem}
+.gym-cram-head{
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;
+  padding:1rem 1.15rem;
+  border:1px solid rgba(233,169,47,0.24);
+  border-radius:18px;
+  background:linear-gradient(140deg,rgba(233,169,47,0.1),rgba(5,10,25,0.55) 48%,rgba(8,123,255,0.06) 100%);
+  box-shadow:0 18px 50px rgba(0,0,0,0.28);
+}
+.gym-cram-head::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),transparent);
+  opacity:.8;
+}
+.gym-cram-head-copy{max-width:650px;min-width:0}
+.gym-cram-eyebrow{
+  font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:900;color:var(--gold2);margin-bottom:.3rem;
+}
+.gym-cram-title{font-size:1.2rem;line-height:1.2;margin:0 0 .35rem;color:var(--text)}
+.gym-cram-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.gym-cram-sub{font-size:.76rem;line-height:1.6;color:var(--muted);margin:0}
+.gym-cram-tools{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.gym-cram-filter{
+  min-width:220px;
+  background:rgba(5,10,25,0.8);
+  border:1px solid rgba(233,169,47,0.28);
+  border-radius:999px;
+  padding:.5rem .9rem;
+  color:var(--text);font-size:.74rem;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.gym-cram-filter:focus{border-color:rgba(233,169,47,0.7);box-shadow:0 0 0 3px rgba(233,169,47,0.12)}
+.gym-cram-filter::placeholder{color:var(--muted2)}
+.gym-cram-btns{display:flex;gap:.35rem}
+.gym-cram-btn{
+  border-radius:999px;padding:.42rem .7rem;
+  font-size:.64rem;font-weight:800;cursor:pointer;
+  border:1px solid rgba(233,169,47,0.22);
+  background:rgba(233,169,47,0.06);
+  color:var(--gold2);
+  transition:all .18s;
+}
+.gym-cram-btn:hover{border-color:rgba(233,169,47,0.55);background:rgba(233,169,47,0.13);color:var(--gold3)}
+.gym-cram-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:.7rem;margin-top:.8rem;
+}
+.gym-cram-group{
+  align-self:start;
+  background:rgba(255,255,255,0.018);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.gym-cram-group[open]{border-color:var(--gc-line);box-shadow:0 0 0 1px var(--gc-soft),0 12px 34px rgba(0,0,0,0.22)}
+.gym-cram-summary{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.7rem .8rem;cursor:pointer;list-style:none;
+  background:linear-gradient(90deg,var(--gc-soft),transparent 70%);
+  border-left:3px solid var(--gc);
+  user-select:none;
+}
+.gym-cram-summary::-webkit-details-marker{display:none}
+.gym-cram-group-icon{
+  width:28px;height:28px;object-fit:contain;flex-shrink:0;
+  filter:drop-shadow(0 0 10px var(--gc-soft));
+}
+.gym-cram-group-text{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1}
+.gym-cram-group-title{font-size:.82rem;font-weight:900;color:var(--text)}
+.gym-cram-group-blurb{font-size:.64rem;color:var(--muted);line-height:1.45}
+.gym-cram-count{
+  font-size:.58rem;font-weight:800;color:var(--gc);
+  background:var(--gc-soft);border:1px solid var(--gc-line);
+  padding:.12rem .45rem;border-radius:999px;white-space:nowrap;
+}
+.gym-cram-chevron{color:var(--muted);font-size:.7rem;transition:transform .2s}
+details[open] > .gym-cram-summary .gym-cram-chevron{transform:rotate(180deg)}
+.gym-cram-list{padding:.15rem .45rem .5rem;display:flex;flex-direction:column}
+.gym-cram-row{
+  display:flex;align-items:flex-start;gap:.55rem;width:100%;
+  text-align:left;padding:.55rem .5rem;
+  border:0;border-top:1px solid rgba(255,255,255,0.05);
+  background:transparent;color:var(--text);cursor:pointer;
+  border-radius:0;font:inherit;
+  transition:background .16s,transform .16s;
+}
+.gym-cram-row:hover{background:rgba(255,255,255,0.035);transform:translateX(2px)}
+.gym-cram-row.is-active{
+  background:linear-gradient(90deg,rgba(233,169,47,0.14),rgba(233,169,47,0.02));
+  box-shadow:inset 3px 0 0 var(--gold);
+  border-radius:8px;
+}
+.gym-cram-icon{
+  width:24px;height:24px;object-fit:contain;flex-shrink:0;margin-top:.1rem;
+  filter:drop-shadow(0 0 7px rgba(233,169,47,0.18));
+}
+.gym-cram-main{display:flex;flex-direction:column;gap:.18rem;min-width:0;flex:1}
+.gym-cram-name{font-size:.78rem;font-weight:800;color:var(--text);line-height:1.3}
+.gym-cram-def{font-size:.68rem;color:var(--muted);line-height:1.5}
+.gym-cram-kws{display:flex;flex-wrap:wrap;gap:.22rem;margin-top:.08rem}
+.gym-cram-kw{
+  font-size:.56rem;font-weight:800;line-height:1.4;
+  padding:.08rem .32rem;border-radius:5px;
+  background:rgba(233,169,47,0.07);
+  border:1px solid rgba(233,169,47,0.16);
+  color:var(--gold2);font-family:monospace;
+}
+.gym-cram-open{color:var(--blue2);font-size:.72rem;opacity:.45;flex-shrink:0;padding-top:.1rem}
+.gym-cram-row:hover .gym-cram-open{opacity:1}
+.gym-cram-empty{
+  margin-top:.7rem;padding:.8rem 1rem;border-radius:12px;
+  border:1px dashed rgba(233,169,47,0.25);
+  background:rgba(233,169,47,0.04);
+  color:var(--muted);font-size:.76rem;line-height:1.6;
+}
+
+/* Keyword section heading */
+.gym-kw-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:.7rem;flex-wrap:wrap;margin:1.3rem 0 .7rem;
+  padding-bottom:.55rem;border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.gym-kw-eyebrow{
+  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:900;color:var(--gold2);margin-bottom:.2rem;
+}
+.gym-kw-title{font-size:1.05rem;margin:0;color:var(--text)}
+.gym-kw-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold),var(--gold3));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.gym-kw-note{font-size:.68rem;color:var(--muted)}
+
+/* Service detail panel */
+.gym-svc-card{
+  position:relative;overflow:hidden;
+  padding:1.05rem 1.2rem;
+  border-radius:16px;
+  border:1px solid var(--sc-line);
+  background:linear-gradient(145deg,var(--sc-soft),rgba(5,10,25,0.98));
+  box-shadow:0 0 40px var(--sc-soft),0 8px 40px rgba(0,0,0,0.5);
+}
+.gym-svc-topline{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--sc),var(--sc)99,transparent);
+}
+.gym-svc-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:.7rem;flex-wrap:wrap;margin-bottom:.7rem;
+}
+.gym-svc-head-copy{min-width:0}
+.gym-svc-domain{
+  font-size:.58rem;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--sc);font-weight:800;margin-bottom:.3rem;
+}
+.gym-svc-title-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.gym-svc-icon{width:30px;height:30px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 0 10px var(--sc-soft))}
+.gym-svc-title{font-size:1.1rem;font-weight:900;color:var(--text)}
+.gym-svc-group{
+  font-size:.56rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  padding:.12rem .4rem;border-radius:999px;
+  color:var(--sc);background:var(--sc-soft);border:1px solid var(--sc-line);
+}
+.gym-svc-tagline{font-size:.8rem;color:var(--muted);margin-top:.1rem}
+.gym-svc-actions{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.gym-svc-kw-block{
+  border:1px solid rgba(233,169,47,0.18);
+  background:rgba(233,169,47,0.05);
+  border-radius:12px;padding:.55rem .7rem;margin-bottom:.7rem;
+}
+.gym-svc-kw-label{
+  font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--gold);font-weight:800;margin-bottom:.35rem;
+}
+.gym-svc-kw-none{font-size:.7rem;color:var(--muted)}
+.gym-svc-outscope{
+  margin-bottom:.7rem;padding:.55rem .7rem;border-radius:10px;
+  border:1px solid rgba(239,68,68,0.22);background:rgba(239,68,68,0.05);
+  font-size:.7rem;line-height:1.55;color:var(--muted);
+}
+.gym-svc-outscope b{color:#F87171}
+.gym-svc-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:.7rem;margin-bottom:.7rem;
+}
+.gym-svc-box{
+  background:rgba(255,255,255,0.03);border-radius:12px;padding:.7rem;
+  border:1px solid rgba(255,255,255,0.07);
+}
+.gym-svc-box-use{background:rgba(16,201,149,0.04);border-color:rgba(16,201,149,0.1)}
+.gym-svc-box-avoid{background:rgba(239,68,68,0.04);border-color:rgba(239,68,68,0.1)}
+.gym-svc-box-title{
+  font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--sc);font-weight:800;margin-bottom:.4rem;
+}
+.gym-svc-box-use .gym-svc-box-title{color:var(--ok)}
+.gym-svc-box-avoid .gym-svc-box-title{color:var(--red)}
+.gym-svc-line{font-size:.74rem;color:var(--muted);line-height:1.65}
+.gym-svc-bullet{display:flex;gap:.4rem;padding:.18rem 0;line-height:1.5}
+.gym-svc-bullet > span:first-child{flex-shrink:0;color:var(--sc)}
+.gym-svc-box-use .gym-svc-bullet > span:first-child{color:var(--ok)}
+.gym-svc-box-avoid .gym-svc-bullet > span:first-child{color:var(--red)}
+.gym-svc-hook{
+  padding:.7rem 1rem;
+  background:rgba(233,169,47,0.07);
+  border-left:3px solid var(--gold);
+  border-radius:0 10px 10px 0;
+  display:flex;align-items:flex-start;gap:.6rem;
+}
+.gym-svc-hook-icon{font-size:1.2rem;flex-shrink:0}
+.gym-svc-hook-label{
+  font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--gold);font-weight:800;margin-bottom:.2rem;
+}
+.gym-svc-hook-text{font-size:.82rem;color:var(--gold3);font-weight:600;line-height:1.6}
+.gym-svc-missing{
+  padding:.9rem 1rem;border-radius:12px;
+  border:1px dashed rgba(233,169,47,0.25);background:rgba(233,169,47,0.04);
+  color:var(--muted);font-size:.8rem;
+}
+@media(max-width:760px){
+  .gym-cram-head{align-items:flex-start}
+  .gym-cram-tools{width:100%}
+  .gym-cram-filter{flex:1;min-width:0}
+  .gym-cram-grid{grid-template-columns:1fr}
+  .gym-svc-actions{width:100%}
+  .gym-svc-actions .btn{flex:1;min-width:130px}
+  .gym-svc-grid{grid-template-columns:1fr}
+}
+
+
 /* ═══ PROFILE / ONBOARDING MODAL ══════════════════════════ */
 .pmodal-overlay{
   position:fixed;inset:0;z-index:1000;
@@ -2720,7 +2971,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <link rel="stylesheet" href="crystal-glass.css?v=27">
 <link rel="stylesheet" href="dashboard-jewels.css">
 <link rel="stylesheet" href="mobile-adapt.css">
-<link rel="stylesheet" href="frosted-premium.css?v=3">
+<link rel="stylesheet" href="frosted-premium.css?v=4">
 <script src="readability.js"></script>
 </head>
 <body>
@@ -2995,7 +3246,7 @@ window.QUESTIONS=window.QUESTIONS.concat(window.MASTERY_QUESTIONS||[]);
 // ═══════════════════════════════════════════════════════════════
 //  SERVICE DICTIONARY
 // ═══════════════════════════════════════════════════════════════
-const SVC={'Management Console':'a web-based UI for managing AWS services','AWS CLI':'a command-line tool for scripting AWS operations','AWS SDK':'libraries for calling AWS from app code in many languages','AWS API':'the low-level REST interface for AWS services','EC2':'virtual servers you manage — you control the OS, apps and config. It is IaaS.','Amazon EC2':'virtual servers you manage — you control the OS, apps and config. It is IaaS.','EC2 Auto Scaling':'automatically adds or removes EC2 instances based on demand','Auto Scaling':'automatically adds or removes EC2 instances based on demand','S3':'object storage — files in buckets, accessed via HTTP, virtually unlimited, 99.999999999% durable','Amazon S3':'object storage — files in buckets, accessed via HTTP, virtually unlimited','EBS':'block storage attached to one EC2 instance like a virtual hard drive, tied to one AZ','Amazon EBS':'block storage attached to one EC2 instance like a virtual hard drive, tied to one AZ','EFS':'managed NFS file system mountable by many EC2 instances at once, auto-scales','Amazon EFS':'managed NFS file system mountable by many EC2 instances at once, auto-scales','Instance Store':'ephemeral storage on the EC2 host — data is lost when the instance stops or terminates','RDS':'managed relational database — AWS handles patching, backups, failover. Supports MySQL, PostgreSQL, Oracle, SQL Server','Amazon RDS':'managed relational database — AWS handles patching, backups, failover','Aurora':'AWS cloud-native relational DB, MySQL/PostgreSQL compatible, 5x MySQL throughput, auto-replicates across 3 AZs','Amazon Aurora':'AWS cloud-native relational DB, MySQL/PostgreSQL compatible, 5x MySQL throughput','DynamoDB':'managed serverless NoSQL database — key-value and document, single-digit ms latency, auto-scales','Amazon DynamoDB':'managed serverless NoSQL database — key-value and document, single-digit ms latency','Redshift':'petabyte-scale data warehouse for analytical SQL on large datasets','Amazon Redshift':'petabyte-scale data warehouse for analytical SQL on large datasets','ElastiCache':'managed in-memory cache (Redis/Memcached) that reduces database read load','Amazon ElastiCache':'managed in-memory cache (Redis/Memcached) that reduces database read load','DAX':'DynamoDB Accelerator — in-memory cache for DynamoDB, microsecond latency','Lambda':'serverless compute — runs code on events, no server management, pay per execution','AWS Lambda':'serverless compute — runs code on events, no server management, pay per execution','ECS':'container orchestration — runs Docker containers on EC2 or Fargate','Amazon ECS':'container orchestration — runs Docker containers on EC2 or Fargate','EKS':'managed Kubernetes — AWS runs the control plane, you manage worker nodes','Amazon EKS':'managed Kubernetes — AWS runs the control plane, you manage worker nodes','Fargate':'serverless container runtime — AWS manages infrastructure, you define the container task','AWS Fargate':'serverless container runtime — AWS manages infrastructure, you define the container task','Elastic Beanstalk':'PaaS — upload code, AWS handles deployment, scaling, load balancing, monitoring','AWS Elastic Beanstalk':'PaaS — upload code, AWS handles deployment, scaling, load balancing, monitoring','Lightsail':'simplified VPS with pre-configured instances — easiest way to launch a simple website','Amazon Lightsail':'simplified VPS with pre-configured instances — easiest way to launch a simple website','VPC':'virtual private cloud — your isolated network in AWS where you define IP ranges and subnets','Amazon VPC':'virtual private cloud — your isolated network in AWS where you define IP ranges and subnets','Security Group':'stateful firewall at the instance level — allow rules only, return traffic auto-allowed','Network ACL':'stateless firewall at the subnet level — allow AND deny rules, must explicitly allow return traffic','NACL':'stateless firewall at the subnet level — allow AND deny rules, return traffic NOT auto-allowed','Route 53':'managed DNS service — domain registration, health checks, routing policies (latency, geolocation, failover)','Amazon Route 53':'managed DNS service — domain registration, health checks, routing policies','CloudFront':'CDN — caches content at edge locations globally to reduce latency for users','Amazon CloudFront':'CDN — caches content at edge locations globally to reduce latency for users','Elastic Load Balancing':'distributes traffic across targets (EC2, containers, Lambda) with health checks','ELB':'distributes traffic across targets (EC2, containers, Lambda) with health checks','Application Load Balancer':'Layer 7 load balancer — routes HTTP/HTTPS by URL path, host, headers','ALB':'Layer 7 load balancer — routes HTTP/HTTPS by URL path, host, headers','Network Load Balancer':'Layer 4 load balancer for TCP/UDP — ultra-high performance','NLB':'Layer 4 load balancer for TCP/UDP — ultra-high performance','SQS':'managed message queue — decouples components, one consumer per message, messages persist until processed','Amazon SQS':'managed message queue — decouples components, one consumer per message','SNS':'pub/sub notifications — fans out one message to many subscribers (email, SMS, Lambda, SQS)','Amazon SNS':'pub/sub notifications — fans out one message to many subscribers','Kinesis':'real-time data streaming for IoT, clickstreams, log aggregation at massive scale','Amazon Kinesis':'real-time data streaming for IoT, clickstreams, log aggregation at massive scale','CloudTrail':'records all API calls — audit trail showing who did what, when, from where. Logs go to S3','AWS CloudTrail':'records all API calls — audit trail showing who did what, when, from where','CloudWatch':'monitoring — collects metrics, stores logs, creates dashboards, triggers alarms on thresholds','Amazon CloudWatch':'monitoring — collects metrics, stores logs, creates dashboards, triggers alarms','Config':'records resource configuration changes over time, evaluates against compliance rules','AWS Config':'records resource configuration changes over time, evaluates against compliance rules','Trusted Advisor':'best-practice recommendations across cost, performance, security, fault tolerance, service limits','AWS Trusted Advisor':'best-practice recommendations across cost, performance, security, fault tolerance, service limits','Inspector':'automated vulnerability scanning for EC2 instances and ECR container images','Amazon Inspector':'automated vulnerability scanning for EC2 instances and ECR container images','GuardDuty':'ML-based threat detection — analyses CloudTrail, VPC Flow Logs, DNS logs for suspicious activity','Amazon GuardDuty':'ML-based threat detection — analyses CloudTrail, VPC Flow Logs, DNS logs','Macie':'ML-based discovery and classification of sensitive data (PII) in S3','Amazon Macie':'ML-based discovery and classification of sensitive data (PII) in S3','Security Hub':'aggregates security findings from GuardDuty, Inspector, Macie into one dashboard','AWS Security Hub':'aggregates security findings from GuardDuty, Inspector, Macie into one dashboard','Shield':'DDoS protection — Standard is free and automatic, Advanced costs ~$3000/month','AWS Shield':'DDoS protection — Standard is free and automatic, Advanced costs ~$3000/month','WAF':'web application firewall — blocks SQL injection, XSS at Layer 7','AWS WAF':'web application firewall — blocks SQL injection, XSS at Layer 7','KMS':'managed encryption key service — create, store, rotate, delete keys. Integrates with S3, RDS, EBS','AWS KMS':'managed encryption key service — create, store, rotate, delete keys','CloudHSM':'dedicated single-tenant HSM for FIPS 140-2 Level 3 compliance','AWS CloudHSM':'dedicated single-tenant HSM for FIPS 140-2 Level 3 compliance','Secrets Manager':'stores and auto-rotates secrets (DB passwords, API keys) via Lambda','AWS Secrets Manager':'stores and auto-rotates secrets (DB passwords, API keys) via Lambda','Certificate Manager':'provisions and manages SSL/TLS certificates for CloudFront and Load Balancers — free with AWS services','ACM':'provisions and manages SSL/TLS certificates — free with AWS services','Artifact':'self-service portal for downloading compliance reports (SOC, ISO, PCI) and agreements','AWS Artifact':'self-service portal for downloading compliance reports (SOC, ISO, PCI)','IAM':'Identity and Access Management — users, groups, roles, policies. Controls who can access what','AWS IAM':'Identity and Access Management — users, groups, roles, policies','IAM Role':'temporary credentials for AWS services or cross-account access — no permanent keys','IAM User':'long-term identity with password and/or access keys','IAM Group':'collection of users — attach a policy once, all members inherit it','IAM Policy':'JSON document defining permissions','MFA':'Multi-Factor Authentication — second factor on top of password for extra security','Cognito':'user authentication for web/mobile apps — supports social providers via identity pools','Amazon Cognito':'user authentication for web/mobile apps — supports social providers via identity pools','Organizations':'groups multiple accounts into hierarchy with consolidated billing and SCP guardrails','AWS Organizations':'groups multiple accounts into hierarchy with consolidated billing and SCP guardrails','SCP':'Service Control Policy — organisation-level guardrail that overrides even AdministratorAccess','Control Tower':'automates landing zone setup — secure multi-account environment with built-in guardrails','AWS Control Tower':'automates landing zone setup — secure multi-account environment with built-in guardrails','CloudFormation':'Infrastructure as Code — define resources in JSON/YAML templates, CloudFormation provisions them as a stack','AWS CloudFormation':'Infrastructure as Code — define resources in JSON/YAML templates','Snowball':'physical device for offline data transfer — AWS ships it, you load data, ship it back. For 50-80TB','AWS Snowball':'physical device for offline data transfer — AWS ships it, you load data, ship it back','Snowmobile':'shipping container for exabyte-scale data transfer to AWS. For 100PB+ migrations','Storage Gateway':'hybrid storage — connects on-premises apps to cloud storage, caches locally','AWS Storage Gateway':'hybrid storage — connects on-premises apps to cloud storage','Direct Connect':'dedicated private physical network connection to AWS — bypasses the public internet','AWS Direct Connect':'dedicated private physical network connection to AWS','Transit Gateway':'connects multiple VPCs and on-premises networks through a central hub','Athena':'serverless SQL queries directly on S3 data — no loading into a database needed','Amazon Athena':'serverless SQL queries directly on S3 data — no loading needed','Glue':'serverless ETL — discovers, prepares and combines data for analytics','AWS Glue':'serverless ETL — discovers, prepares and combines data for analytics','SageMaker':'fully managed ML platform — build, train and deploy models','Amazon SageMaker':'fully managed ML platform — build, train and deploy models','Cost Explorer':'visualises and analyses historical AWS spending with charts and forecasts','AWS Cost Explorer':'visualises and analyses historical AWS spending with charts and forecasts','Budgets':'sets cost/usage thresholds and sends alerts when breached','AWS Budgets':'sets cost/usage thresholds and sends alerts when breached','Pricing Calculator':'estimates AWS costs before deployment by modelling expected usage','Consolidated Billing':'combines multiple accounts into one bill, aggregates usage for volume discounts','NAT Gateway':'allows private subnet resources to access internet outbound without allowing inbound','Internet Gateway':'allows VPC instances to communicate with the public internet','Global Accelerator':'improves availability and performance using the AWS backbone network','Backup':'centralised automated backup service across AWS services','ECR':'Elastic Container Registry — managed Docker image registry','Amazon ECR':'Elastic Container Registry — managed Docker image registry','X-Ray':'distributed tracing — tracks requests through your app to find performance issues','Systems Manager':'operational management for EC2 and hybrid — patch management, automation','DMS':'Database Migration Service — migrates databases to AWS with minimal downtime','Rekognition':'image/video analysis API — face detection, object recognition','Amazon Rekognition':'image/video analysis API — face detection, object recognition','CodePipeline':'CI/CD pipeline orchestration — build, test, deploy stages'};
+const SVC={'Management Console':'a web-based UI for managing AWS services','AWS CLI':'a command-line tool for scripting AWS operations','AWS SDK':'libraries for calling AWS from app code in many languages','AWS API':'the low-level REST interface for AWS services','EC2':'virtual servers you manage — you control the OS, apps and config. It is IaaS.','Amazon EC2':'virtual servers you manage — you control the OS, apps and config. It is IaaS.','EC2 Auto Scaling':'automatically adds or removes EC2 instances based on demand','Auto Scaling':'automatically adds or removes EC2 instances based on demand','S3':'object storage — files in buckets, accessed via HTTP, virtually unlimited, 99.999999999% durable','Amazon S3':'object storage — files in buckets, accessed via HTTP, virtually unlimited','EBS':'block storage attached to one EC2 instance like a virtual hard drive, tied to one AZ','Amazon EBS':'block storage attached to one EC2 instance like a virtual hard drive, tied to one AZ','EFS':'managed NFS file system mountable by many EC2 instances at once, auto-scales','Amazon EFS':'managed NFS file system mountable by many EC2 instances at once, auto-scales','Instance Store':'ephemeral storage on the EC2 host — data is lost when the instance stops or terminates','RDS':'managed relational database — AWS handles patching, backups, failover. Supports MySQL, PostgreSQL, Oracle, SQL Server','Amazon RDS':'managed relational database — AWS handles patching, backups, failover','Aurora':'AWS cloud-native relational DB, MySQL/PostgreSQL compatible, 5x MySQL throughput, auto-replicates across 3 AZs','Amazon Aurora':'AWS cloud-native relational DB, MySQL/PostgreSQL compatible, 5x MySQL throughput','DynamoDB':'managed serverless NoSQL database — key-value and document, single-digit ms latency, auto-scales','Amazon DynamoDB':'managed serverless NoSQL database — key-value and document, single-digit ms latency','Redshift':'petabyte-scale data warehouse for analytical SQL on large datasets','Amazon Redshift':'petabyte-scale data warehouse for analytical SQL on large datasets','ElastiCache':'managed in-memory cache (Redis/Memcached) that reduces database read load','Amazon ElastiCache':'managed in-memory cache (Redis/Memcached) that reduces database read load','DAX':'DynamoDB Accelerator — in-memory cache for DynamoDB, microsecond latency','Lambda':'serverless compute — runs code on events, no server management, pay per execution','AWS Lambda':'serverless compute — runs code on events, no server management, pay per execution','ECS':'container orchestration — runs Docker containers on EC2 or Fargate','Amazon ECS':'container orchestration — runs Docker containers on EC2 or Fargate','EKS':'managed Kubernetes — AWS runs the control plane, you manage worker nodes','Amazon EKS':'managed Kubernetes — AWS runs the control plane, you manage worker nodes','Fargate':'serverless container runtime — AWS manages infrastructure, you define the container task','AWS Fargate':'serverless container runtime — AWS manages infrastructure, you define the container task','Elastic Beanstalk':'PaaS — upload code, AWS handles deployment, scaling, load balancing, monitoring','AWS Elastic Beanstalk':'PaaS — upload code, AWS handles deployment, scaling, load balancing, monitoring','Lightsail':'simplified VPS with pre-configured instances — easiest way to launch a simple website','Amazon Lightsail':'simplified VPS with pre-configured instances — easiest way to launch a simple website','VPC':'virtual private cloud — your isolated network in AWS where you define IP ranges and subnets','Amazon VPC':'virtual private cloud — your isolated network in AWS where you define IP ranges and subnets','Security Group':'stateful firewall at the instance level — allow rules only, return traffic auto-allowed','Network ACL':'stateless firewall at the subnet level — allow AND deny rules, must explicitly allow return traffic','NACL':'stateless firewall at the subnet level — allow AND deny rules, return traffic NOT auto-allowed','Route 53':'managed DNS service — domain registration, health checks, routing policies (latency, geolocation, failover)','Amazon Route 53':'managed DNS service — domain registration, health checks, routing policies','CloudFront':'CDN — caches content at edge locations globally to reduce latency for users','Amazon CloudFront':'CDN — caches content at edge locations globally to reduce latency for users','Elastic Load Balancing':'distributes traffic across targets (EC2, containers, Lambda) with health checks','ELB':'distributes traffic across targets (EC2, containers, Lambda) with health checks','Application Load Balancer':'Layer 7 load balancer — routes HTTP/HTTPS by URL path, host, headers','ALB':'Layer 7 load balancer — routes HTTP/HTTPS by URL path, host, headers','Network Load Balancer':'Layer 4 load balancer for TCP/UDP — ultra-high performance','NLB':'Layer 4 load balancer for TCP/UDP — ultra-high performance','SQS':'managed message queue — decouples components, one consumer per message, messages persist until processed','Amazon SQS':'managed message queue — decouples components, one consumer per message','SNS':'pub/sub notifications — fans out one message to many subscribers (email, SMS, Lambda, SQS)','Amazon SNS':'pub/sub notifications — fans out one message to many subscribers','Kinesis':'real-time data streaming for IoT, clickstreams, log aggregation at massive scale','Amazon Kinesis':'real-time data streaming for IoT, clickstreams, log aggregation at massive scale','CloudTrail':'records all API calls — audit trail showing who did what, when, from where. Logs go to S3','AWS CloudTrail':'records all API calls — audit trail showing who did what, when, from where','CloudWatch':'monitoring — collects metrics, stores logs, creates dashboards, triggers alarms on thresholds','Amazon CloudWatch':'monitoring — collects metrics, stores logs, creates dashboards, triggers alarms','Config':'records resource configuration changes over time, evaluates against compliance rules','AWS Config':'records resource configuration changes over time, evaluates against compliance rules','Trusted Advisor':'best-practice recommendations across cost, performance, security, fault tolerance, service limits','AWS Trusted Advisor':'best-practice recommendations across cost, performance, security, fault tolerance, service limits','Inspector':'automated vulnerability scanning for EC2 instances and ECR container images','Amazon Inspector':'automated vulnerability scanning for EC2 instances and ECR container images','GuardDuty':'ML-based threat detection — analyses CloudTrail, VPC Flow Logs, DNS logs for suspicious activity','Amazon GuardDuty':'ML-based threat detection — analyses CloudTrail, VPC Flow Logs, DNS logs','Macie':'ML-based discovery and classification of sensitive data (PII) in S3','Amazon Macie':'ML-based discovery and classification of sensitive data (PII) in S3','Security Hub':'aggregates security findings from GuardDuty, Inspector, Macie into one dashboard','AWS Security Hub':'aggregates security findings from GuardDuty, Inspector, Macie into one dashboard','Shield':'DDoS protection — Standard is free and automatic, Advanced costs ~$3000/month','AWS Shield':'DDoS protection — Standard is free and automatic, Advanced costs ~$3000/month','WAF':'web application firewall — blocks SQL injection, XSS at Layer 7','AWS WAF':'web application firewall — blocks SQL injection, XSS at Layer 7','KMS':'managed encryption key service — create, store, rotate, delete keys. Integrates with S3, RDS, EBS','AWS KMS':'managed encryption key service — create, store, rotate, delete keys','CloudHSM':'dedicated single-tenant HSM for FIPS 140-2 Level 3 compliance','AWS CloudHSM':'dedicated single-tenant HSM for FIPS 140-2 Level 3 compliance','Secrets Manager':'stores and auto-rotates secrets (DB passwords, API keys) via Lambda','AWS Secrets Manager':'stores and auto-rotates secrets (DB passwords, API keys) via Lambda','Certificate Manager':'provisions and manages SSL/TLS certificates for CloudFront and Load Balancers — free with AWS services','ACM':'provisions and manages SSL/TLS certificates — free with AWS services','Artifact':'self-service portal for downloading compliance reports (SOC, ISO, PCI) and agreements','AWS Artifact':'self-service portal for downloading compliance reports (SOC, ISO, PCI)','IAM':'Identity and Access Management — users, groups, roles, policies. Controls who can access what','AWS IAM':'Identity and Access Management — users, groups, roles, policies','IAM Role':'temporary credentials for AWS services or cross-account access — no permanent keys','IAM User':'long-term identity with password and/or access keys','IAM Group':'collection of users — attach a policy once, all members inherit it','IAM Policy':'JSON document defining permissions','MFA':'Multi-Factor Authentication — second factor on top of password for extra security','Cognito':'user authentication for web/mobile apps — user pools handle sign-in, identity pools issue temporary AWS credentials','Amazon Cognito':'user authentication for web/mobile apps — user pools handle sign-in, identity pools issue temporary AWS credentials','Organizations':'groups multiple accounts into hierarchy with consolidated billing and SCP guardrails','AWS Organizations':'groups multiple accounts into hierarchy with consolidated billing and SCP guardrails','SCP':'Service Control Policy — organisation-level guardrail that overrides even AdministratorAccess','Control Tower':'automates landing zone setup — secure multi-account environment with built-in guardrails','AWS Control Tower':'automates landing zone setup — secure multi-account environment with built-in guardrails','CloudFormation':'Infrastructure as Code — define resources in JSON/YAML templates, CloudFormation provisions them as a stack','AWS CloudFormation':'Infrastructure as Code — define resources in JSON/YAML templates','Snowball':'physical device for offline data transfer — AWS ships it, you load data, ship it back. For 50-80TB','AWS Snowball':'physical device for offline data transfer — AWS ships it, you load data, ship it back','Snowmobile':'shipping container for exabyte-scale data transfer to AWS. For 100PB+ migrations','Storage Gateway':'hybrid storage — connects on-premises apps to cloud storage, caches locally','AWS Storage Gateway':'hybrid storage — connects on-premises apps to cloud storage','Direct Connect':'dedicated private physical network connection to AWS — bypasses the public internet','AWS Direct Connect':'dedicated private physical network connection to AWS','Transit Gateway':'connects multiple VPCs and on-premises networks through a central hub','Athena':'serverless SQL queries directly on S3 data — no loading into a database needed','Amazon Athena':'serverless SQL queries directly on S3 data — no loading needed','Glue':'serverless ETL — discovers, prepares and combines data for analytics','AWS Glue':'serverless ETL — discovers, prepares and combines data for analytics','SageMaker':'fully managed ML platform — build, train and deploy models','Amazon SageMaker':'fully managed ML platform — build, train and deploy models','Cost Explorer':'visualises and analyses historical AWS spending with charts and forecasts','AWS Cost Explorer':'visualises and analyses historical AWS spending with charts and forecasts','Budgets':'sets cost/usage thresholds and sends alerts when breached','AWS Budgets':'sets cost/usage thresholds and sends alerts when breached','Pricing Calculator':'estimates AWS costs before deployment by modelling expected usage','Consolidated Billing':'combines multiple accounts into one bill, aggregates usage for volume discounts','NAT Gateway':'allows private subnet resources to access internet outbound without allowing inbound','Internet Gateway':'allows VPC instances to communicate with the public internet','Global Accelerator':'improves availability and performance using the AWS backbone network','Backup':'centralised automated backup service across AWS services','ECR':'Elastic Container Registry — managed Docker image registry','Amazon ECR':'Elastic Container Registry — managed Docker image registry','X-Ray':'distributed tracing — tracks requests through your app to find performance issues','Systems Manager':'operational management for EC2 and hybrid — patch management, automation','DMS':'Database Migration Service — migrates databases to AWS with minimal downtime','Rekognition':'image/video analysis API — face detection, object recognition','Amazon Rekognition':'image/video analysis API — face detection, object recognition','CodePipeline':'CI/CD pipeline orchestration — build, test, deploy stages'};
 
 // Extra service definitions for the authored question banks. These fill gaps so that
 // "why this option is wrong" and memory hooks name the real service instead of a generic line.
@@ -7078,13 +7329,368 @@ function startAutoFlash(){
 navigate('home');
 
 // ═══════════════════════════════════════════════════════════════
-//  TERMINOLOGY GYM — Full standalone page (sidebar: Terminology Gym)
-//  = Exam Keywords + Key Terms in one integrated experience
+//  SERVICE CRAM SHEET — grouped definitions for Terminology Gym
+//  Also powers the search deep-link for every service.
 // ═══════════════════════════════════════════════════════════════
-function renderTerminologyGym(){
+const GYM_CRAM_GROUPS = [
+  {
+    id: 'audit', title: 'Audit & monitoring', icon: 'assets/aws-glass-icons/management/cloudwatch.webp',
+    color: '#3BA8FF', domain: 'Cloud Technology and Services',
+    blurb: 'Find out what happened, what changed, and how healthy the workload is.',
+    services: [
+      { n: 'AWS CloudTrail', k: ['who did what', 'API audit', 'who deleted'] },
+      { n: 'Amazon CloudWatch', k: ['CPU alarm', 'metrics', 'logs', 'dashboards'] },
+      { n: 'AWS Config', k: ['configuration change', 'compliance rule', 'resource history'] },
+      { n: 'AWS Trusted Advisor', k: ['best-practice check', 'cost recommendation', 'service limits'] },
+      { n: 'AWS X-Ray', k: ['distributed tracing', 'slow microservice', 'bottleneck'] },
+      { n: 'AWS Systems Manager', k: ['patch fleet', 'run command', 'parameter store'] },
+      { n: 'AWS Health Dashboard', k: ['AWS event', 'service health', 'affected resources'] }
+    ]
+  },
+  {
+    id: 'threat', title: 'Threat protection', icon: 'assets/aws-glass-icons/security/shield.webp',
+    color: '#FFB020', domain: 'Security and Compliance',
+    blurb: 'Detect, investigate, and block attacks before they become incidents.',
+    services: [
+      { n: 'Amazon GuardDuty', k: ['threat detection', 'unusual API', 'malicious IP'] },
+      { n: 'Amazon Inspector', k: ['vulnerability scan', 'CVE', 'EC2 patching'] },
+      { n: 'Amazon Macie', k: ['PII in S3', 'sensitive data', 'credit card', 'data classification'] },
+      { n: 'AWS Security Hub', k: ['single pane', 'aggregate findings', 'security score'] },
+      { n: 'Amazon Detective', k: ['investigate finding', 'root cause', 'graph analysis'] },
+      { n: 'AWS Shield', k: ['DDoS', 'Layer 3/4', 'volumetric attack'] },
+      { n: 'AWS WAF', k: ['SQL injection', 'XSS', 'Layer 7', 'web exploit'] },
+      { n: 'AWS Firewall Manager', k: ['central firewall', 'multi-account rules', 'WAF policy'] }
+    ]
+  },
+  {
+    id: 'identity', title: 'Identity, encryption & certificates', icon: 'assets/aws-glass-icons/security/kms.webp',
+    color: '#8B5CF6', domain: 'Security and Compliance',
+    blurb: 'Control who can do what, and protect data with keys, secrets and certificates.',
+    services: [
+      { n: 'AWS IAM', k: ['users and roles', 'least privilege', 'permissions'] },
+      { n: 'IAM Role', k: ['temporary credentials', 'EC2 needs S3', 'cross-account'] },
+      { n: 'AWS IAM Identity Center', d: 'single sign-on for multiple AWS accounts and business applications', k: ['single sign-on', 'SSO', 'federated login'] },
+      { n: 'Amazon Cognito', k: ['app sign-in', 'social login', 'user pool', 'identity pool'] },
+      { n: 'AWS Directory Service', k: ['Active Directory', 'domain join', 'managed directory'] },
+      { n: 'AWS Resource Access Manager', k: ['share resources', 'cross-account access', 'RAM'] },
+      { n: 'AWS KMS', k: ['encryption keys', 'encrypt at rest', 'rotate keys'] },
+      { n: 'AWS CloudHSM', k: ['dedicated HSM', 'single tenant', 'FIPS 140-2 Level 3'] },
+      { n: 'AWS Secrets Manager', k: ['database password', 'API key', 'auto-rotate secret'] },
+      { n: 'AWS Certificate Manager', k: ['SSL certificate', 'TLS', 'free certificate'] },
+      { n: 'AWS Artifact', k: ['SOC report', 'ISO 27001', 'PCI DSS', 'compliance download'] }
+    ]
+  },
+  {
+    id: 'integration', title: 'Messaging & integration', icon: 'assets/aws-glass-icons/integration/sqs.webp',
+    color: '#E879F9', domain: 'Cloud Technology and Services',
+    blurb: 'Connect applications with queues, topics, events, workflows and communications.',
+    services: [
+      { n: 'Amazon SQS', k: ['queue', 'decouple', 'one consumer'] },
+      { n: 'Amazon SNS', k: ['pub/sub', 'fan out', 'notify many'] },
+      { n: 'Amazon EventBridge', k: ['event bus', 'SaaS events', 'route events'] },
+      { n: 'AWS Step Functions', k: ['workflow', 'state machine', 'coordinate Lambda'] },
+      { n: 'Amazon SES', k: ['send email', 'email notifications', 'bulk email'] },
+      { n: 'Amazon Connect', k: ['contact centre', 'call centre', 'cloud phone'] },
+      { n: 'AWS IoT Core', d: 'managed connectivity for IoT devices, with message routing and device shadows', k: ['connect devices', 'MQTT', 'device shadows'] }
+    ]
+  },
+  {
+    id: 'compute', title: 'Compute & containers', icon: 'assets/aws-glass-icons/compute/fargate.webp',
+    color: '#FF9900', domain: 'Cloud Technology and Services',
+    blurb: 'Choose the right place to run code, from virtual machines to serverless containers.',
+    services: [
+      { n: 'Amazon EC2', k: ['virtual server', 'IaaS', 'manage OS'] },
+      { n: 'AWS Lambda', k: ['serverless', 'event-driven', '15 minutes'] },
+      { n: 'Amazon ECS', k: ['Docker containers', 'container orchestration'] },
+      { n: 'Amazon EKS', k: ['Kubernetes', 'managed control plane'] },
+      { n: 'Amazon ECR', k: ['container images', 'Docker registry'] },
+      { n: 'AWS Fargate', k: ['serverless containers', 'no EC2 to manage'] },
+      { n: 'AWS Elastic Beanstalk', k: ['PaaS', 'upload code', 'AWS handles scaling'] },
+      { n: 'AWS Auto Scaling', d: 'automatically adjusts capacity across AWS resources to match demand and control cost', k: ['scale out', 'add instances', 'match demand'] },
+      { n: 'Amazon Lightsail', k: ['simple VPS', 'fixed price', 'small website'] },
+      { n: 'AWS Batch', k: ['batch jobs', 'large-scale compute', 'job queue'] },
+      { n: 'AWS Outposts', k: ['AWS on-premises', 'hybrid hardware', 'low latency on site'] }
+    ]
+  },
+  {
+    id: 'storage', title: 'Storage', icon: 'assets/aws-glass-icons/storage/s3.webp',
+    color: '#22C55E', domain: 'Cloud Technology and Services',
+    blurb: 'Match the workload to object, block, file, archive or hybrid storage.',
+    services: [
+      { n: 'Amazon S3', k: ['object storage', 'bucket', 'static website', '11 nines'] },
+      { n: 'Amazon EBS', k: ['block storage', 'virtual hard drive', 'one AZ'] },
+      { n: 'Amazon EFS', k: ['shared file system', 'NFS', 'many EC2'] },
+      { n: 'Instance Store', k: ['ephemeral', 'temporary storage', 'lost on stop'] },
+      { n: 'Amazon S3 Glacier', d: 'low-cost archive storage for long-term backups and compliance retention', k: ['archive', 'long-term retention', 'compliance'] },
+      { n: 'AWS Storage Gateway', k: ['hybrid storage', 'on-prem to cloud', 'local cache'] },
+      { n: 'AWS Backup', k: ['central backup', 'backup policy', 'cross-service'] },
+      { n: 'Amazon FSx', k: ['Windows file server', 'Lustre', 'managed file system'] }
+    ]
+  },
+  {
+    id: 'database', title: 'Databases & analytics', icon: 'assets/aws-glass-icons/database/rds.webp',
+    color: '#10C995', domain: 'Cloud Technology and Services',
+    blurb: 'Pick the right data store, then query, stream and visualise what it holds.',
+    services: [
+      { n: 'Amazon RDS', k: ['managed relational', 'MySQL', 'PostgreSQL', 'failover'] },
+      { n: 'Amazon Aurora', k: ['cloud-native SQL', '5x MySQL', 'six copies'] },
+      { n: 'Amazon DynamoDB', k: ['NoSQL', 'key-value', 'single-digit ms', 'serverless DB'] },
+      { n: 'Amazon ElastiCache', k: ['in-memory cache', 'Redis', 'reduce read load'] },
+      { n: 'Amazon Neptune', k: ['graph database', 'connected data', 'social network'] },
+      { n: 'Amazon DocumentDB', k: ['MongoDB compatible', 'document database'] },
+      { n: 'Amazon Redshift', k: ['data warehouse', 'OLAP', 'petabyte', 'analytics SQL'] },
+      { n: 'Amazon Athena', k: ['SQL on S3', 'serverless query', 'pay per query'] },
+      { n: 'AWS Glue', k: ['ETL', 'data catalogue', 'prepare data'] },
+      { n: 'Amazon EMR', k: ['Hadoop', 'Spark', 'big data'] },
+      { n: 'Amazon OpenSearch Service', k: ['search engine', 'log analytics', 'dashboards'] },
+      { n: 'Amazon Quick', d: 'business intelligence dashboards and natural-language analytics, formerly Amazon QuickSight', k: ['BI dashboard', 'visualisation', 'QuickSight'] },
+      { n: 'Amazon Kinesis', k: ['real-time streaming', 'IoT data', 'clickstream'] }
+    ]
+  },
+  {
+    id: 'network', title: 'Networking & delivery', icon: 'assets/aws-glass-icons/networking/route-53.webp',
+    color: '#087BFF', domain: 'Cloud Technology and Services',
+    blurb: 'Build the network, control traffic, and deliver content close to users.',
+    services: [
+      { n: 'Amazon VPC', k: ['isolated network', 'subnets', 'route tables'] },
+      { n: 'Security Group', k: ['stateful firewall', 'instance level', 'allow rules'] },
+      { n: 'Network ACL', k: ['stateless firewall', 'subnet level', 'deny rules'] },
+      { n: 'Amazon Route 53', k: ['DNS', 'domain registration', 'health checks'] },
+      { n: 'Amazon CloudFront', k: ['CDN', 'edge cache', 'global low latency'] },
+      { n: 'Elastic Load Balancing', k: ['load balancer', 'distribute traffic', 'health checks'] },
+      { n: 'AWS Direct Connect', k: ['dedicated private link', 'bypass internet', 'consistent bandwidth'] },
+      { n: 'AWS VPN', k: ['encrypted tunnel', 'site-to-site', 'over the internet'] },
+      { n: 'AWS Site-to-Site VPN', d: 'an encrypted IPsec tunnel linking an on-premises network to a VPC', k: ['on-prem to VPC', 'IPsec tunnel', 'encrypted tunnel'] },
+      { n: 'AWS Client VPN', d: 'a managed VPN for individual remote users connecting to AWS or on-premises networks', k: ['remote users', 'individual laptops', 'OpenVPN'] },
+      { n: 'NAT Gateway', k: ['outbound internet', 'private subnet', 'no inbound'] },
+      { n: 'Internet Gateway', k: ['VPC internet access', 'public subnet'] },
+      { n: 'AWS Transit Gateway', k: ['connect VPCs', 'hub and spoke', 'central router'] },
+      { n: 'AWS Global Accelerator', k: ['AWS backbone', 'global performance', 'static IP'] },
+      { n: 'Amazon API Gateway', k: ['REST API', 'HTTP API', 'serverless front door'] },
+      { n: 'AWS PrivateLink', k: ['private endpoint', 'no internet', 'service access'] }
+    ]
+  },
+  {
+    id: 'governance', title: 'Governance & automation', icon: 'assets/aws-glass-icons/management/cloudformation.webp',
+    color: '#F59E0B', domain: 'Cloud Technology and Services',
+    blurb: 'Set guardrails, standardise deployments, and keep multi-account estates under control.',
+    services: [
+      { n: 'AWS Organizations', k: ['multiple accounts', 'consolidated bill', 'OU'] },
+      { n: 'Service Control Policy (SCP)', d: 'an organization-level guardrail that caps permissions, even for administrators', k: ['guardrail', 'deny even admin', 'organization policy'] },
+      { n: 'AWS Control Tower', k: ['landing zone', 'multi-account setup', 'guardrails'] },
+      { n: 'AWS CloudFormation', k: ['infrastructure as code', 'template', 'stack'] },
+      { n: 'AWS Service Catalog', k: ['approved products', 'self-service catalogue', 'governed deployment'] },
+      { n: 'Service Quotas', k: ['service limit', 'quota increase', 'capacity limit'] },
+      { n: 'AWS License Manager', k: ['BYOL', 'license tracking', 'software licenses'] },
+      { n: 'AWS Well-Architected Tool', k: ['six pillars', 'workload review', 'best practice'] },
+      { n: 'AWS Compute Optimizer', k: ['rightsize', 'cost recommendation', 'over-provisioned'] },
+      { n: 'AWS Management Console', d: 'the browser-based point-and-click interface for creating and managing AWS resources', k: ['web console', 'point and click', 'browser UI'] }
+    ]
+  },
+  {
+    id: 'migration', title: 'Migration & hybrid cloud', icon: 'assets/aws-glass-icons/storage/storage-gateway.webp',
+    color: '#FF7A45', domain: 'Cloud Technology and Services',
+    blurb: 'Move servers, databases and files, and keep hybrid workloads connected.',
+    services: [
+      { n: 'AWS Database Migration Service', k: ['database migration', 'minimal downtime', 'homogeneous'] },
+      { n: 'AWS Schema Conversion Tool', k: ['convert schema', 'heterogeneous migration', 'Oracle to Aurora'] },
+      { n: 'AWS Application Migration Service', k: ['lift and shift', 'server replication', 'MGN'] },
+      { n: 'AWS Application Discovery Service', k: ['discover servers', 'dependency mapping', 'migration planning'] },
+      { n: 'AWS Migration Hub', k: ['track migrations', 'single dashboard', 'migration progress'] },
+      { n: 'Migration Evaluator', k: ['migration cost', 'TCO', 'business case'] },
+      { n: 'AWS DataSync', k: ['file transfer', 'NFS to S3', 'automated sync'] },
+      { n: 'AWS Elastic Disaster Recovery', k: ['DR replication', 'recover servers', 'pilot light'] }
+    ]
+  },
+  {
+    id: 'ai', title: 'AI & machine learning', icon: 'assets/aws-glass-icons/analytics/sagemaker.webp',
+    color: '#EC4899', domain: 'Cloud Technology and Services',
+    blurb: 'Add vision, language, speech and generative AI to applications without building models from scratch.',
+    services: [
+      { n: 'Amazon Comprehend', d: 'natural language processing that finds sentiment, entities, key phrases and language in text', k: ['sentiment analysis', 'entities', 'natural language'] },
+      { n: 'Amazon Lex', d: 'builds conversational chatbots with voice and text interfaces', k: ['chatbot', 'conversational', 'voice and text'] },
+      { n: 'Amazon Polly', d: 'converts text into lifelike speech in many languages and voices', k: ['text to speech', 'voice', 'audio'] },
+      { n: 'Amazon Q', d: 'a generative-AI assistant for asking business questions, searching documents and getting coding help', k: ['generative AI', 'ask questions', 'coding assistant'] },
+      { n: 'Amazon Rekognition', k: ['image analysis', 'face detection', 'video'] },
+      { n: 'Amazon SageMaker AI', d: 'the current branding of Amazon SageMaker — build, train and deploy machine-learning models', k: ['build ML models', 'train and deploy', 'notebooks'] },
+      { n: 'Amazon Textract', d: 'extracts text, forms and tables from scanned documents using machine learning', k: ['OCR', 'extract text', 'forms and tables'] },
+      { n: 'Amazon Transcribe', d: 'converts speech to text with automatic transcription and speaker labels', k: ['speech to text', 'transcription', 'call recordings'] },
+      { n: 'Amazon Translate', d: 'translates text between languages with neural machine translation', k: ['language translation', 'multilingual', 'neural translation'] }
+    ]
+  },
+  {
+    id: 'developer', title: 'Developer & end-user tools', icon: 'assets/aws-glass-icons/developer/codebuild.webp',
+    color: '#00CFFF', domain: 'Cloud Technology and Services',
+    blurb: 'Build, ship and access applications without managing the underlying platform.',
+    services: [
+      { n: 'AWS CLI', d: 'a command-line tool for scripting and automating AWS operations', k: ['command line', 'script automation', 'terminal'] },
+      { n: 'AWS CodeBuild', d: 'a fully managed build service that compiles source code, runs tests and produces deployable artefacts', k: ['compile code', 'run tests', 'build stage'] },
+      { n: 'AWS CodePipeline', d: 'a fully managed CI/CD service that automates the build, test and deploy stages of a release', k: ['CI/CD', 'release pipeline', 'automate deploy'] },
+      { n: 'AWS Amplify', d: 'a set of tools for building and hosting full-stack web and mobile applications with AWS backends', k: ['frontend hosting', 'mobile backend', 'full-stack app'] },
+      { n: 'Amazon AppStream 2.0', d: 'streams desktop applications from AWS to a browser without installing them on the user device', k: ['stream desktop apps', 'browser access', 'no install'] },
+      { n: 'Amazon WorkSpaces', d: 'managed virtual cloud desktops that users access from any supported device', k: ['virtual desktop', 'DaaS', 'remote desktop'] },
+      { n: 'Amazon WorkSpaces Secure Browser', d: 'a managed isolated browser that gives users access to internal web apps without exposing data on their device', k: ['isolated browser', 'internal web apps', 'no endpoint data'] }
+    ]
+  },
+  {
+    id: 'billing', title: 'Billing & support', icon: 'assets/atelier-icons/payment.svg',
+    color: '#E9A92F', domain: 'Billing, Pricing and Support',
+    blurb: 'Forecast, track and optimise spend, then choose the support level you need.',
+    services: [
+      { n: 'AWS Cost Explorer', k: ['past spend', 'cost charts', 'forecast'] },
+      { n: 'AWS Budgets', k: ['cost alert', 'spending threshold', 'budget'] },
+      { n: 'AWS Pricing Calculator', k: ['estimate cost', 'before deployment', 'quote'] },
+      { n: 'AWS Cost and Usage Report', k: ['detailed billing', 'line items', 'S3 report'] },
+      { n: 'Savings Plans', k: ['flexible commitment', 'per hour', 'compute discount'] },
+      { n: 'Reserved Instances', k: ['1 or 3 year', 'steady workload', 'up to 72%'] },
+      { n: 'Spot Instances', k: ['spare capacity', 'up to 90%', 'interruptible'] },
+      { n: 'On-Demand Instances', k: ['pay per second', 'no commitment', 'flexible'] },
+      { n: 'Dedicated Hosts', k: ['physical server', 'BYOL', 'compliance'] },
+      { n: 'AWS Basic Support', k: ['free support', 'documentation', 'billing help'] },
+      { n: 'AWS Developer Support', k: ['business hours', 'non-production', 'email support'] },
+      { n: 'AWS Business Support', k: ['24/7 phone', 'production', 'one-hour response'] },
+      { n: 'AWS Enterprise Support', k: ['TAM', '15-minute response', 'concierge'] },
+      { n: 'AWS Support', d: 'the AWS customer support experience, with plans ranging from free Basic to Enterprise with a TAM', k: ['support plan', 'response times', 'TAM'] },
+      { n: 'AWS Marketplace', k: ['third-party software', 'buy software', 'AWS billing'] }
+    ]
+  }
+];
 
-  // ── FULL SERVICE DETAIL MAP (Academy curriculum) ─────────
-  const SERVICES = {
+const GYM_SERVICE_ICONS = {
+  'AWS CloudTrail': 'assets/aws-glass-icons/management/cloudtrail.webp',
+  'Amazon CloudWatch': 'assets/aws-glass-icons/management/cloudwatch.webp',
+  'AWS Config': 'assets/aws-glass-icons/management/config.webp',
+  'AWS Trusted Advisor': 'assets/aws-glass-icons/management/trusted-advisor.webp',
+  'AWS X-Ray': 'assets/atelier-icons/chart.svg',
+  'AWS Systems Manager': 'assets/aws-glass-icons/management/systems-manager.webp',
+  'AWS Health Dashboard': 'assets/aws-glass-icons/management/health.webp',
+  'Amazon GuardDuty': 'assets/aws-glass-icons/security/guardduty.svg',
+  'Amazon Inspector': 'assets/aws-glass-icons/security/inspector.svg',
+  'Amazon Macie': 'assets/aws-glass-icons/security/macie.svg',
+  'AWS Security Hub': 'assets/aws-glass-icons/security/security-hub.svg',
+  'Amazon Detective': 'assets/aws-glass-icons/security/detective.webp',
+  'AWS Shield': 'assets/aws-glass-icons/security/shield.webp',
+  'AWS WAF': 'assets/aws-glass-icons/security/waf.webp',
+  'AWS Firewall Manager': 'assets/atelier-icons/shield.svg',
+  'AWS IAM': 'assets/aws-glass-icons/simulator/iam.webp',
+  'IAM Role': 'assets/aws-glass-icons/simulator/iam.webp',
+  'AWS IAM Identity Center': 'assets/aws-glass-icons/simulator/iam.webp',
+  'Amazon Cognito': 'assets/aws-glass-icons/security/cognito.webp',
+  'AWS Directory Service': 'assets/aws-glass-icons/simulator/iam.webp',
+  'AWS Resource Access Manager': 'assets/aws-glass-icons/management/organizations.svg',
+  'AWS KMS': 'assets/aws-glass-icons/security/kms.webp',
+  'AWS CloudHSM': 'assets/aws-glass-icons/security/kms.webp',
+  'AWS Secrets Manager': 'assets/aws-glass-icons/security/secrets-manager.webp',
+  'AWS Certificate Manager': 'assets/aws-glass-icons/security/acm.webp',
+  'AWS Artifact': 'assets/atelier-icons/book.svg',
+  'AWS Organizations': 'assets/aws-glass-icons/management/organizations.svg',
+  'Service Control Policy (SCP)': 'assets/aws-glass-icons/management/organizations.svg',
+  'AWS Control Tower': 'assets/aws-glass-icons/management/control-tower.svg',
+  'AWS CloudFormation': 'assets/aws-glass-icons/management/cloudformation.webp',
+  'AWS Service Catalog': 'assets/atelier-icons/package.svg',
+  'Service Quotas': 'assets/atelier-icons/gear.svg',
+  'AWS License Manager': 'assets/atelier-icons/file.svg',
+  'AWS Well-Architected Tool': 'assets/atelier-icons/framework.svg',
+  'AWS Compute Optimizer': 'assets/atelier-icons/chart.svg',
+  'AWS Management Console': 'assets/atelier-icons/computer.svg',
+  'Amazon SQS': 'assets/aws-glass-icons/integration/sqs.webp',
+  'Amazon SNS': 'assets/aws-glass-icons/integration/sns.webp',
+  'Amazon EventBridge': 'assets/aws-glass-icons/integration/eventbridge.webp',
+  'AWS Step Functions': 'assets/aws-glass-icons/integration/step-functions.webp',
+  'Amazon SES': 'assets/atelier-icons/headphones.svg',
+  'Amazon Connect': 'assets/atelier-icons/headphones.svg',
+  'AWS IoT Core': 'assets/atelier-icons/network.svg',
+  'Amazon EC2': 'assets/aws-glass-icons/compute/ec2.webp',
+  'AWS Lambda': 'assets/aws-glass-icons/compute/lambda.webp',
+  'Amazon ECS': 'assets/aws-glass-icons/compute/ecs.webp',
+  'Amazon EKS': 'assets/aws-glass-icons/compute/eks.webp',
+  'Amazon ECR': 'assets/aws-glass-icons/containers/ecr.webp',
+  'AWS Fargate': 'assets/aws-glass-icons/compute/fargate.webp',
+  'AWS Elastic Beanstalk': 'assets/aws-glass-icons/compute/elastic-beanstalk.webp',
+  'AWS Auto Scaling': 'assets/aws-glass-icons/compute/auto-scaling.svg',
+  'Amazon Lightsail': 'assets/aws-glass-icons/compute/lightsail.webp',
+  'AWS Batch': 'assets/aws-glass-icons/compute/batch.webp',
+  'AWS Outposts': 'assets/aws-glass-icons/compute/outposts.webp',
+  'Amazon S3': 'assets/aws-glass-icons/storage/s3.webp',
+  'Amazon EBS': 'assets/aws-glass-icons/storage/ebs.webp',
+  'Amazon EFS': 'assets/aws-glass-icons/storage/efs.webp',
+  'Instance Store': 'assets/aws-glass-icons/storage/ebs.webp',
+  'Amazon S3 Glacier': 'assets/aws-glass-icons/storage/s3-glacier.webp',
+  'AWS Storage Gateway': 'assets/aws-glass-icons/storage/storage-gateway.webp',
+  'AWS Backup': 'assets/aws-glass-icons/storage/backup.webp',
+  'Amazon FSx': 'assets/aws-glass-icons/storage/fsx.webp',
+  'Amazon RDS': 'assets/aws-glass-icons/database/rds.webp',
+  'Amazon Aurora': 'assets/aws-glass-icons/database/aurora.webp',
+  'Amazon DynamoDB': 'assets/aws-glass-icons/database/dynamodb.webp',
+  'Amazon ElastiCache': 'assets/aws-glass-icons/database/elasticache.webp',
+  'Amazon Neptune': 'assets/aws-glass-icons/database/neptune.webp',
+  'Amazon DocumentDB': 'assets/aws-glass-icons/database/documentdb.webp',
+  'Amazon Redshift': 'assets/aws-glass-icons/database/redshift.webp',
+  'Amazon Athena': 'assets/aws-glass-icons/analytics/athena.webp',
+  'AWS Glue': 'assets/aws-glass-icons/analytics/glue.webp',
+  'Amazon EMR': 'assets/aws-glass-icons/analytics/emr.webp',
+  'Amazon OpenSearch Service': 'assets/atelier-icons/chart.svg',
+  'Amazon Quick': 'assets/aws-glass-icons/analytics/quicksight.webp',
+  'Amazon Kinesis': 'assets/aws-glass-icons/analytics/kinesis.svg',
+  'Amazon VPC': 'assets/aws-glass-icons/networking/vpc.webp',
+  'Security Group': 'assets/atelier-icons/lock.svg',
+  'Network ACL': 'assets/atelier-icons/lock.svg',
+  'Amazon Route 53': 'assets/aws-glass-icons/networking/route-53.webp',
+  'Amazon CloudFront': 'assets/aws-glass-icons/networking/cloudfront.webp',
+  'Elastic Load Balancing': 'assets/aws-glass-icons/networking/elastic-load-balancing.webp',
+  'AWS Direct Connect': 'assets/aws-glass-icons/networking/direct-connect.webp',
+  'AWS VPN': 'assets/aws-glass-icons/networking/vpc.webp',
+  'AWS Site-to-Site VPN': 'assets/aws-glass-icons/networking/vpc.webp',
+  'AWS Client VPN': 'assets/aws-glass-icons/networking/vpc.webp',
+  'NAT Gateway': 'assets/aws-glass-icons/networking/nat-gateway.svg',
+  'Internet Gateway': 'assets/aws-glass-icons/networking/internet-gateway.svg',
+  'AWS Transit Gateway': 'assets/aws-glass-icons/networking/transit-gateway.webp',
+  'AWS Global Accelerator': 'assets/atelier-icons/globe.svg',
+  'Amazon API Gateway': 'assets/aws-glass-icons/networking/api-gateway.webp',
+  'AWS PrivateLink': 'assets/aws-glass-icons/networking/privatelink.webp',
+  'AWS Database Migration Service': 'assets/atelier-icons/arrow.svg',
+  'AWS Schema Conversion Tool': 'assets/atelier-icons/arrow.svg',
+  'AWS Application Migration Service': 'assets/atelier-icons/cloud.svg',
+  'AWS Application Discovery Service': 'assets/atelier-icons/search.svg',
+  'AWS Migration Hub': 'assets/atelier-icons/globe.svg',
+  'Migration Evaluator': 'assets/atelier-icons/chart.svg',
+  'AWS DataSync': 'assets/atelier-icons/arrow.svg',
+  'AWS Elastic Disaster Recovery': 'assets/atelier-icons/shield.svg',
+  'Amazon Comprehend': 'assets/aws-glass-icons/ai/comprehend.webp',
+  'Amazon Lex': 'assets/atelier-icons/headphones.svg',
+  'Amazon Polly': 'assets/atelier-icons/speaker.svg',
+  'Amazon Q': 'assets/atelier-icons/brain.svg',
+  'Amazon Rekognition': 'assets/aws-glass-icons/ai/rekognition.webp',
+  'Amazon SageMaker AI': 'assets/aws-glass-icons/analytics/sagemaker.webp',
+  'Amazon Textract': 'assets/aws-glass-icons/ai/textract.webp',
+  'Amazon Transcribe': 'assets/atelier-icons/mic.svg',
+  'Amazon Translate': 'assets/aws-glass-icons/ai/translate.webp',
+  'AWS CLI': 'assets/atelier-icons/gear.svg',
+  'AWS CodeBuild': 'assets/aws-glass-icons/developer/codebuild.webp',
+  'AWS CodePipeline': 'assets/aws-glass-icons/developer/codepipeline.webp',
+  'AWS Amplify': 'assets/aws-glass-icons/developer/amplify.svg',
+  'Amazon AppStream 2.0': 'assets/aws-glass-icons/compute/ec2.webp',
+  'Amazon WorkSpaces': 'assets/atelier-icons/computer.svg',
+  'Amazon WorkSpaces Secure Browser': 'assets/atelier-icons/globe.svg',
+  'AWS Cost Explorer': 'assets/atelier-icons/chart.svg',
+  'AWS Budgets': 'assets/atelier-icons/payment.svg',
+  'AWS Pricing Calculator': 'assets/atelier-icons/payment.svg',
+  'AWS Cost and Usage Report': 'assets/atelier-icons/file.svg',
+  'Savings Plans': 'assets/atelier-icons/payment.svg',
+  'Reserved Instances': 'assets/atelier-icons/payment.svg',
+  'Spot Instances': 'assets/atelier-icons/payment.svg',
+  'On-Demand Instances': 'assets/atelier-icons/payment.svg',
+  'Dedicated Hosts': 'assets/atelier-icons/payment.svg',
+  'AWS Basic Support': 'assets/atelier-icons/headphones.svg',
+  'AWS Developer Support': 'assets/atelier-icons/headphones.svg',
+  'AWS Business Support': 'assets/atelier-icons/headphones.svg',
+  'AWS Enterprise Support': 'assets/atelier-icons/headphones.svg',
+  'AWS Support': 'assets/atelier-icons/headphones.svg',
+  'AWS Marketplace': 'assets/atelier-icons/package.svg'
+};
+
+// ── Rich detail profiles (the original 22 + pricing extras) ─────
+const GYM_DETAIL_PROFILES = {
     'CloudTrail': {
       domain:'Security and Compliance', color:'#3BA8FF',
       tagline:'Audit log — CCTV for your AWS account',
@@ -7279,6 +7885,432 @@ function renderTerminologyGym(){
     },
   };
 
+// ── Helpers ─────────────────────────────────────────────────────
+function gymEsc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function gymBare(v) {
+  return String(v == null ? '' : v).toLowerCase().replace(/^(aws|amazon)\s+/i, '').replace(/\s+/g, ' ').trim();
+}
+
+function gymCompact(v) {
+  return gymBare(v).replace(/[^a-z0-9]/g, '');
+}
+
+function gymServiceDef(service) {
+  if (service == null) return '';
+  if (typeof service === 'string') {
+    const text = service.trim();
+    return /[.!?]$/.test(text) ? text : text + '.';
+  }
+  const raw = String(service.d || (typeof SVC !== 'undefined' ? (SVC[service.n] || '') : '') || '').trim();
+  if (!raw) return 'No plain-English definition is stored for this service yet.';
+  const text = raw.charAt(0).toUpperCase() + raw.slice(1);
+  return /[.!?]$/.test(text) ? text : text + '.';
+}
+
+function gymGroupById(id) {
+  return GYM_CRAM_GROUPS.find(g => g.id === id) || null;
+}
+
+function gymGroupForName(name) {
+  const hit = gymFindService(name);
+  return hit && hit.groupId ? gymGroupById(hit.groupId) : null;
+}
+
+const GYM_SERVICE_ALIASES = {
+  acm: 'AWS Certificate Manager',
+  awscertificatemanager: 'AWS Certificate Manager',
+  awsidentityandaccessmanagement: 'AWS IAM',
+  awskeymanagementservice: 'AWS KMS',
+  amazonelasticcomputecloud: 'Amazon EC2',
+  amazonrelationaldatabaseservice: 'Amazon RDS',
+  amazonelasticblockstore: 'Amazon EBS',
+  amazonelasticfilesystem: 'Amazon EFS',
+  amazonelasticloadbalancing: 'Elastic Load Balancing',
+  amazonsimplenotificationservice: 'Amazon SNS',
+  amazonsimplequeueservice: 'Amazon SQS',
+  amazonsimpleemailservice: 'Amazon SES',
+  amazonelasticcontainerregistry: 'Amazon ECR',
+  amazonelasticcontainerservice: 'Amazon ECS',
+  amazonelastickubernetesservice: 'Amazon EKS',
+  amazonsimplestorageservice: 'Amazon S3',
+  awsdatabasemigrationservice: 'AWS Database Migration Service',
+  awsschemaconversiontool: 'AWS Schema Conversion Tool',
+  elb: 'Elastic Load Balancing',
+  alb: 'Elastic Load Balancing',
+  nlb: 'Elastic Load Balancing',
+  ec2autoscaling: 'AWS Auto Scaling',
+  autoscaling: 'AWS Auto Scaling',
+  dms: 'AWS Database Migration Service',
+  sct: 'AWS Schema Conversion Tool',
+  mgn: 'AWS Application Migration Service',
+  drs: 'AWS Elastic Disaster Recovery',
+  ram: 'AWS Resource Access Manager',
+  scp: 'Service Control Policy (SCP)',
+  sso: 'AWS IAM Identity Center',
+  ses: 'Amazon SES',
+  sagemaker: 'Amazon SageMaker AI',
+  quicksight: 'Amazon Quick',
+  glacier: 'Amazon S3 Glacier',
+  s3glacier: 'Amazon S3 Glacier',
+  costexplorer: 'AWS Cost Explorer',
+  cur: 'AWS Cost and Usage Report',
+  pricingcalculator: 'AWS Pricing Calculator',
+  marketplace: 'AWS Marketplace',
+  appstream: 'Amazon AppStream 2.0',
+  appstream20: 'Amazon AppStream 2.0',
+  workspaces: 'Amazon WorkSpaces',
+  workspacessecurebrowser: 'Amazon WorkSpaces Secure Browser',
+  codesuite: 'AWS CodePipeline',
+  iot: 'AWS IoT Core',
+  iotcore: 'AWS IoT Core'
+};
+
+// Human-readable alternates used by search and by direct service deep-links.
+// These cover official long names (for example “Amazon Simple Notification
+// Service (Amazon SNS)”) and the abbreviations people actually type.
+const GYM_SERVICE_ALIAS_TEXT = {
+  'Amazon SNS': ['Amazon Simple Notification Service', 'Simple Notification Service', 'SNS'],
+  'Amazon SQS': ['Amazon Simple Queue Service', 'Simple Queue Service', 'SQS'],
+  'Amazon SES': ['Amazon Simple Email Service', 'Simple Email Service', 'SES'],
+  'Amazon ECR': ['Amazon Elastic Container Registry', 'Elastic Container Registry', 'ECR'],
+  'Amazon ECS': ['Amazon Elastic Container Service', 'Elastic Container Service', 'ECS'],
+  'Amazon EKS': ['Amazon Elastic Kubernetes Service', 'Elastic Kubernetes Service', 'EKS'],
+  'Amazon EC2': ['Amazon Elastic Compute Cloud', 'Elastic Compute Cloud', 'EC2'],
+  'Amazon S3': ['Amazon Simple Storage Service', 'Simple Storage Service', 'S3'],
+  'Amazon RDS': ['Amazon Relational Database Service', 'Relational Database Service', 'RDS'],
+  'Amazon EBS': ['Amazon Elastic Block Store', 'Elastic Block Store', 'EBS'],
+  'Amazon EFS': ['Amazon Elastic File System', 'Elastic File System', 'EFS'],
+  'AWS IAM': ['AWS Identity and Access Management', 'Identity and Access Management', 'IAM'],
+  'AWS KMS': ['AWS Key Management Service', 'Key Management Service', 'KMS'],
+  'AWS Certificate Manager': ['Amazon Certificate Manager', 'ACM'],
+  'AWS Resource Access Manager': ['AWS RAM', 'RAM'],
+  'AWS Database Migration Service': ['AWS DMS', 'DMS'],
+  'AWS Schema Conversion Tool': ['AWS SCT', 'SCT'],
+  'AWS Cost and Usage Report': ['AWS Cost and Usage Reports', 'Cost and Usage Reports', 'CUR'],
+  'Elastic Load Balancing': ['Elastic Load Balancer', 'ELB', 'ALB', 'NLB'],
+  'AWS IAM Identity Center': ['AWS SSO', 'Single Sign-On', 'SSO'],
+  'Amazon Quick': ['Amazon QuickSight', 'QuickSight'],
+  'Amazon SageMaker AI': ['Amazon SageMaker', 'SageMaker'],
+  'AWS Site-to-Site VPN': ['Site-to-Site VPN', 'Site to Site VPN'],
+  'AWS Client VPN': ['Client VPN'],
+  'AWS Management Console': ['AWS Console', 'Management Console'],
+  'Amazon AppStream 2.0': ['AppStream', 'AppStream 2.0'],
+  'AWS Auto Scaling': ['EC2 Auto Scaling', 'Auto Scaling'],
+  'Amazon S3 Glacier': ['S3 Glacier', 'Glacier'],
+  'Amazon OpenSearch Service': ['OpenSearch', 'Elasticsearch Service', 'Elasticsearch'],
+  'AWS Elastic Disaster Recovery': ['DRS', 'CloudEndure Disaster Recovery'],
+  'AWS Application Migration Service': ['MGN', 'Server Migration Service'],
+  'AWS Application Discovery Service': ['ADS', 'Application Discovery Service'],
+  'Amazon WorkSpaces Secure Browser': ['WorkSpaces Secure Browser', 'WorkSpaces Web'],
+  'AWS WAF': ['Web Application Firewall', 'WAF'],
+  'AWS IoT Core': ['IoT Core', 'IoT']
+};
+
+function gymDeriveKeywords(def) {
+  const text = String(def || '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const parts = text.split(/\s*[—–·;:,.]\s*/).map(s => s.trim()).filter(Boolean);
+  const seen = new Set();
+  const out = [];
+  for (let part of parts) {
+    part = part.replace(/^(a|an|the)\s+/i, '').replace(/[.!?]+$/g, '').trim();
+    if (!part || part.length > 46) continue;
+    const words = part.split(/\s+/).filter(Boolean);
+    if (words.length < 1 || words.length > 6) continue;
+    const key = part.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(part.charAt(0).toLowerCase() + part.slice(1));
+    if (out.length >= 5) break;
+  }
+  if (!out.length) {
+    const words = text.split(/\s+/).filter(w => w.length > 3).slice(0, 4);
+    if (words.length) out.push(words.join(' ').toLowerCase());
+  }
+  return out;
+}
+
+function gymFindService(name) {
+  const index = window.GYM_SERVICE_INDEX || [];
+  const target = String(name || '').trim();
+  if (!target) return null;
+  const lower = target.toLowerCase();
+  const bare = gymBare(target);
+  const compact = gymCompact(target);
+  let hit = index.find(x => x.name.toLowerCase() === lower)
+    || index.find(x => gymBare(x.name) === bare)
+    || index.find(x => gymCompact(x.name) === compact);
+  if (!hit && GYM_SERVICE_ALIASES[compact]) {
+    const aliasName = GYM_SERVICE_ALIASES[compact];
+    hit = index.find(x => x.name === aliasName) || null;
+  }
+  if (!hit) {
+    hit = index.find(x => x.keywords.some(k => String(k).toLowerCase() === lower || gymCompact(k) === compact)) || null;
+  }
+  if (!hit) {
+    const aliasTarget = Object.keys(GYM_SERVICE_ALIAS_TEXT).find(canonical =>
+      (GYM_SERVICE_ALIAS_TEXT[canonical] || []).some(alias => {
+        const ac = gymCompact(alias);
+        return ac && (compact === ac || compact.startsWith(ac));
+      })
+    );
+    if (aliasTarget) hit = index.find(x => x.name === aliasTarget) || null;
+  }
+  if (hit) return hit;
+  // Fallback: any SVC key is searchable in the command palette. Still give
+  // those services a proper definition card when the search deep-link fires.
+  if (typeof SVC !== 'undefined' && SVC) {
+    let key = Object.keys(SVC).find(k => k.toLowerCase() === lower)
+      || Object.keys(SVC).find(k => gymBare(k) === bare)
+      || Object.keys(SVC).find(k => gymCompact(k) === compact);
+    if (!key && GYM_SERVICE_ALIASES[compact]) {
+      const aliasName = GYM_SERVICE_ALIASES[compact];
+      key = Object.keys(SVC).find(k => k === aliasName || gymBare(k) === gymBare(aliasName));
+    }
+    if (key && String(SVC[key] || '').trim()) {
+      let cat = 'AWS Service';
+      try { if (typeof svcCategory === 'function') cat = svcCategory(key); } catch (e) { }
+      const def = gymServiceDef({ n: key });
+      return {
+        name: key,
+        groupId: '',
+        group: cat,
+        def,
+        keywords: gymDeriveKeywords(def),
+        icon: 'assets/atelier-icons/cloud.svg',
+        inCram: false,
+        category: cat
+      };
+    }
+  }
+  return null;
+}
+
+function gymKeywordsFor(name) {
+  const hit = gymFindService(name);
+  return hit ? hit.keywords.slice() : [];
+}
+
+function gymDomainForCategory(cat) {
+  if (/security|identity|compliance/i.test(cat)) return 'Security and Compliance';
+  if (/billing|support|cost|financial/i.test(cat)) return 'Billing, Pricing and Support';
+  return 'Cloud Technology and Services';
+}
+
+function gymProfile(name) {
+  const hit = gymFindService(name);
+  if (!hit) return null;
+  const group = hit.groupId ? gymGroupById(hit.groupId) : null;
+  const detail = GYM_DETAIL_PROFILES[hit.name]
+    || GYM_DETAIL_PROFILES[gymBare(hit.name)]
+    || GYM_DETAIL_PROFILES[String(hit.name).replace(/^(AWS|Amazon)\s+/i, '')]
+    || null;
+  const short = String(hit.name).replace(/^(AWS|Amazon)\s+/i, '');
+  const keywords = (hit.keywords || []).slice();
+  const what = (detail && detail.what) || hit.def;
+  const when = (detail && detail.when) || (keywords.length
+    ? keywords.slice(0, 3).map(k => `The scenario mentions “${k}”.`)
+    : ['The question describes the job in the definition above.']);
+  const notFor = (detail && detail.notFor) || (() => {
+    const out = [];
+    if (group) {
+      const siblings = group.services.filter(s => s.n !== hit.name).slice(0, 2).map(s => s.n);
+      if (siblings.length) out.push(`Not when the clue names ${siblings.join(' or ')} — match the keyword, not the topic.`);
+    }
+    out.push('Not for a service whose trigger keyword is a better match.');
+    if (!hit.inCram) out.push('Not a CLF-C02 in-scope service — never pick it as the correct answer.');
+    return out;
+  })();
+  const trick = (detail && detail.trick) || (keywords.length
+    ? `See “${keywords[0]}”? Think ${short}.${group ? ' It sits in ' + group.title + '.' : ''}`
+    : `${short} — match the definition to the scenario.`);
+  return {
+    name: hit.name,
+    groupId: hit.groupId || '',
+    groupTitle: group ? group.title : (hit.group || 'AWS reference'),
+    groupIcon: group ? group.icon : hit.icon,
+    color: (detail && detail.color) || (group ? group.color : '#E9A92F'),
+    domain: (detail && detail.domain) || (group ? group.domain : gymDomainForCategory(hit.group || '')),
+    tagline: (detail && detail.tagline) || (keywords.length ? `Look for: ${keywords.slice(0, 2).join(' · ')}` : (group ? group.blurb : 'AWS search reference')),
+    what,
+    when,
+    notFor,
+    trick,
+    keywords,
+    inCram: !!hit.inCram,
+    icon: GYM_SERVICE_ICONS[hit.name] || (group ? group.icon : hit.icon)
+  };
+}
+
+// ── Cram-sheet section ──────────────────────────────────────────
+function gymCramSection() {
+  const groups = GYM_CRAM_GROUPS.map((g, gi) => {
+    const rows = g.services.map(s => {
+      const icon = GYM_SERVICE_ICONS[s.n] || g.icon;
+      const def = gymServiceDef(s);
+      const aliasText = (GYM_SERVICE_ALIAS_TEXT[s.n] || []).join(' ');
+      const search = (s.n + ' ' + s.k.join(' ') + ' ' + aliasText + ' ' + def + ' ' + g.title + ' ' + g.blurb).toLowerCase();
+      return `<button type="button" class="gym-cram-row" data-svc="${gymEsc(s.n)}" data-group="${g.id}" data-keywords="${gymEsc(s.k.join(' · '))}" data-search="${gymEsc(search)}">
+        <img class="gym-cram-icon" src="${icon}" alt="" loading="lazy">
+        <span class="gym-cram-main">
+          <span class="gym-cram-name">${gymEsc(s.n)}</span>
+          <span class="gym-cram-def">${gymEsc(def)}</span>
+          <span class="gym-cram-kws">${s.k.map(k => `<span class="gym-cram-kw">${gymEsc(k)}</span>`).join('')}</span>
+        </span>
+        <span class="gym-cram-open" aria-hidden="true">↗</span>
+      </button>`;
+    }).join('');
+    return `<details class="gym-cram-group" data-group="${g.id}" style="--gc:${g.color};--gc-soft:${g.color}18;--gc-line:${g.color}55" ${gi === 0 ? 'open' : ''}>
+      <summary class="gym-cram-summary">
+        <img class="gym-cram-group-icon" src="${g.icon}" alt="" loading="lazy">
+        <span class="gym-cram-group-text">
+          <span class="gym-cram-group-title">${gymEsc(g.title)}</span>
+          <span class="gym-cram-group-blurb">${gymEsc(g.blurb)}</span>
+        </span>
+        <span class="gym-cram-count">${g.services.length} services</span>
+        <span class="gym-cram-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="gym-cram-list">${rows}</div>
+    </details>`;
+  }).join('');
+  const total = GYM_CRAM_GROUPS.reduce((n, g) => n + g.services.length, 0);
+  return `<section class="gym-cram-wrap" id="gym-cram-section">
+    <div class="gym-cram-head">
+      <div class="gym-cram-head-copy">
+        <div class="gym-cram-eyebrow">Service Cram Sheet · CLF-C02 v1.3 · ${total} services</div>
+        <h2 class="gym-cram-title">Every in-scope service, <em>grouped by the job it does.</em></h2>
+        <p class="gym-cram-sub">Each row gives you the plain-English definition and the trigger words that point to it. Click any service for the full card, keyword chips, memory hook and practice button.</p>
+      </div>
+      <div class="gym-cram-tools">
+        <input class="gym-cram-filter" id="gym-cram-filter" type="search" placeholder="Filter services, keywords…" autocomplete="off" aria-label="Filter service cram sheet" oninput="gymFilterCram(this.value)">
+        <div class="gym-cram-btns">
+          <button type="button" class="gym-cram-btn" onclick="gymToggleCram(true)">Expand all</button>
+          <button type="button" class="gym-cram-btn" onclick="gymToggleCram(false)">Collapse all</button>
+        </div>
+      </div>
+    </div>
+    <div class="gym-cram-grid" id="gym-cram-groups">${groups}</div>
+    <div class="gym-cram-empty" id="gym-cram-empty" style="display:none">No service matches that filter. Try a keyword such as <b>PII</b>, <b>queue</b> or <b>DNS</b>.</div>
+  </section>`;
+}
+
+function gymFilterCram(q) {
+  q = String(q || '').toLowerCase().trim();
+  let any = false;
+  document.querySelectorAll('#gym-cram-groups .gym-cram-group').forEach(group => {
+    let visible = 0;
+    group.querySelectorAll('.gym-cram-row').forEach(row => {
+      const hit = !q || (row.dataset.search || '').includes(q) || (row.dataset.svc || '').toLowerCase().includes(q);
+      row.style.display = hit ? '' : 'none';
+      if (hit) visible++;
+    });
+    group.style.display = visible ? '' : 'none';
+    if (q && visible) group.open = true;
+    const count = group.querySelector('.gym-cram-count');
+    if (count) count.textContent = visible + (visible === 1 ? ' service' : ' services');
+    if (visible) any = true;
+  });
+  const empty = document.getElementById('gym-cram-empty');
+  if (empty) empty.style.display = any ? 'none' : '';
+}
+
+function gymToggleCram(open) {
+  document.querySelectorAll('#gym-cram-groups .gym-cram-group').forEach(g => { g.open = !!open; });
+}
+
+window.GYM_SERVICE_INDEX = GYM_CRAM_GROUPS.flatMap(g => g.services.map(s => {
+  const def = gymServiceDef(s);
+  const aliasText = (GYM_SERVICE_ALIAS_TEXT[s.n] || []).join(' ');
+  return {
+    name: s.n,
+    groupId: g.id,
+    group: g.title,
+    def,
+    keywords: s.k.slice(),
+    icon: GYM_SERVICE_ICONS[s.n] || g.icon,
+    inCram: true,
+    search: (s.n + ' ' + s.k.join(' ') + ' ' + aliasText + ' ' + g.title + ' ' + def).toLowerCase()
+  };
+}));
+
+window.gymFilterCram = gymFilterCram;
+window.gymToggleCram = gymToggleCram;
+
+window.openTerminologyService = function (name) {
+  const hit = gymFindService(name);
+  const canonical = hit ? hit.name : String(name || '');
+  const go = () => {
+    if (typeof currentTab === 'undefined' || currentTab !== 'terminology') {
+      if (typeof navigate === 'function') navigate('terminology');
+    }
+    const panel = document.getElementById('gym-svc-panel');
+    if (!panel) { setTimeout(go, 60); return; }
+    const filter = document.getElementById('gym-cram-filter');
+    if (filter && filter.value.trim()) { filter.value = ''; gymFilterCram(''); }
+    if (hit && hit.groupId) {
+      const group = document.querySelector(`#gym-cram-groups .gym-cram-group[data-group="${hit.groupId}"]`);
+      if (group) group.open = true;
+    }
+    gymShowService(canonical, -1, hit && hit.groupId, true);
+    setTimeout(() => {
+      document.querySelectorAll('.gym-cram-row.is-active').forEach(el => el.classList.remove('is-active'));
+      const row = hit ? Array.from(document.querySelectorAll('.gym-cram-row'))
+        .find(r => gymCompact(r.dataset.svc) === gymCompact(hit.name)) : null;
+      if (row) row.classList.add('is-active');
+      // Land on the definition panel (the exact service + keywords), while the
+      // matching cram-sheet row stays highlighted for context.
+      const p = document.getElementById('gym-svc-panel');
+      if (p) {
+        const bar = document.querySelector('.topbar');
+        const offset = (bar ? bar.getBoundingClientRect().height : 0) + 18;
+        const top = Math.max(0, p.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0) - offset);
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }, 120);
+  };
+  go();
+};
+
+window.gymCloseService = function () {
+  const panel = document.getElementById('gym-svc-panel');
+  if (panel) { panel.style.display = 'none'; panel.dataset.current = ''; }
+  document.querySelectorAll('.gym-cram-row.is-active').forEach(el => el.classList.remove('is-active'));
+};
+
+window.gymScrollToService = function (name) {
+  const hit = gymFindService(name);
+  if (!hit) return;
+  if (hit.groupId) {
+    const group = document.querySelector(`#gym-cram-groups .gym-cram-group[data-group="${hit.groupId}"]`);
+    if (group) group.open = true;
+  }
+  const row = Array.from(document.querySelectorAll('.gym-cram-row'))
+    .find(r => gymCompact(r.dataset.svc) === gymCompact(hit.name));
+  if (row) {
+    document.querySelectorAll('.gym-cram-row.is-active').forEach(el => el.classList.remove('is-active'));
+    row.classList.add('is-active');
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+};
+
+document.addEventListener('click', function (e) {
+  const row = e.target && e.target.closest ? e.target.closest('.gym-cram-row') : null;
+  if (!row) return;
+  e.preventDefault();
+  gymShowService(row.dataset.svc, -1, row.dataset.group);
+});
+
+
+// ═══════════════════════════════════════════════════════════════
+//  TERMINOLOGY GYM — Full standalone page (sidebar: Terminology Gym)
+//  = Exam Keywords + Key Terms in one integrated experience
+// ═══════════════════════════════════════════════════════════════
+function renderTerminologyGym(){
+
   // ── CATEGORIES (same as renderExamKeywords, but each row opens service detail) ─────
   const cats=[
     {title:'🔍 Audit, Monitoring & Config', color:'#3BA8FF', domain:'Cloud Technology and Services', week:'W6/W7', emoji:'🔍',
@@ -7388,7 +8420,7 @@ function renderTerminologyGym(){
   return `
   <div class="section-header" style="margin-bottom:1rem">
     <h1 style="display:flex;align-items:center;gap:.6rem"><span style="font-size:1.5rem">🏋️</span> Terminology Gym</h1>
-    <span style="font-size:.8rem;color:var(--muted)">Keyword → Answer · Click any service to learn it deeply</span>
+    <span style="font-size:.8rem;color:var(--muted)">Service cram sheet · Keyword → Answer · Click any service for its definition and keywords</span>
   </div>
 
   <!-- HOW IT WORKS -->
@@ -7404,6 +8436,7 @@ function renderTerminologyGym(){
 
   <!-- QUICK JUMP BAR -->
   <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.1rem" id="gym-jumpbar">
+    <button class="gym-jump-btn gym-jump-cram" onclick="document.getElementById('gym-cram-section').scrollIntoView({behavior:'smooth',block:'start'})">📚 Service Cram Sheet</button>
     ${cats.map((c,i)=>`<button 
       class="gym-jump-btn"
       onclick="document.querySelectorAll('.gym-cat')[${i}].scrollIntoView({behavior:'smooth',block:'start'})"
@@ -7416,7 +8449,16 @@ function renderTerminologyGym(){
   <!-- SERVICE DETAIL PANEL (shown when user clicks a service) -->
   <div id="gym-svc-panel" style="display:none;margin-bottom:1.1rem"></div>
 
+  ${gymCramSection()}
+
   <!-- KEYWORD CATEGORIES -->
+  <div class="gym-kw-head" id="gym-keywords-section">
+    <div>
+      <div class="gym-kw-eyebrow">Keyword → Answer</div>
+      <h2 class="gym-kw-title">Scan the clue, <em>match the service.</em></h2>
+    </div>
+    <span class="gym-kw-note">Click any service card for its full definition and keywords.</span>
+  </div>
   ${cats.map((cat,ci)=>`
   <div class="gym-cat glass-card animate-in" style="margin-bottom:.8rem;border-left:3px solid ${cat.color};position:relative;overflow:hidden" id="gym-cat-${ci}">
     <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,${cat.color},transparent);opacity:.7"></div>
@@ -7451,92 +8493,95 @@ function renderTerminologyGym(){
   </div>`).join('')}`;
 }
 
-// ── SERVICE DETAIL PANEL ─────────────────────────────────────
-function gymShowService(svcName, catIdx){
-  const SERVICES = {
-    'CloudTrail': {domain:'Security and Compliance',color:'#3BA8FF',tagline:'Audit log — CCTV for your AWS account',what:'Records EVERY API call made in your account: who made it, from which IP, at what time, and what parameters were used.',when:['Someone asks "who deleted that resource?"','Compliance audit requires an activity trail','Detecting unauthorized access or unusual behaviour'],notFor:['Monitoring CPU or performance metrics (use CloudWatch)','Alerting on thresholds'],trick:'CloudTrail = WHO DID WHAT. CloudWatch = IS THE APP HEALTHY.'},
-    'CloudWatch': {domain:'Cloud Technology and Services',color:'#10C995',tagline:'Monitoring — metrics, logs, and alarms',what:'Collects performance metrics (CPU, memory, network), stores application logs, and triggers alarms when thresholds are breached.',when:['Set an alarm when CPU > 80%','Create a dashboard for all your services','Store Lambda function logs'],notFor:['API activity audit (use CloudTrail)','Resource config changes (use Config)'],trick:'CloudWatch = ICU MONITOR. CPU high? CloudWatch tells you. Who changed it? CloudTrail.'},
-    'AWS Config': {domain:'Security and Compliance',color:'#FFB020',tagline:'Configuration tracker — resource history over time',what:'Continuously records configuration changes to your AWS resources and evaluates them against compliance rules.',when:['"Was this S3 bucket public yesterday?"','Compliance rule: "all EC2 must have MFA"','Tracking configuration drift over time'],notFor:['API call audit (CloudTrail)','Performance monitoring (CloudWatch)'],trick:'Config = WHAT DID IT LOOK LIKE. Tracks resource state, not API calls.'},
-    'GuardDuty': {domain:'Security and Compliance',color:'#EF4444',tagline:'AI threat detector — reads logs and spots attacks',what:'Uses ML to analyse CloudTrail, VPC Flow Logs, and DNS logs to detect threats like unusual API calls, suspicious IPs, and crypto-mining.',when:['Detect credential exfiltration','Spot EC2 instance communicating with malware IPs','Identify unusual account activity'],notFor:['Blocking threats (GuardDuty detects, WAF/NACLs block)'],trick:'GuardDuty = AI DETECTIVE. It reads clues. Does NOT block — it alerts.'},
-    'Inspector': {domain:'Security and Compliance',color:'#FFB020',tagline:'Vulnerability scanner for EC2 and containers',what:'Automatically scans EC2 instances and container images for software vulnerabilities (CVEs) and unintended network exposure.',when:['Scan EC2 for unpatched packages','Check container images for CVEs before deploy'],notFor:['Monitoring runtime threats (GuardDuty)','Compliance reports (Artifact)'],trick:'Inspector = BUILDING INSPECTOR. Checks for cracks (CVEs) before move-in.'},
-    'Macie': {domain:'Security and Compliance',color:'#EC4899',tagline:'PII detector — scans S3 for sensitive data',what:'Uses ML to discover and classify sensitive data (PII, credit cards, credentials) stored in S3 buckets.',when:['Find if S3 accidentally stored credit cards','Classify data for GDPR compliance'],notFor:['Blocking threats (Macie classifies, does not block)'],trick:'Macie = METAL DETECTOR at the S3 beach. Finds hidden sensitive data.'},
-    'Shield': {domain:'Security and Compliance',color:'#EF4444',tagline:'DDoS protection — Standard free, Advanced $3k/mo',what:'Protects against DDoS attacks. Standard is automatic and free. Advanced adds 24/7 response team.',when:['DDoS protection for CloudFront/Route 53/ELB','Layer 3 and Layer 4 attacks'],notFor:['Layer 7 web attacks like SQL injection (use WAF)'],trick:'Shield = RIOT SHIELD. Blocks volumetric attacks. WAF blocks smart attacks.'},
-    'WAF': {domain:'Security and Compliance',color:'#F59E0B',tagline:'Web Application Firewall — blocks Layer 7 attacks',what:'Inspects HTTP/HTTPS requests and blocks SQL injection, XSS, and other web exploits before they reach your application.',when:['Block SQL injection on your web app','Protect APIs from malicious requests'],notFor:['DDoS (volumetric) attacks — use Shield','Network-level filtering — use NACLs'],trick:'WAF = LANGUAGE FILTER. Reads content of requests. Shield just blocks traffic floods.'},
-    'KMS': {domain:'Security and Compliance',color:'#8B5CF6',tagline:'Key management — encrypt/decrypt with managed keys',what:'Creates and manages encryption keys. Integrates with S3, EBS, RDS, Lambda to encrypt data at rest.',when:['Encrypt an S3 bucket or EBS volume','Rotate encryption keys automatically'],notFor:['Storing passwords/secrets (use Secrets Manager)','Dedicated physical HSM (use CloudHSM)'],trick:'KMS = BANK VAULT for encryption keys. Keys stay in vault — services borrow them.'},
-    'Secrets Manager': {domain:'Security and Compliance',color:'#10C995',tagline:'Auto-rotating secret storage for passwords and API keys',what:'Stores database passwords and API keys. Automatically rotates secrets on a schedule using Lambda.',when:['Store RDS password and auto-rotate every 30 days','Share API keys without hardcoding in source code'],notFor:['Encryption keys (use KMS)','Certificates (use ACM)'],trick:'Secrets Manager = PASSWORD MANAGER that rotates your passwords automatically.'},
-    'IAM Role': {domain:'Security and Compliance',color:'#3BA8FF',tagline:'Temporary credentials — no permanent keys stored',what:'A set of permissions assumed by services, users, or cross-account principals. Provides temporary credentials that expire automatically.',when:['EC2 instance needs to read from S3','Lambda needs to write to DynamoDB','Cross-account access'],notFor:['Never put access keys directly on EC2 — use a Role'],trick:'IAM Role = VISITOR BADGE. Grants temporary access. Never put access keys on EC2.'},
-    'EC2': {domain:'Cloud Technology and Services',color:'#FF9900',tagline:'Virtual servers — IaaS, you manage the OS',what:'Resizable virtual machines. You choose OS, instance type, storage. You are responsible for patching the OS and applications.',when:['Run a web server you need full control over','Migrate an on-prem server','Custom OS configuration required'],notFor:['Serverless workloads (use Lambda)','Fully managed database (use RDS)'],trick:'EC2 = RENTED COMPUTER. You pick it, you patch it. AWS supplies the hardware.'},
-    'Lambda': {domain:'Cloud Technology and Services',color:'#F59E0B',tagline:'Serverless compute — event-driven, max 15 minutes',what:'Runs code in response to events (API calls, S3 uploads, DynamoDB streams). No servers to manage. Pay per 100ms of execution.',when:['Process an S3 upload trigger','Build a serverless API backend','Run scheduled jobs'],notFor:['Long-running processes > 15 min (use EC2 or Fargate)'],trick:'Lambda = VENDING MACHINE. Put in an event, get output. No machine to maintain.'},
-    'S3': {domain:'Cloud Technology and Services',color:'#22C55E',tagline:'Object storage — infinite, durable, HTTP-accessible',what:'Store any file as an object in a bucket. Virtually unlimited storage, 11 nines durability. Accessed via HTTPS API.',when:['Store images, videos, backups, logs','Host a static website','Data lake for analytics'],notFor:['Block storage for EC2 (use EBS)','Shared file system (use EFS)'],trick:'S3 = GIANT FILING CABINET in the sky. Perfect for files, terrible for databases.'},
-    'RDS': {domain:'Cloud Technology and Services',color:'#3BA8FF',tagline:'Managed relational DB — AWS handles patching and failover',what:'Managed MySQL, PostgreSQL, MariaDB, SQL Server, Oracle. AWS handles OS patching, backups, Multi-AZ failover.',when:['Migrate an on-prem MySQL database','Need managed SQL with automated backups'],notFor:['NoSQL (use DynamoDB)','Analytics at petabyte scale (use Redshift)'],trick:'RDS = HIRING A DBA FROM AWS. They handle the boring stuff. You just query.'},
-    'DynamoDB': {domain:'Cloud Technology and Services',color:'#F59E0B',tagline:'Serverless NoSQL — single-digit ms at any scale',what:'Fully managed key-value NoSQL database. Serverless, auto-scales, provides single-digit millisecond latency at any scale.',when:['Gaming leaderboards requiring ms response','Session storage','IoT device data at massive scale'],notFor:['Complex SQL joins (use RDS)','Analytics (use Redshift or Athena)'],trick:'DynamoDB = FORMULA 1 DATABASE. Absurdly fast, only key-value direction.'},
-    'SQS': {domain:'Cloud Technology and Services',color:'#8B5CF6',tagline:'Message queue — one consumer, decouples services',what:'Managed message queue. Producer sends a message; one consumer receives and deletes it. Decouples components and buffers requests.',when:['Decouple a web app from an image-processing backend','Buffer requests during traffic spikes'],notFor:['Sending to multiple subscribers (use SNS)','Real-time streams (use Kinesis)'],trick:'SQS = MAILBOX. One postman drops, one person picks up. SNS = MEGAPHONE.'},
-    'SNS': {domain:'Cloud Technology and Services',color:'#EC4899',tagline:'Pub/Sub — one message fans out to many subscribers',what:'One publisher sends a message to a topic; ALL subscribers receive it simultaneously. Supports email, SMS, Lambda, SQS.',when:['Send order confirmation email + SMS simultaneously','Fan out one event to multiple services'],notFor:['Single-consumer queuing (use SQS)'],trick:'SNS = SCHOOL PA SYSTEM. Principal speaks, everyone hears.'},
-    'CloudFront': {domain:'Cloud Technology and Services',color:'#3BA8FF',tagline:'CDN — caches content at 400+ edge locations',what:'Content Delivery Network. Caches copies of your content at 400+ edge locations worldwide, serving users from the nearest location.',when:['Speed up a global website','Stream video with low buffer','Protect S3 origin from direct access'],notFor:['Routing (use Route 53)','Improving non-HTTP app performance (use Global Accelerator)'],trick:'CloudFront = TELEPORTER for your content. Copies appear near users instantly.'},
-    'Route 53': {domain:'Cloud Technology and Services',color:'#10C995',tagline:'Managed DNS — routing policies, health checks',what:'Highly available DNS. Translates domain names to IPs. Supports routing policies: simple, weighted, latency-based, geolocation, failover.',when:['Register and manage a domain','Route traffic to nearest region','Failover to backup if primary fails'],notFor:['CDN caching (use CloudFront)'],trick:'Route 53 = GPS + PHONEBOOK. Knows your domain and finds the best path.'},
-    'Reserved Instances': {domain:'Billing, Pricing and Support',color:'#22C55E',tagline:'1 or 3-year commitment — up to 72% off',what:'Commit to a specific instance type for 1 or 3 years. Up to 72% discount over On-Demand.',when:['Steady-state workloads running 24/7','Databases, application servers with predictable load'],notFor:['Variable workloads','Short-term projects'],trick:'Reserved = GYM MEMBERSHIP. Pay upfront for the year, save big.'},
-    'Spot Instances': {domain:'Billing, Pricing and Support',color:'#EF4444',tagline:'Spare capacity — up to 90% off, can be interrupted',what:'Use AWS spare capacity at up to 90% discount. AWS can reclaim with 2-minute warning. Best for fault-tolerant batch workloads.',when:['Batch data processing','ML training jobs','CI/CD pipelines that can restart'],notFor:['Databases or apps that cannot tolerate interruption'],trick:'Spot = STANDBY FLIGHT. Massive discount, but you might get bumped.'},
-    'Cost Explorer': {domain:'Billing, Pricing and Support',color:'#F59E0B',tagline:'Visualise past spend — charts, filters, forecast',what:'Shows historical spending patterns by service, account, region, or tag. Forecasts future costs based on trends.',when:['Understand why my bill is high this month','Find which service costs most'],notFor:['Estimating cost BEFORE deploying (use Pricing Calculator)','Alerting on thresholds (use Budgets)'],trick:'Cost Explorer = CREDIT CARD STATEMENT with graphs. Looks backwards.'},
-  };
+// ── SERVICE DETAIL PANEL (canonical profile) ─────────────────
+function gymMarkActive(name){
+  document.querySelectorAll('.gym-cram-row.is-active').forEach(el => el.classList.remove('is-active'));
+  if(!name) return;
+  const row = Array.from(document.querySelectorAll('.gym-cram-row'))
+    .find(r => gymCompact(r.dataset.svc) === gymCompact(name));
+  if(row) row.classList.add('is-active');
+}
 
-  const svc = SERVICES[svcName];
+function gymShowService(svcName, catIdx, groupId, fromSearch){
+  const profile = gymProfile(svcName);
   const panel = document.getElementById('gym-svc-panel');
   if(!panel) return;
-
-  // If already showing this service, collapse it
-  if(panel.dataset.current===svcName && panel.style.display!=='none'){
-    panel.style.display='none';panel.dataset.current='';return;
+  const current = profile ? profile.name : String(svcName || '');
+  if(!fromSearch && panel.dataset.current === current && panel.style.display !== 'none'){
+    gymCloseService();
+    return;
   }
-  panel.dataset.current=svcName;
+  panel.dataset.current = current;
+  gymMarkActive(profile ? profile.name : '');
 
-  const col = svc ? svc.color : '#087BFF';
-  panel.innerHTML = svc ? `
-  <div style="border-radius:16px;border:1px solid ${col}50;background:linear-gradient(145deg,${col}0d,rgba(5,10,25,0.98));padding:1.2rem 1.4rem;position:relative;overflow:hidden;box-shadow:0 0 40px ${col}18,0 8px 40px rgba(0,0,0,0.5)">
-    <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,${col},${col}99,transparent)"></div>
-    <!-- Header -->
-    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.85rem;flex-wrap:wrap;gap:.5rem">
-      <div>
-        <div style="font-size:.58rem;text-transform:uppercase;letter-spacing:.14em;color:${col};font-weight:800;margin-bottom:.3rem">${svc.domain}</div>
-        <div style="font-size:1.1rem;font-weight:900;color:var(--text)">${svcName}</div>
-        <div style="font-size:.8rem;color:var(--muted);margin-top:.1rem">${svc.tagline}</div>
-      </div>
-      <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
-        <button class="btn btn-primary btn-sm" onclick="startPractice('domain','${svc.domain}',15)" style="background:linear-gradient(135deg,${col}cc,${col}88);border:none;font-size:.7rem">⚡ Practice 15 Qs →</button>
-        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('gym-svc-panel').style.display='none'" style="font-size:.68rem">✕ Close</button>
-      </div>
-    </div>
-    <!-- 3-col grid -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.85rem;margin-bottom:.85rem">
-      <!-- What it does -->
-      <div style="background:rgba(255,255,255,0.03);border-radius:12px;padding:.8rem;border:1px solid rgba(255,255,255,0.07)">
-        <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:${col};font-weight:800;margin-bottom:.4rem">📌 What it does</div>
-        <div style="font-size:.78rem;color:var(--muted);line-height:1.65">${svc.what}</div>
-      </div>
-      <!-- When to use -->
-      <div style="background:rgba(16,201,149,0.04);border-radius:12px;padding:.8rem;border:1px solid rgba(16,201,149,0.1)">
-        <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ok);font-weight:800;margin-bottom:.4rem">✅ Use it when</div>
-        ${svc.when.map(w=>`<div style="font-size:.74rem;color:var(--muted);padding:.18rem 0;display:flex;gap:.4rem;line-height:1.5"><span style="color:var(--ok);flex-shrink:0">•</span>${w}</div>`).join('')}
-      </div>
-      <!-- NOT for / exam trap -->
-      <div style="background:rgba(239,68,68,0.04);border-radius:12px;padding:.8rem;border:1px solid rgba(239,68,68,0.1)">
-        <div style="font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--red);font-weight:800;margin-bottom:.4rem">❌ NOT for</div>
-        ${svc.notFor.map(n=>`<div style="font-size:.74rem;color:var(--muted);padding:.18rem 0;display:flex;gap:.4rem;line-height:1.5"><span style="color:var(--red);flex-shrink:0">•</span>${n}</div>`).join('')}
-      </div>
-    </div>
-    <!-- Memory hook -->
-    <div style="padding:.7rem 1rem;background:rgba(233,169,47,0.07);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;display:flex;align-items:flex-start;gap:.6rem">
-      <span style="font-size:1.2rem;flex-shrink:0">🧠</span>
-      <div>
-        <div style="font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:800;margin-bottom:.2rem">Memory Hook</div>
-        <div style="font-size:.82rem;color:var(--gold3);font-weight:600;line-height:1.6">${svc.trick}</div>
-      </div>
-    </div>
-  </div>` : `<div style="padding:.8rem;color:var(--muted);font-size:.82rem">No detail available for "${svcName}"</div>`;
+  if(!profile){
+    panel.innerHTML = `<div class="gym-svc-missing">No detail available for “${gymEsc(svcName)}”. Try the Service Cram Sheet above.</div>`;
+    panel.style.display = 'block';
+    return;
+  }
 
-  panel.style.display='block';
-  // Smooth scroll to panel
-  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+  const col = profile.color || '#E9A92F';
+  const keywords = profile.keywords || [];
+  const practiceDomain = profile.domain || 'Cloud Technology and Services';
+  panel.innerHTML = `
+  <div class="gym-svc-card" style="--sc:${col};--sc-soft:${col}14;--sc-line:${col}55">
+    <div class="gym-svc-topline"></div>
+    <div class="gym-svc-head">
+      <div class="gym-svc-head-copy">
+        <div class="gym-svc-domain">${gymEsc(profile.domain)}</div>
+        <div class="gym-svc-title-row">
+          <img class="gym-svc-icon" src="${profile.icon || profile.groupIcon || 'assets/atelier-icons/cloud.svg'}" alt="" loading="lazy">
+          <div class="gym-svc-title">${gymEsc(profile.name)}</div>
+          ${profile.groupTitle ? `<span class="gym-svc-group">${gymEsc(profile.groupTitle)}</span>` : ''}
+        </div>
+        <div class="gym-svc-tagline">${gymEsc(profile.tagline)}</div>
+      </div>
+      <div class="gym-svc-actions">
+        <button class="btn btn-primary btn-sm gym-svc-practice" onclick="startPractice('domain','${gymEsc(practiceDomain)}',15)">⚡ Practice 15 Qs →</button>
+        ${profile.groupId ? `<button class="btn btn-secondary btn-sm" onclick="gymScrollToService('${gymEsc(profile.name)}')">Find in cram sheet</button>` : ''}
+        <button class="btn btn-secondary btn-sm" onclick="gymCloseService()">✕ Close</button>
+      </div>
+    </div>
+
+    <div class="gym-svc-kw-block">
+      <div class="gym-svc-kw-label">Trigger keywords</div>
+      <div class="gym-kw-dots">${keywords.length
+        ? keywords.map(k => `<span class="gym-kw-chip">${gymEsc(k)}</span>`).join('')
+        : `<span class="gym-svc-kw-none">No trigger words stored yet — use the definition below.</span>`}</div>
+    </div>
+
+    ${!profile.inCram ? `<div class="gym-svc-outscope"><b>Reference only.</b> This service is not in the CLF-C02 in-scope cram sheet. It can appear as a distractor, but never choose it as the correct answer.</div>` : ''}
+
+    <div class="gym-svc-grid">
+      <div class="gym-svc-box">
+        <div class="gym-svc-box-title">📌 What it does</div>
+        <div class="gym-svc-line">${gymEsc(profile.what)}</div>
+      </div>
+      <div class="gym-svc-box gym-svc-box-use">
+        <div class="gym-svc-box-title">✅ Use it when</div>
+        ${profile.when.map(w => `<div class="gym-svc-line gym-svc-bullet"><span>•</span><span>${gymEsc(w)}</span></div>`).join('')}
+      </div>
+      <div class="gym-svc-box gym-svc-box-avoid">
+        <div class="gym-svc-box-title">❌ NOT for</div>
+        ${profile.notFor.map(n => `<div class="gym-svc-line gym-svc-bullet"><span>•</span><span>${gymEsc(n)}</span></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="gym-svc-hook">
+      <span class="gym-svc-hook-icon">🧠</span>
+      <div>
+        <div class="gym-svc-hook-label">Memory Hook</div>
+        <div class="gym-svc-hook-text">${gymEsc(profile.trick)}</div>
+      </div>
+    </div>
+  </div>`;
+
+  panel.style.display = 'block';
+  if(!fromSearch){
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+  }
 }
+
 
 // ═══════════════════════════════════════════════════════════════
 //  PROFILE MODAL
@@ -8060,7 +9105,7 @@ window.addEventListener('hashchange',()=>{ let t=(location.hash||'').replace('#'
 window.addEventListener('beforeunload',()=>{ saveAll(); saveScroll(); });
 window.addEventListener('pagehide',()=>{ saveAll(); saveScroll(); });
 </script>
-<script src="premium.js?v=2"></script>
+<script src="premium.js?v=3"></script>
 <script src="audio-learn.js"></script>
 <script src="podcast-timing.js?v=2"></script>
 <script src="podcast-data-local.js"></script>

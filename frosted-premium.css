@@ -463,6 +463,15 @@ html #flashcard .fc3-rationale b{
   margin:.7rem 0 1.15rem;color:#EAF4FF;font-size:.94rem;line-height:1.8;
   font-weight:500;max-width:46ch;
 }
+.svc-detail-kws{
+  margin:0 0 1.05rem;padding:.65rem .75rem;border-radius:11px;
+  border:1px solid rgba(255,204,112,.16);background:rgba(255,153,0,.045);
+}
+.svc-detail-kw-label{
+  margin-bottom:.38rem;font-size:.58rem;font-weight:900;
+  letter-spacing:.12em;text-transform:uppercase;color:rgba(255,211,120,.9);
+}
+.svc-detail-kws .gym-kw-dots{display:flex;flex-wrap:wrap;gap:.3rem}
 .svc-detail-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.05rem}
 .svc-detail-actions .btn{font-size:.72rem;padding:.5rem .9rem}
 .svc-detail-foot{

@@ -162,13 +162,27 @@
         g.best = key; g.desc = desc;
       }
     });
+    // The cram sheet also covers in-scope services that are not keys in the
+    // SVC glossary (for example AWS Support). Make every one searchable.
+    let curated = [];
+    try { curated = window.GYM_SERVICE_INDEX || []; } catch (e) { }
+    curated.forEach(hit => {
+      if (!hit || !hit.name) return;
+      const norm = hit.name.toLowerCase().replace(/^(aws|amazon)\s+/, '').replace(/\s+/g, ' ').trim();
+      let g = groups.get(norm);
+      if (!g) { g = { aliases: [], best: hit.name, desc: hit.def || '', curated: hit }; groups.set(norm, g); }
+      g.aliases.push(hit.name);
+      g.curated = g.curated || hit;
+      if (hit.def && hit.def.length > (g.desc || '').length) g.desc = hit.def;
+    });
     cmdServices = Array.from(groups.values()).map(g => {
       let cat = 'AWS Service';
-      try { if (typeof svcCategory === 'function') cat = svcCategory(g.best); } catch (e) { }
+      if (g.curated && g.curated.group) cat = g.curated.group;
+      else { try { if (typeof svcCategory === 'function') cat = svcCategory(g.best); } catch (e) { } }
       return {
         g: 'Services', ico: '◆', label: g.best, hint: cat === 'AWS Service' ? 'AWS service' : cat,
         normLabel: g.best.toLowerCase().replace(/^(aws|amazon)\s+/, '').replace(/\s+/g, ' ').trim(),
-        search: (g.aliases.join(' ') + ' ' + g.desc + ' ' + cat).toLowerCase(),
+        search: (g.aliases.join(' ') + ' ' + g.desc + ' ' + cat + ' ' + (g.curated ? g.curated.search : '')).toLowerCase(),
         run: () => openServiceDetail(g.best)
       };
     }).sort((a, b) => a.label.localeCompare(b.label));
@@ -192,6 +206,9 @@
     const domain = /^(Security|Monitoring|Compliance|Identity)/.test(cat) ? 'Security and Compliance'
       : /^(Billing|Support)/.test(cat) ? 'Billing, Pricing and Support'
       : 'Cloud Technology and Services';
+    const keywords = (() => {
+      try { return typeof gymKeywordsFor === 'function' ? gymKeywordsFor(name) : []; } catch (e) { return []; }
+    })();
     const prior = document.getElementById('svc-detail-overlay');
     if (prior) prior.remove();
     const el = document.createElement('div');
@@ -202,14 +219,24 @@
       <div class="pmodal-label">AWS service${cat !== 'AWS Service' ? ' · ' + esc(cat) : ''}</div>
       <div class="pmodal-title">${esc(name)}</div>
       <p class="svc-detail-desc">${esc(desc || 'No plain-English definition is stored for this service yet.')}</p>
+      ${keywords.length ? `<div class="svc-detail-kws">
+        <div class="svc-detail-kw-label">Trigger keywords</div>
+        <div class="gym-kw-dots">${keywords.map(k => `<span class="gym-kw-chip">${esc(k)}</span>`).join('')}</div>
+      </div>` : ''}
       <div class="svc-detail-actions">
-        <button type="button" class="btn btn-primary" onclick="closeServiceDetail();navigate('terminology')">Open Terminology Gym</button>
+        <button type="button" class="btn btn-primary" id="svc-open-terminology">Open in Terminology Gym →</button>
         <button type="button" class="btn" onclick="closeServiceDetail();startPractice('domain','${domain}',10)">Practise 10 questions</button>
       </div>
       <p class="svc-detail-foot">Search again with <b>Ctrl K</b> — type a service, a page, or an action.</p>
     </div>`;
     document.body.appendChild(el);
     el.addEventListener('click', e => { if (e.target === el) closeServiceDetail(); });
+    const termBtn = el.querySelector('#svc-open-terminology');
+    if (termBtn) termBtn.addEventListener('click', () => {
+      window.closeServiceDetail();
+      if (typeof window.openTerminologyService === 'function') window.openTerminologyService(name);
+      else { try { navigate('terminology'); } catch (e) { } }
+    });
     const focusBtn = el.querySelector('.svc-detail-actions .btn');
     if (focusBtn) setTimeout(() => focusBtn.focus(), 30);
   };

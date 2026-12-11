@@ -33,7 +33,7 @@ The aim is to pass on what worked during the program and help the next person wa
 - **Learn Hub** - domain-by-domain notes.
 - **Cram Sheet** - one-page triggers, numbers, and classic trap pairs.
 - **Weekly Flashcards** - 10 decks with story hooks.
-- **Terminology Gym** - keyword-to-service drills with subtle glow.
+- **Terminology Gym** - a grouped, filterable cram sheet for every in-scope service, with definitions, trigger keywords, memory hooks and exact search deep links.
 - **Architecture Lab** - visual service map.
 - **Audio Academy** - 8 two-host podcast episodes that teach with stories and analogies, with built-in recall pauses. Hands-free autoplay, eyes-free mode, and domain sectors. Works offline.
 
