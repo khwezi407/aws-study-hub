@@ -2243,14 +2243,6 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
   0%,100%{opacity:.4;transform:translateY(0)}
   50%{opacity:1;transform:translateY(-3px)}
 }
-.fc3-answer-label{
-  font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;
-  color:var(--green2);font-weight:900;margin-bottom:.65rem;
-  display:flex;align-items:center;gap:.35rem;
-  padding:.25rem .75rem;border-radius:999px;
-  background:rgba(16,201,149,0.1);border:1px solid rgba(16,201,149,0.25);
-  box-shadow:0 0 14px rgba(16,201,149,0.15);
-}
 .fc3-answer{
   font-size:1rem;font-weight:800;color:var(--green2);
   margin-bottom:.75rem;line-height:1.5;
@@ -2728,6 +2720,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <link rel="stylesheet" href="crystal-glass.css?v=27">
 <link rel="stylesheet" href="dashboard-jewels.css">
 <link rel="stylesheet" href="mobile-adapt.css">
+<link rel="stylesheet" href="frosted-premium.css?v=3">
 <script src="readability.js"></script>
 </head>
 <body>
@@ -2826,7 +2819,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
       <div style="flex:1"></div>
       <button class="topbar-search" onclick="openCommandPalette()" aria-label="Search the academy (Ctrl+K)">
         <span class="topbar-search-ico" aria-hidden="true">⌕</span>
-        <span class="topbar-search-label">Search the academy…</span>
+        <span class="topbar-search-label">Search services, pages, drills…</span>
         <kbd class="topbar-search-kbd">Ctrl K</kbd>
       </button>
       <button class="hud-btn" onclick="openFocusMode(25)" title="Focus mode — 25 min">🎧</button>
@@ -2884,12 +2877,12 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 </style>
 
 <!-- Data / logic scripts (moved out of <head> so body paints before heavy JS parses) -->
-<script src="questions.js"></script>
-<script src="external-questions.js?v=2"></script>
-<script src="exam-bank.js?v=2"></script>
+<script src="questions.js?v=2"></script>
+<script src="external-questions.js?v=3"></script>
+<script src="exam-bank.js?v=3"></script>
 <script src="flashcards.js"></script>
 <script src="studyplan.js"></script>
-<script src="mastery-notes.js?v=23"></script>
+<script src="mastery-notes.js?v=24"></script>
 <script src="academy-intelligence.js?v=19"></script>
 
 <script>
@@ -3043,6 +3036,7 @@ const SVC_EXTRA={
   'WAF':'filters malicious HTTP and HTTPS traffic at Layer 7',
   'Availability Zone':'one or more isolated data centres within a Region',
   'Availability Zones':'isolated data centres within a Region, connected by low-latency links',
+  'AWS Regions':'separate geographic areas around the world, each containing multiple Availability Zones — choose the closest Region for latency and data-residency compliance',
   'Dedicated Hosts':'a physical server fully dedicated to your use, for licensing and compliance',
   'AWS Storage Gateway':'hybrid storage that connects on-premises software to AWS cloud storage',
   'Storage Gateway':'hybrid storage bridging on-premises systems and AWS storage',
@@ -3157,14 +3151,16 @@ const SVC_EXTRA={
   'Amazon SES':'a managed email sending service',
   'Amazon MQ':'a managed message broker for ActiveMQ and RabbitMQ',
   'AWS AppSync':'a managed GraphQL API',
-  'Amazon QuickSight':'serverless business-intelligence dashboards',
-  'QuickSight':'business intelligence dashboards',
+  'Amazon QuickSight':'the former name of Amazon Quick — serverless business-intelligence dashboards',
+  'QuickSight':'former name of Amazon Quick — business intelligence dashboards',
+  'Amazon Quick':'serverless business-intelligence dashboards and natural-language questions (formerly QuickSight)',
+  'Quick Suite':'the current name for the Amazon Quick business-intelligence suite',
   'AWS Lake Formation':'builds and secures a data lake',
   'Amazon EMR':'managed big-data processing with Hadoop and Spark',
   'EMR':'managed Hadoop and Spark big data',
   'AWS Batch':'runs batch computing jobs at any scale',
   'AWS Amplify':'builds and hosts full-stack web and mobile apps',
-  'AWS Device Farm':'tests apps on real devices in the cloud',
+  'AWS Device Farm':'tests apps on real devices — out of scope for CLF-C02',
   'Amazon Polly':'text-to-speech',
   'Amazon Rekognition':'image and video analysis',
   'Amazon Comprehend':'natural-language processing',
@@ -3172,7 +3168,90 @@ const SVC_EXTRA={
   'Amazon Textract':'extracts text and data from documents',
   'Amazon Transcribe':'speech-to-text',
   'Amazon Translate':'language translation',
-  'Amazon SageMaker':'builds, trains and deploys machine-learning models'
+  'Amazon SageMaker':'builds, trains and deploys machine-learning models',
+  'SageMaker AI':'the current branding of Amazon SageMaker — build, train and deploy models',
+  'Amazon Q':'generative-AI assistant for business questions, document search and coding help',
+  'Amazon Q Developer':'AI coding assistant for writing, explaining and modernising code',
+  'Q Developer':'AI coding assistant',
+  'Amazon Bedrock':'build generative-AI applications with foundation models through an API',
+  'Bedrock':'foundation-model API for generative AI',
+  'Amazon Neptune':'managed graph database — stores relationships such as friends, routes or fraud rings and queries them quickly',
+  'Neptune':'managed graph database for highly connected data',
+  'Amazon OpenSearch Service':'managed search and log-analytics engine — the successor to Amazon Elasticsearch Service',
+  'OpenSearch':'managed search and log analytics',
+  'Amazon Elasticsearch Service':'the former name of Amazon OpenSearch Service',
+  'Amazon DocumentDB':'managed MongoDB-compatible document database',
+  'DocumentDB':'managed document database compatible with MongoDB',
+  'Amazon CloudSearch':'legacy managed search service — not in the CLF-C02 in-scope list; avoid it for new designs',
+  'AWS Data Pipeline':'legacy scheduled data-movement service — not in the CLF-C02 in-scope list; prefer Glue or Step Functions',
+  'AWS Directory Service':'managed Microsoft Active Directory and directory-aware workloads',
+  'Directory Service':'managed Active Directory in AWS',
+  'AWS Cloud9':'browser-based IDE — out of scope for CLF-C02',
+  'Cloud9':'browser-based cloud IDE — out of scope for CLF-C02',
+  'Amazon WorkSpaces Secure Browser':'managed isolated browser sessions for internal web applications',
+  'WorkSpaces Secure Browser':'managed isolated browser for internal web apps',
+  'AWS Elastic Disaster Recovery':'continuous server replication and automated recovery in AWS (DRS)',
+  'Elastic Disaster Recovery':'continuous server replication for disaster recovery',
+  'DRS':'Elastic Disaster Recovery',
+  'Migration Evaluator':'builds a data-driven business case for migrating to AWS',
+  'AWS IoT Core':'connects and authenticates IoT devices and routes their messages to AWS services',
+  'IoT Core':'managed IoT device connectivity',
+  'Service Quotas':'view and request increases for AWS service limits',
+  'AWS Management Console':'browser-based graphical interface for managing AWS services',
+  'AWS Pricing Calculator':'estimates the cost of AWS services before you build',
+  'AWS Prescriptive Guidance':'AWS guidance, patterns and strategies for common workloads',
+  'AWS Health API':'programmatic access to AWS Health events for your account',
+  'AWS Service Health Dashboard':'public page showing the current health of AWS services by Region',
+  'AWS Health Dashboard':'personalised view of AWS events that affect your account and resources',
+  'Health Dashboard':'personalised AWS event notifications for your account',
+  'Amazon AppStream 2.0':'streams desktop applications to users in a browser without managing desktops',
+  'AppStream':'stream desktop applications to browsers',
+  'AWS Server Migration Service':'legacy agentless server migration — out of scope for CLF-C02; superseded by AWS Application Migration Service',
+  'AWS Managed Services':'AWS experts operate your environment — out of scope for CLF-C02',
+  'AWS Concierge':'Enterprise Support billing and account assistant',
+  'AWS Quick Start':'AWS-reviewed reference deployments — not a CLF-C02 in-scope service',
+  'Quick Start':'reference deployment templates — not a CLF-C02 in-scope service',
+  'AWS Partner Network':'the ecosystem of AWS consulting and technology partners',
+  'Partner Network':'AWS consulting and technology partner ecosystem',
+  'AWS Application Discovery Service':'discovers on-premises servers and dependencies to plan a migration',
+  'Application Discovery Service':'discovers on-premises servers for migration planning',
+  'Amazon Personalize':'managed recommendations — out of scope for CLF-C02',
+  'Personalize':'managed recommendation engine — out of scope for CLF-C02',
+  'Amazon SWF':'legacy workflow orchestration — out of scope for CLF-C02; prefer Step Functions',
+  'Amazon Pinpoint':'customer engagement campaigns — not in the CLF-C02 in-scope list',
+  'Pinpoint':'customer engagement campaigns — not in the CLF-C02 in-scope list',
+  'AWS Resource Groups':'groups resources by tags or CloudFormation stack — not in the CLF-C02 in-scope list',
+  'Resource Groups':'groups AWS resources — not in the CLF-C02 in-scope list',
+  'Amazon Detective':'investigates security findings with graph analysis across logs',
+  'Amazon Chime':'managed meetings and chat — not in the CLF-C02 in-scope list',
+  'Chime':'managed meetings and chat — not in the CLF-C02 in-scope list',
+  'AWS Schema Conversion Tool':'converts database schemas and code when migrating to a different engine',
+  'Schema Conversion Tool':'converts database schemas for migration',
+  'AWS CodeStar':'legacy unified project tooling — not in the CLF-C02 in-scope list',
+  'CodeStar':'unified software project tooling — legacy/not in scope',
+  'Amazon Elastic Transcoder':'legacy media transcoding — not in the CLF-C02 in-scope list',
+  'Elastic Transcoder':'legacy media transcoding — not in scope',
+  'Amazon Glacier':'the former name for the S3 Glacier archival storage classes',
+  'Glacier':'cheap archival storage in S3 Glacier',
+  'AWS VPN':'encrypted connection between your network or devices and AWS over the internet',
+  'Site-to-Site VPN':'encrypted tunnel from an on-premises network to a VPC',
+  'Client VPN':'managed VPN for individual remote users',
+  'Amazon Machine Image':'a template used to launch EC2 instances (AMI)',
+  'AMI':'Amazon Machine Image — the template for an EC2 instance',
+  'AWS Technical Account Manager':'named Enterprise Support contact who helps with planning and operations',
+  'Technical Account Manager':'named Enterprise Support contact',
+  'TAM':'Technical Account Manager',
+  'AWS Abuse':'team that investigates reported abuse of AWS resources',
+  'AWS Support Center':'where you create and manage AWS support cases',
+  'Amazon WorkSpaces':'managed virtual desktops in the cloud',
+  'WorkSpaces':'managed virtual desktops',
+  'AWS Snowball Edge':'a Snowball device with compute and storage for edge processing',
+  'Snowball Edge':'offline transfer device with on-board compute',
+  'AWS Training and Certification':'official AWS learning paths, classes and certification exams',
+  'AWS re:Post':'AWS community question-and-answer site',
+  're:Post':'AWS community Q&A',
+  'AWS Knowledge Center':'official AWS how-to articles and troubleshooting answers',
+  'AWS IQ':'marketplace for AWS-vetted experts — out of scope for CLF-C02'
 };
 for(const k in SVC_EXTRA){if(!SVC[k]) SVC[k]=SVC_EXTRA[k];}
 
@@ -3191,12 +3270,19 @@ const SVC_CATEGORIES={
  'Glue':'Analytics','Athena':'Analytics','EMR':'Analytics','SageMaker':'Machine Learning','Kendra':'Machine Learning','Rekognition':'Machine Learning','Comprehend':'Machine Learning','Lex':'Machine Learning','Polly':'Machine Learning','Transcribe':'Machine Learning','Translate':'Machine Learning','Textract':'Machine Learning','Personalize':'Machine Learning','Forecast':'Machine Learning',
  'Organizations':'Governance','Control Tower':'Governance',
  'Billing':'Billing','Cost Explorer':'Billing','Cost and Usage Reports':'Billing','Budgets':'Billing','Savings Plans':'Billing','Reserved Instances':'Billing','Dedicated Hosts':'Billing','Dedicated Instances':'Billing','Spot Instances':'Billing','On-Demand':'Billing',
- 'Support':'Support','Professional Services':'Support','AWS Marketplace':'Support','Partner Network':'Support'
+ 'Support':'Support','Professional Services':'Support','AWS Marketplace':'Support','Partner Network':'Support',
+ 'Neptune':'Database','OpenSearch':'Analytics','CloudSearch':'Analytics','Data Pipeline':'Integration','Directory Service':'Security','Cloud9':'DevOps','Health Dashboard':'Support','Service Health Dashboard':'Support','AppStream':'Compute','Server Migration Service':'Migration','Managed Services':'Support','Concierge':'Support','Quick Start':'Governance','Application Discovery Service':'Migration','Personalize':'Machine Learning','SWF':'Integration','Pinpoint':'Integration','Resource Groups':'Governance','Detective':'Security','Chime':'Support','Schema Conversion Tool':'Migration','CodeStar':'DevOps','Elastic Transcoder':'Analytics','Glacier':'Storage','VPN':'Networking','Site-to-Site VPN':'Networking','Client VPN':'Networking','Machine Image':'Compute','AMI':'Compute','Technical Account Manager':'Support','TAM':'Support','Abuse':'Support','Support Center':'Support','WorkSpaces':'Compute','Snowball Edge':'Migration','Training and Certification':'Support','re:Post':'Support','Knowledge Center':'Support','IQ':'Support',
+ 'Amazon Quick':'Analytics','Quick Suite':'Analytics','QuickSight':'Analytics','Amazon Q':'Machine Learning','Q Developer':'Machine Learning','Bedrock':'Machine Learning',
+ 'WorkSpaces Secure Browser':'Compute','Elastic Disaster Recovery':'Storage','DRS':'Storage','Migration Evaluator':'Migration','IoT Core':'Integration',
+ 'Service Quotas':'Governance','Management Console':'Governance','Pricing Calculator':'Billing','Prescriptive Guidance':'Support','Health API':'Support','Cost and Usage Report':'Billing',
+ 'OpenSearch Service':'Analytics','AppStream 2.0':'Compute','Elasticsearch Service':'Analytics','Application Migration Service':'Migration'
 };
 function svcCategory(key){
   const k=String(key||'');
   const base=k.replace(/\s*\([^)]*\)$/,'').trim();
   if(SVC_CATEGORIES[base]) return SVC_CATEGORIES[base];
+  const bare=base.replace(/^(aws|amazon)\s+/i,'').trim();
+  if(SVC_CATEGORIES[bare]) return SVC_CATEGORIES[bare];
   if(SVC_CATEGORIES[k]) return SVC_CATEGORIES[k];
   return 'AWS Service';
 }
@@ -3206,11 +3292,15 @@ function genRationale(q){
   if(q.rationale&&q.rationale.length>10) return q.rationale;
   const stemLc=q.stem.toLowerCase();
   const correctOpts=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.')));
-  for(const [pattern,answer] of EXAM_PATTERNS){if(stemLc.match(pattern)) return answer+'. The question is testing exactly this, so the key concept above is the reason this option is correct.';}
+  const correctLabels=correctOpts.map(o=>o.replace(/^[A-E]\.\s*/,'').replace(/[.\s]+$/,''));
   const correctSvcs=[];
   for(const opt of correctOpts){const text=opt.replace(/^[A-E]\.\s*/,'');for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(text.includes(key)){correctSvcs.push({name:key,desc:SVC[key]});break;}}}
-  if(correctSvcs.length>0) return `The correct answer is ${correctOpts.map(o=>o.replace(/^[A-E]\.\s*/,'')).join(', ')}. ${correctSvcs.map(s=>`${s.name} — ${s.desc}`).join('. ')}. This is the service that directly meets the requirement in the question.`;
-  return `The correct answer is ${correctOpts.map(o=>o.replace(/^[A-E]\.\s*/,'')).join(', ')}. It is the option that best matches the requirement asked in the question.`;
+  // Explain the answer that was actually chosen first. A stem pattern can
+  // describe the scenario (for example "on-premises to cloud"), so using it
+  // before the correct option can produce an explanation for the wrong service.
+  if(correctSvcs.length>0) return `The correct answer is ${correctLabels.join(', ')}. ${correctSvcs.map(s=>`${s.name} — ${s.desc}`).join('. ')}. This is the service that directly meets the requirement in the question.`;
+  for(const [pattern,answer] of EXAM_PATTERNS){if(stemLc.match(pattern)) return answer+'. The question is testing exactly this, so the key concept above is the reason this option is correct.';}
+  return `The correct answer is ${correctLabels.join(', ')}. It is the option that best matches the requirement asked in the question.`;
 }
 function svcNameOfOptText(text){
   const t=String(text||'');
@@ -5325,12 +5415,11 @@ function renderFlashcardItem(q,idx,total){
         <div class="fc3-domain">${q.domain}</div>
         <div class="fc3-question">${q.stem}</div>
         <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-bottom:.8rem">
-          ${q.options.map(o=>`<div style="font-size:.72rem;color:var(--muted);background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:.2rem .55rem">${o}</div>`).join('')}
+          ${q.options.map(o=>`<div class="fc3-option-chip">${o}</div>`).join('')}
         </div>
         <div class="fc3-hint">👆 Tap to reveal answer</div>
       </div>
       <div class="fc3-face fc3-back">
-        <div class="fc3-answer-label">✅ Correct Answer</div>
         <div class="fc3-answer">${correctOpts.join(' · ')}</div>
         ${rationale?`<div class="fc3-rationale">${rationale}</div>`:''}
         ${(()=>{const kw=keywordCluesFor(q);return (kw.clues.length||kw.triggers.length)?`<div class="fc3-rationale">🔑 Clue words: <b>${(kw.clues.length?kw.clues:kw.svcKeys).join(' · ')}</b> → ${kw.svcKeys.join(', ')}${kw.triggers.length?`<br>🔎 Look for ${kw.svcKeys.join(', ')} when you see: ${kw.triggers.join(' · ')}`:''}</div>`:''})()}
@@ -5355,6 +5444,7 @@ function flipCard3d(){
 /* ─── Storyline memory hooks keyed by tag/keyword in the question ─── */
 function getFlashcardStory(q){
   const text=(q.stem+' '+(q.tags||[]).join(' ')+' '+q.domain).toLowerCase();
+  const correctText=(q.options||[]).filter(o=>(q.correct||[]).some(c=>o.startsWith(c+'.'))).join(' ').toLowerCase();
   const stories=[
     // Security
     {keys:['cloudtrail'],s:'🕵️ The CEO asks "WHO deleted our S3 bucket last night?" — CloudTrail is the security camera. It records every API call with a timestamp and name. If the exam says "audit", "who did", "API history" → CloudTrail.'},
@@ -5407,8 +5497,14 @@ function getFlashcardStory(q){
     {keys:['high availability'],s:'🏗️ High Availability means your app keeps working even if one data center has a fire. Spread across multiple AZs (Availability Zones) so if one goes dark, another takes over seamlessly.'},
     {keys:['fault toleran'],s:'🔁 Fault Tolerance means zero impact when something fails — not just surviving, but not even noticing. Requires redundant components that take over instantly. More expensive than HA but no downtime at all.'},
     {keys:['elasticity'],s:'🎈 Elasticity is AWS\'s superpower: scale UP automatically when demand spikes (Black Friday), scale DOWN when quiet (Tuesday 3am). You pay only for what you need, right when you need it.'},
+    {keys:['aws regions','region'],s:'🗺️ A Region is a physical neighbourhood of AWS data centres in one part of the world. Choose the Region closest to your users for speed, and the one that satisfies data-residency laws. "Deployment area / geography / closest to users" → Region.'},
     {keys:['shared responsibility'],s:'🤝 Think of AWS as a landlord. AWS owns the building (physical hardware, hypervisor, global network). YOU own what\'s inside your apartment (OS, apps, data, IAM config). "Who is responsible for X?" — if it\'s the building → AWS; if it\'s the apartment → You.'},
   ];
+  // The answer face must explain the option that is actually correct, not a
+  // service that merely appears in the scenario. Match the answer first.
+  for(const entry of stories){
+    if(entry.keys.some(k=>correctText.includes(k))) return entry.s;
+  }
   for(const entry of stories){
     if(entry.keys.some(k=>text.includes(k))) return entry.s;
   }
@@ -6748,7 +6844,6 @@ function renderWeekCard(deck,idx){
       </div>
       <div class="fc3-face fc3-back" style="border-color:${deck.color}25;overflow-y:auto">
         <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:radial-gradient(ellipse at 50% 100%,${deck.color}12,transparent);border-radius:0 0 22px 22px;pointer-events:none"></div>
-        <div class="fc3-answer-label" style="color:${deck.color}">✅ Answer</div>
         <div style="font-size:.88rem;font-weight:700;line-height:1.75;color:var(--text);margin-bottom:.7rem;max-width:92%;white-space:pre-line">${card.a}</div>
         ${card.tip?`<div style="padding:.5rem .8rem;background:rgba(255,153,0,0.08);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-size:.76rem;line-height:1.6;width:100%;text-align:left;flex-shrink:0;margin-bottom:.5rem">
           <span style="font-size:.56rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:900;display:block;margin-bottom:.2rem">⚡ Exam Tip</span>
@@ -7978,7 +8073,7 @@ window.addEventListener('hashchange',()=>{ let t=(location.hash||'').replace('#'
 window.addEventListener('beforeunload',()=>{ saveAll(); saveScroll(); });
 window.addEventListener('pagehide',()=>{ saveAll(); saveScroll(); });
 </script>
-<script src="premium.js"></script>
+<script src="premium.js?v=2"></script>
 <script src="audio-learn.js"></script>
 <script src="podcast-timing.js?v=2"></script>
 <script src="podcast-data-local.js"></script>

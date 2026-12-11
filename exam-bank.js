@@ -27,7 +27,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0002",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Which option is a physical location of the AWS global infrastructure?",
   "options": [
@@ -119,7 +119,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0008",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "An e-learning platform needs to run an application for two months each year. The application will be deployed on Amazon EC2 instances. Any application downtime during those two months must be avoided. Which EC2 purchasing option will meet these requirements most cost-effectively?",
   "options": [
@@ -142,7 +142,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0009",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A global company wants to migrate its third-party applications to the AWS Cloud. The company wants help from a global team of experts to complete the migration faster and more reliably in accordance with AWS internal best practices. Which AWS service or resource will meet these requirements?",
   "options": [
@@ -165,7 +165,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0010",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Which AWS service or tool helps users visualize, understand, and manage spending and usage over time?",
   "options": [
@@ -372,7 +372,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0019",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Which AWS service or resource provides answers to the most frequently asked security-related questions that AWS receives from its users?",
   "options": [
@@ -579,7 +579,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0029",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Which AWS service can be used at no additional cost?",
   "options": [
@@ -648,7 +648,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0032",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company is exploring the use of the AWS Cloud and needs to create a cost estimate for a project before the infrastructure is provisioned. Which AWS service or feature can be used to estimate costs before deployment?",
   "options": [
@@ -809,7 +809,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0039",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company has a test AWS environment. A company is planning on testing an application within AWS. The application testing can be interrupted and does not need to run continuously. Which Amazon EC2 purchasing option will meet these requirements most cost-effectively?",
   "options": [
@@ -1246,7 +1246,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0058",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company plans to migrate to AWS and wants to create cost estimates for its AWS use cases. Which AWS service or tool can the company use to meet these requirements?",
   "options": [
@@ -1844,7 +1844,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0085",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company needs to continuously run an experimental workload on an Amazon EC2 instance and stop the instance after 12 hours. Which instance purchasing option will meet this requirement most cost effectively?",
   "options": [
@@ -2348,7 +2348,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0108",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "180 A company wants to migrate a critical application to AWS. The application has a short run time. The application is invoked by changes in data or by shifts in system state. The company needs a compute solution that maximizes operational efficiency and minimizes the cost of running the application. Which AWS solution should the company use to meet these requirements?",
   "options": [
@@ -2417,7 +2417,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0111",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company is launching an e-commerce application that must always be available. The application will run on Amazon EC2 instances continuously for the next 12 months. What is the most cost-effective instance purchasing option that meets these requirements?",
   "options": [
@@ -2473,16 +2473,20 @@ window.EXAM_BANK_QUESTIONS = [
    "D. AWS Managed Services."
   ],
   "correct": [
-   "D"
+   "B"
   ],
-  "rationale": "",
-  "wrongRationale": {},
+  "rationale": "AWS Consulting Partners are members of the AWS Partner Network. They provide the migration expertise and hands-on implementation help that the company lacks.",
+  "wrongRationale": {
+   "A": "Trusted Advisor gives best-practice recommendations but does not perform migrations.",
+   "C": "AWS Artifact provides compliance reports and agreements, not migration services.",
+   "D": "AWS Managed Services is out of scope for CLF-C02 and focuses on ongoing operations, not providing migration expertise."
+  },
   "tags": [
-   "2.4",
-   "Managed Services."
+   "4.3",
+   "Partner Network"
   ],
-  "verified": false,
-  "source": "supplied-practice-transcript-2026-12"
+  "verified": true,
+  "source": "corrected-coverage-2026-12"
  },
  {
   "id": "sup-0117",
@@ -2490,22 +2494,27 @@ window.EXAM_BANK_QUESTIONS = [
   "type": "single",
   "stem": "A company needs to simultaneously process hundreds of requests from different users. Which combination of AWS services should the company use to build an operationally efficient solution?",
   "options": [
-   "A. Amazon Simple Queue Service, Amazon SQS, and AWS Lambda.",
+   "A. Amazon Simple Queue Service (Amazon SQS) and AWS Lambda.",
    "B. AWS Data Pipeline and Amazon EC2.",
    "C. Amazon Kinesis and Amazon Athena.",
    "D. AWS Amplify and AWS AppSync."
   ],
   "correct": [
-   "B"
+   "A"
   ],
-  "rationale": "",
-  "wrongRationale": {},
+  "rationale": "Amazon SQS buffers each request in a queue, and AWS Lambda processes the queued messages and scales automatically with demand. This decouples request intake from processing and avoids managing servers.",
+  "wrongRationale": {
+   "B": "Data Pipeline is a legacy data-movement service and EC2 would require you to manage scaling yourself.",
+   "C": "Kinesis and Athena are for streaming analytics and SQL queries, not request processing.",
+   "D": "Amplify and AppSync are for building web and mobile apps and GraphQL APIs, not queue-based processing."
+  },
   "tags": [
    "3.8",
-   "Data Pipeline and"
+   "SQS",
+   "Lambda"
   ],
-  "verified": false,
-  "source": "supplied-practice-transcript-2026-12"
+  "verified": true,
+  "source": "corrected-coverage-2026-12"
  },
  {
   "id": "sup-0119",
@@ -2624,7 +2633,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0124",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "a company needs to graphically visualize AWS billing and usage over time. The company also needs information about its AWS monthly costs. Which AWS billing and cost management tool provides this data in a graphical format?",
   "options": [
@@ -2647,7 +2656,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0125",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company wants to run production workloads on AWS. The company needs concierge service, a designated AWS technical account manager, TAM, and technical support that is available 24 hours a day, 7 days a week. Which AWS support plan will meet these requirements?",
   "options": [
@@ -2808,7 +2817,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0132",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company that has multiple business units wants to centrally manage and govern its AWS cloud environments. The company wants to automate the creation of AWS accounts, apply service control policies SCPs, and simplify billing processes. Which AWS service or tool should the company use to meet these requirements?",
   "options": [
@@ -2923,7 +2932,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0139",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company has several departments. Each department has its own AWS accounts for its applications. The company wants all AWS costs on a single invoice to simplify payment, but the company wants to know the costs that each department is incurring. Which AWS tool or feature will provide this functionality?",
   "options": [
@@ -3131,7 +3140,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0151",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Which AWS service or tool helps to centrally manage billing and allow controlled access to resources across AWS accounts?",
   "options": [
@@ -3453,7 +3462,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0169",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Which AWS service or tool can a company use to visualize, understand, and manage AWS spending and usage over time?",
   "options": [
@@ -3659,7 +3668,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0180",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company needs an Amazon EC2 instance for a right-sized database server that must run constantly for 1 year. Which EC2 instance purchasing option will meet these requirements most cost-effectively?",
   "options": [
@@ -3705,7 +3714,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0182",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company wants to create templates that the company can reuse to deploy multiple AWS resources. Which AWS service or feature can the company use to meet this requirement?",
   "options": [
@@ -3776,7 +3785,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0185",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company needs to engage third-party consultants to help maintain and support its AWS environment and the company's business needs. Which AWS service or resource will meet these requirements?",
   "options": [
@@ -3799,7 +3808,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0186",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company wants to create Amazon Quicksite dashboards every week by using its billing data. Which AWS feature or tool can the company use to meet these requirements?",
   "options": [
@@ -4009,7 +4018,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0196",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A user has a stateful workload that will run on Amazon EC2 for the next three years without interruption. What is the most cost-effective pricing model for this workload?",
   "options": [
@@ -4078,7 +4087,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0199",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "At what support level do users receive access to a support concierge?",
   "options": [
@@ -4101,7 +4110,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0200",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Where can the company purchase the security solution?",
   "options": [
@@ -4170,7 +4179,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0203",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Which Amazon EC2 pricing model provides the most cost savings for an always-up, right-sized database server running for a project that will last 1 year?",
   "options": [
@@ -4216,7 +4225,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0205",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company wants to run a simulation for 3 years without interruptions. Which Amazon EC2 instance purchasing option will meet these requirements most cost-effectively?",
   "options": [
@@ -4239,7 +4248,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0206",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "Which AWS service or resource can provide discounts on some AWS service costs in exchange for a spending commitment?",
   "options": [
@@ -4309,7 +4318,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0209",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company will run a steady-state production workload on Amazon EC2 for the next three years with no plan to change the instance type. Which EC2 pricing option is the most cost-effective for the company's workload?",
   "options": [
@@ -4494,7 +4503,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0217",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company needs to consolidate the billing for multiple AWS accounts. The company needs to use one account to pay on behalf of all the other accounts. Which AWS service or tool should the company use to meet this requirement?",
   "options": [
@@ -5142,7 +5151,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0245",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company needs to run a two-week batch workload on Amazon EC2 that cannot be interrupted and does not want any upfront payment or long-term commitment. What is the most cost-effective billing model for this use case?",
   "options": [
@@ -5188,7 +5197,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0247",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company runs a fault-tolerant batch workload that can be interrupted and resumed at any time, and wants the lowest possible compute cost without a long-term commitment. What is the most cost-effective Amazon EC2 pricing model that will meet these requirements?",
   "options": [
@@ -5211,7 +5220,7 @@ window.EXAM_BANK_QUESTIONS = [
  },
  {
   "id": "sup-0248",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company deploys its application on Amazon EC2 instances. The application occasionally experiences sudden increases in demand. The company wants to ensure that its application can respond to changes in demand at the lowest possible cost. Which AWS service or concept will meet these requirements?",
   "options": [
@@ -5375,28 +5384,33 @@ window.EXAM_BANK_QUESTIONS = [
   "id": "sup-0255",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "A company needs to convert video files and audio files to a format that will play on smartphones. Which AWS service will meet this requirement?",
+  "stem": "A company needs to turn written articles into natural-sounding audio for customers. Which AWS service should it use?",
   "options": [
-   "A. Amazon comprehend",
-   "B. Amazon recognition",
-   "C. Amazon Elastic Transcoder",
-   "D. Amazon Poly"
+   "A. Amazon Comprehend.",
+   "B. Amazon Rekognition.",
+   "C. Amazon Polly.",
+   "D. Amazon Transcribe."
   ],
   "correct": [
    "C"
   ],
-  "rationale": "",
-  "wrongRationale": {},
+  "rationale": "Amazon Polly converts text into lifelike speech in multiple voices and languages.",
+  "wrongRationale": {
+   "A": "Comprehend performs natural-language processing such as sentiment analysis.",
+   "B": "Rekognition analyzes images and video.",
+   "D": "Transcribe converts speech to text, the opposite direction."
+  },
   "tags": [
    "3.7",
-   "Elastic Transcoder"
+   "Polly",
+   "Machine Learning"
   ],
-  "verified": false,
+  "verified": true,
   "source": "supplied-practice-transcript-2026-12"
  },
  {
   "id": "sup-0256",
-  "domain": "Billing, Pricing, and Support",
+  "domain": "Billing, Pricing and Support",
   "type": "single",
   "stem": "A company uses Amazon RDS for a product database. The company wants to ensure the database is highly available. Which feature of Amazon RDS will meet this requirement?",
   "options": [
@@ -5439,5 +5453,1426 @@ window.EXAM_BANK_QUESTIONS = [
   ],
   "verified": false,
   "source": "supplied-practice-transcript-2026-12"
+ },
+ {
+  "id": "cov-0001",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company collects application logs and needs managed full-text search with dashboards, without operating its own search cluster. Which AWS service should it use?",
+  "options": [
+   "A. Amazon CloudSearch",
+   "B. Amazon OpenSearch Service",
+   "C. Amazon Athena",
+   "D. AWS Glue"
+  ],
+  "correct": [
+   "B"
+  ],
+  "rationale": "Amazon OpenSearch Service is the managed search and log-analytics engine, and the successor to Amazon Elasticsearch Service. It provides full-text search, dashboards and log analysis without you running the cluster.",
+  "wrongRationale": {
+   "A": "CloudSearch is a legacy search service and is not the recommended choice for new workloads.",
+   "C": "Athena runs SQL over data in S3; it is not a full-text search and dashboard engine.",
+   "D": "Glue prepares and catalogs data for analytics; it does not provide search or log dashboards."
+  },
+  "tags": [
+   "3.7",
+   "OpenSearch",
+   "full-text search",
+   "log analytics"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0002",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A data team needs to process several terabytes of clickstream logs with Apache Spark and Hadoop on managed clusters, and wants to scale the cluster for batch jobs. Which AWS service should it use?",
+  "options": [
+   "A. Amazon EMR",
+   "B. Amazon Athena",
+   "C. AWS Glue",
+   "D. Amazon Quick"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon EMR runs managed Hadoop, Spark and other big-data frameworks on scalable clusters. It fits batch processing of large datasets without building the cluster infrastructure yourself.",
+  "wrongRationale": {
+   "B": "Athena is serverless SQL over S3; it does not provide managed Spark or Hadoop clusters.",
+   "C": "Glue is a serverless ETL and data-catalog service; it does not give you a general-purpose Spark or Hadoop cluster to manage.",
+   "D": "Amazon Quick is a business-intelligence dashboard service, not a big-data processing cluster."
+  },
+  "tags": [
+   "3.7",
+   "EMR",
+   "Spark",
+   "Hadoop"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0003",
+  "domain": "Security and Compliance",
+  "type": "single",
+  "stem": "A company is migrating a Windows workload that depends on Microsoft Active Directory and wants AWS to manage the domain controllers. Which service should it use?",
+  "options": [
+   "A. AWS IAM Identity Center",
+   "B. Amazon Cognito",
+   "C. AWS Directory Service",
+   "D. AWS Organizations"
+  ],
+  "correct": [
+   "C"
+  ],
+  "rationale": "AWS Directory Service provides managed Microsoft Active Directory, including domain controllers, for directory-aware Windows workloads. Use it when the workload needs real AD features such as Group Policy.",
+  "wrongRationale": {
+   "A": "IAM Identity Center provides workforce single sign-on across AWS accounts; it is not a managed Active Directory domain.",
+   "B": "Cognito manages customer-facing application identities, not Windows domain controllers.",
+   "D": "Organizations manages multiple AWS accounts and billing; it does not provide Active Directory."
+  },
+  "tags": [
+   "2.3",
+   "Directory Service",
+   "Active Directory",
+   "Windows"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0004",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A development team needs a managed service that compiles source code, runs unit tests and produces deployable artefacts as part of a CI/CD pipeline. Which AWS service should it use?",
+  "options": [
+   "A. AWS CodeBuild",
+   "B. AWS CodePipeline",
+   "C. AWS CloudFormation",
+   "D. AWS X-Ray"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS CodeBuild is the managed build service. It compiles source code, runs tests and produces deployable artefacts, and CodePipeline can call it as a stage in a release.",
+  "wrongRationale": {
+   "B": "CodePipeline orchestrates the stages of a release but does not compile or test code itself.",
+   "C": "CloudFormation provisions infrastructure as code; it does not build application artefacts.",
+   "D": "X-Ray traces requests through an application for performance analysis; it does not compile code."
+  },
+  "tags": [
+   "3.8",
+   "CodeBuild",
+   "CI/CD",
+   "build"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0005",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A software vendor wants to stream a Windows desktop application to customers through a browser, without giving them a full virtual desktop. Which service should it use?",
+  "options": [
+   "A. Amazon WorkSpaces",
+   "B. Amazon AppStream 2.0",
+   "C. Amazon EC2 Auto Scaling",
+   "D. AWS Elastic Beanstalk"
+  ],
+  "correct": [
+   "B"
+  ],
+  "rationale": "Amazon AppStream 2.0 streams individual desktop applications to a browser. It fits when users need one application, not a complete virtual desktop.",
+  "wrongRationale": {
+   "A": "WorkSpaces provides a full managed virtual desktop, which is more than the application-streaming requirement.",
+   "C": "Auto Scaling adjusts EC2 capacity; it does not stream applications to browsers.",
+   "D": "Elastic Beanstalk deploys and scales web applications; it is not an application-streaming service."
+  },
+  "tags": [
+   "3.3",
+   "AppStream 2.0",
+   "application streaming"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0006",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants to rehost hundreds of on-premises servers on AWS with minimal downtime. It needs continuous replication and the ability to launch test or cutover instances. Which AWS service should it use?",
+  "options": [
+   "A. AWS Application Migration Service",
+   "B. AWS Database Migration Service",
+   "C. AWS DataSync",
+   "D. AWS Migration Hub"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Application Migration Service (MGN) continuously replicates source servers into AWS and launches them for test or cutover. This is the lift-and-shift (rehost) pattern.",
+  "wrongRationale": {
+   "B": "DMS migrates databases, not entire server operating systems and applications.",
+   "C": "DataSync moves files and object data between storage systems; it does not replicate servers for cutover.",
+   "D": "Migration Hub tracks migration progress across tools but does not perform the replication."
+  },
+  "tags": [
+   "1.3",
+   "Application Migration Service",
+   "rehost",
+   "migration"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0007",
+  "domain": "Billing, Pricing and Support",
+  "type": "single",
+  "stem": "A customer on AWS Enterprise Support needs help with billing and account questions. Which support feature is designed for this?",
+  "options": [
+   "A. AWS Concierge",
+   "B. AWS Trusted Advisor",
+   "C. AWS Abuse team",
+   "D. AWS Technical Account Manager"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Concierge is the Enterprise Support feature for billing and account assistance. It helps with invoices, account structure and billing questions.",
+  "wrongRationale": {
+   "B": "Trusted Advisor checks best practices for cost, security and performance; it does not handle billing inquiries.",
+   "C": "The Abuse team investigates malicious or unauthorized use of AWS resources.",
+   "D": "A Technical Account Manager provides technical guidance and advocacy, not the dedicated billing-and-account concierge function."
+  },
+  "tags": [
+   "4.3",
+   "Concierge",
+   "Enterprise Support",
+   "billing support"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0008",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "An administrator needs to check the maximum number of EC2 instances allowed in an AWS account and request an increase before a launch. Which AWS feature should the administrator use?",
+  "options": [
+   "A. Service Quotas",
+   "B. AWS Trusted Advisor",
+   "C. AWS Config",
+   "D. AWS Budgets"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Service Quotas shows the quotas that apply to AWS services and provides a workflow to request an increase. It is the central place to view and manage service limits.",
+  "wrongRationale": {
+   "B": "Trusted Advisor can flag service-limit usage, but it is not the interface for viewing quotas and requesting increases.",
+   "C": "AWS Config records resource configuration and evaluates compliance rules.",
+   "D": "AWS Budgets tracks cost and usage against thresholds; it does not manage service quotas."
+  },
+  "tags": [
+   "3.1",
+   "Service Quotas",
+   "limits",
+   "governance"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0009",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants a generative-AI assistant that can answer questions about its internal documents and help developers write code, without building or training a foundation model. Which AWS offering should it use?",
+  "options": [
+   "A. Amazon Q",
+   "B. Amazon Polly",
+   "C. Amazon Rekognition",
+   "D. Amazon Comprehend"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Q is the generative-AI assistant for business and developer use cases. It can answer questions over connected enterprise data and help with coding tasks.",
+  "wrongRationale": {
+   "B": "Polly converts text into speech; it is not a generative-AI assistant.",
+   "C": "Rekognition analyzes images and video; it does not answer questions or write code.",
+   "D": "Comprehend performs natural-language processing tasks such as sentiment and entity detection, not general assistant conversations."
+  },
+  "tags": [
+   "3.7",
+   "Amazon Q",
+   "generative AI",
+   "assistant"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0010",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "An application must route events from many AWS services and SaaS applications to different targets based on rules, without writing custom polling code. Which AWS service should it use?",
+  "options": [
+   "A. Amazon EventBridge",
+   "B. Amazon SQS",
+   "C. Amazon SNS",
+   "D. AWS Step Functions"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "EventBridge is a serverless event bus. It matches events from AWS services, SaaS applications and custom sources to rules and routes them to targets.",
+  "wrongRationale": {
+   "B": "SQS is a message queue that buffers messages for consumers; it does not provide rule-based routing from many event sources.",
+   "C": "SNS publishes messages to subscribers, but it does not provide the same event-bus rules and SaaS integrations.",
+   "D": "Step Functions coordinates multi-step workflows; it is not the event-routing layer described."
+  },
+  "tags": [
+   "3.8",
+   "EventBridge",
+   "event bus",
+   "event-driven"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0011",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company needs to send transactional emails such as password resets and order confirmations from its application through a managed email service. Which AWS service should it use?",
+  "options": [
+   "A. Amazon SES",
+   "B. Amazon SNS",
+   "C. Amazon Connect",
+   "D. Amazon Chime"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Simple Email Service (SES) is the managed email-sending service for transactional and marketing email. It handles sending and deliverability.",
+  "wrongRationale": {
+   "B": "SNS is a publish/subscribe notification service; it is not the dedicated email-sending service for application email.",
+   "C": "Connect is a cloud contact centre for voice and chat support.",
+   "D": "Chime is a collaboration service for meetings and chat and is not in the CLF-C02 in-scope list."
+  },
+  "tags": [
+   "3.8",
+   "SES",
+   "email",
+   "transactional"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0012",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company brings its own Microsoft and Oracle licences to AWS and needs to track licence usage and enforce limits across its accounts. Which AWS service should it use?",
+  "options": [
+   "A. AWS License Manager",
+   "B. AWS Artifact",
+   "C. AWS Config",
+   "D. AWS Service Catalog"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS License Manager helps you track, manage and enforce software licence usage, including bring-your-own-licence (BYOL) rules, across AWS accounts and Regions.",
+  "wrongRationale": {
+   "B": "Artifact provides compliance reports and agreements, not licence usage tracking.",
+   "C": "Config records resource configuration and compliance; it does not manage software licence entitlements.",
+   "D": "Service Catalog provides approved products for provisioning; it does not track licences."
+  },
+  "tags": [
+   "3.1",
+   "License Manager",
+   "BYOL",
+   "licensing"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0013",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants employees to access internal web applications from managed, isolated browsers without exposing the corporate network or installing software on personal devices. Which AWS service should it use?",
+  "options": [
+   "A. Amazon WorkSpaces Secure Browser",
+   "B. Amazon AppStream 2.0",
+   "C. Amazon WorkSpaces",
+   "D. AWS Client VPN"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon WorkSpaces Secure Browser provides managed, isolated browser sessions for accessing internal web applications. It keeps browsing separate from the user device and the corporate network.",
+  "wrongRationale": {
+   "B": "AppStream 2.0 streams desktop applications, not a managed browser session for web apps.",
+   "C": "WorkSpaces provides full virtual desktops, which is more than the browser-only requirement.",
+   "D": "Client VPN gives network connectivity but does not provide an isolated managed browser."
+  },
+  "tags": [
+   "3.3",
+   "WorkSpaces Secure Browser",
+   "end user computing",
+   "browser"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0014",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company is moving an Oracle database to Amazon Aurora PostgreSQL and must convert schemas and stored procedures before moving the data. Which tool should it use?",
+  "options": [
+   "A. AWS Schema Conversion Tool",
+   "B. AWS Database Migration Service",
+   "C. AWS DataSync",
+   "D. AWS Application Migration Service"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Schema Conversion Tool converts database schemas and procedural code when the source and target engines differ, such as Oracle to Aurora PostgreSQL.",
+  "wrongRationale": {
+   "B": "DMS moves and replicates the data with minimal downtime, but schema conversion is the job of SCT.",
+   "C": "DataSync transfers files and object data, not database schemas.",
+   "D": "Application Migration Service migrates servers, not database schemas."
+  },
+  "tags": [
+   "3.4",
+   "Schema Conversion Tool",
+   "heterogeneous migration",
+   "Oracle",
+   "Aurora"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0015",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A team wants an AWS-native container orchestration service that can schedule Docker containers on EC2 instances it manages, without adopting Kubernetes. Which service should it use?",
+  "options": [
+   "A. Amazon ECS",
+   "B. AWS Fargate",
+   "C. AWS Lambda",
+   "D. Amazon EKS"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon ECS is the AWS-native container orchestrator. With the EC2 launch type, ECS schedules containers on instances that you manage.",
+  "wrongRationale": {
+   "B": "Fargate removes the need to manage the underlying instances, so it does not fit the requirement to manage EC2 capacity.",
+   "C": "Lambda runs event-driven functions, not long-running container workloads.",
+   "D": "EKS is managed Kubernetes, not the AWS-native non-Kubernetes orchestrator described."
+  },
+  "tags": [
+   "3.3",
+   "ECS",
+   "containers",
+   "Docker"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0016",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company must retain compliance archives for seven years and expects almost no retrievals. It wants the lowest-cost S3 option for this data. Which storage class should it choose?",
+  "options": [
+   "A. S3 Standard",
+   "B. S3 Glacier Deep Archive",
+   "C. S3 One Zone-IA",
+   "D. S3 Intelligent-Tiering"
+  ],
+  "correct": [
+   "B"
+  ],
+  "rationale": "S3 Glacier Deep Archive is designed for long-term archives that are rarely accessed. It has the lowest storage cost of the S3 classes, with retrieval times measured in hours.",
+  "wrongRationale": {
+   "A": "S3 Standard is for frequently accessed data and is far more expensive for long-term archives.",
+   "C": "One Zone-IA is for infrequent access with rapid retrieval, and it stores data in only one Availability Zone.",
+   "D": "Intelligent-Tiering adds monitoring overhead and is not the cheapest choice for data that is known to be archived."
+  },
+  "tags": [
+   "3.6",
+   "S3 Glacier Deep Archive",
+   "archive storage",
+   "compliance"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0017",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company needs an encrypted connection between its on-premises network and AWS over the public internet. Which service should it use?",
+  "options": [
+   "A. AWS VPN",
+   "B. AWS Direct Connect",
+   "C. AWS PrivateLink",
+   "D. AWS Transit Gateway"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS VPN creates encrypted tunnels over the public internet between your network or devices and AWS. Site-to-Site VPN connects networks; Client VPN connects individual users.",
+  "wrongRationale": {
+   "B": "Direct Connect is a dedicated private physical connection; it does not use the public internet.",
+   "C": "PrivateLink provides private access to a service endpoint inside the AWS network.",
+   "D": "Transit Gateway is a hub that connects networks and VPCs; encryption is provided by VPN attachments, not by the hub itself."
+  },
+  "tags": [
+   "3.5",
+   "AWS VPN",
+   "encrypted tunnel",
+   "hybrid networking"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0018",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "Which AWS VPN option connects an entire on-premises network to a VPC through an encrypted tunnel?",
+  "options": [
+   "A. AWS Site-to-Site VPN",
+   "B. AWS Client VPN",
+   "C. AWS Direct Connect",
+   "D. Amazon Route 53"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Site-to-Site VPN connects a customer gateway on the on-premises network to a virtual private gateway or Transit Gateway in AWS, forming an encrypted network-to-network tunnel.",
+  "wrongRationale": {
+   "B": "Client VPN connects individual remote devices, not an entire site network.",
+   "C": "Direct Connect is a dedicated private circuit, not a VPN tunnel over the internet.",
+   "D": "Route 53 is DNS; it does not provide connectivity."
+  },
+  "tags": [
+   "3.5",
+   "Site-to-Site VPN",
+   "network-to-network",
+   "IPsec"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0019",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants remote employees to connect securely to AWS and on-premises networks from their laptops using a managed VPN. Which option fits?",
+  "options": [
+   "A. AWS Client VPN",
+   "B. AWS Site-to-Site VPN",
+   "C. AWS Direct Connect",
+   "D. AWS PrivateLink"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Client VPN is the managed remote-access VPN for individual users. Each laptop runs a VPN client and connects to the Client VPN endpoint.",
+  "wrongRationale": {
+   "B": "Site-to-Site VPN connects networks, not individual employee laptops.",
+   "C": "Direct Connect is a dedicated physical link between sites, not a remote-user VPN service.",
+   "D": "PrivateLink exposes a private service endpoint; it is not a remote-access VPN."
+  },
+  "tags": [
+   "3.5",
+   "Client VPN",
+   "remote access",
+   "laptops"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0020",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "Which artefact is a template that contains the operating system, application server and applications used to launch an EC2 instance?",
+  "options": [
+   "A. Amazon Machine Image",
+   "B. Amazon EBS snapshot",
+   "C. AWS CloudFormation template",
+   "D. Amazon Instance Store"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "An Amazon Machine Image (AMI) is the template used to launch an EC2 instance. It includes the operating system, configuration and often the application stack.",
+  "wrongRationale": {
+   "B": "An EBS snapshot captures the data on an EBS volume, not the launch template for an instance.",
+   "C": "A CloudFormation template defines infrastructure resources as code; it does not contain the operating system image.",
+   "D": "Instance Store is temporary block storage attached to an instance, not a launch template."
+  },
+  "tags": [
+   "3.3",
+   "AMI",
+   "Amazon Machine Image",
+   "EC2"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0021",
+  "domain": "Billing, Pricing and Support",
+  "type": "single",
+  "stem": "Which Enterprise Support role provides a named technical point of contact who advocates for the customer and helps with planning and operations?",
+  "options": [
+   "A. Technical Account Manager",
+   "B. AWS Concierge",
+   "C. AWS Abuse team",
+   "D. AWS Solutions Architect"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "The Technical Account Manager (TAM) is the named Enterprise Support contact who provides technical guidance, advocacy and operational planning.",
+  "wrongRationale": {
+   "B": "Concierge handles billing and account inquiries, not technical planning and advocacy.",
+   "C": "The Abuse team investigates malicious or unauthorized resource use.",
+   "D": "A Solutions Architect is an AWS technical role, but the named support entitlement is the TAM."
+  },
+  "tags": [
+   "4.3",
+   "Technical Account Manager",
+   "TAM",
+   "Enterprise Support"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0022",
+  "domain": "Billing, Pricing and Support",
+  "type": "single",
+  "stem": "A company discovers that its AWS credentials are being used to launch unauthorized resources. Which AWS team should it contact?",
+  "options": [
+   "A. AWS Abuse team",
+   "B. AWS Concierge",
+   "C. AWS Technical Account Manager",
+   "D. AWS Support Center billing"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "The AWS Abuse team investigates reports of malicious, fraudulent or unauthorized use of AWS resources, including compromised credentials being used to launch resources.",
+  "wrongRationale": {
+   "B": "Concierge helps with billing and account questions, not abuse investigations.",
+   "C": "A TAM provides technical guidance; abuse reports go to the Abuse team.",
+   "D": "Billing support handles invoices and charges, not security abuse reports."
+  },
+  "tags": [
+   "4.3",
+   "Abuse",
+   "compromised credentials",
+   "security incident"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0023",
+  "domain": "Billing, Pricing and Support",
+  "type": "single",
+  "stem": "Where does an AWS customer create, view and respond to support cases?",
+  "options": [
+   "A. AWS Support Center",
+   "B. AWS Service Health Dashboard",
+   "C. AWS Trusted Advisor",
+   "D. AWS re:Post"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Support Center is the console area where you open, track and reply to support cases. It is the case-management interface for AWS Support.",
+  "wrongRationale": {
+   "B": "The Service Health Dashboard shows public service status, not your support cases.",
+   "C": "Trusted Advisor provides best-practice recommendations.",
+   "D": "re:Post is a community Q&A site, not the official case system."
+  },
+  "tags": [
+   "4.3",
+   "Support Center",
+   "support cases"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0024",
+  "domain": "Billing, Pricing and Support",
+  "type": "single",
+  "stem": "A learner wants official AWS-authored courses, learning paths and certification exams. Which AWS resource should they use?",
+  "options": [
+   "A. AWS Training and Certification",
+   "B. AWS re:Post",
+   "C. AWS Knowledge Center",
+   "D. AWS Partner Network"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Training and Certification provides AWS-authored digital courses, learning paths, classroom training and certification exams.",
+  "wrongRationale": {
+   "B": "re:Post is a community question-and-answer site.",
+   "C": "Knowledge Center contains how-to articles and troubleshooting answers, not structured certification courses.",
+   "D": "The Partner Network is the partner ecosystem, not the official training catalogue."
+  },
+  "tags": [
+   "4.3",
+   "Training and Certification",
+   "learning",
+   "certification"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0025",
+  "domain": "Billing, Pricing and Support",
+  "type": "single",
+  "stem": "Which AWS resource is a community-driven question-and-answer site where customers and partners help each other?",
+  "options": [
+   "A. AWS re:Post",
+   "B. AWS Knowledge Center",
+   "C. AWS Support Center",
+   "D. AWS Service Health Dashboard"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS re:Post is the community Q&A site. Customers, partners and AWS employees answer questions and share knowledge.",
+  "wrongRationale": {
+   "B": "Knowledge Center is a library of official AWS articles, not a community Q&A site.",
+   "C": "Support Center is for official support cases.",
+   "D": "The Service Health Dashboard reports service status."
+  },
+  "tags": [
+   "4.3",
+   "re:Post",
+   "community",
+   "Q&A"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0026",
+  "domain": "Billing, Pricing and Support",
+  "type": "single",
+  "stem": "Which AWS resource provides official how-to articles and troubleshooting answers written by AWS?",
+  "options": [
+   "A. AWS Knowledge Center",
+   "B. AWS re:Post",
+   "C. AWS Support Center",
+   "D. AWS Trusted Advisor"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Knowledge Center contains official how-to articles, troubleshooting guidance and answers maintained by AWS.",
+  "wrongRationale": {
+   "B": "re:Post is community-driven, even though AWS employees also participate.",
+   "C": "Support Center is for creating and managing cases.",
+   "D": "Trusted Advisor produces recommendations for your account."
+  },
+  "tags": [
+   "4.3",
+   "Knowledge Center",
+   "official articles",
+   "troubleshooting"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0027",
+  "domain": "Security and Compliance",
+  "type": "single",
+  "stem": "A compliance team needs to download an AWS SOC 2 report. Which service should it use?",
+  "options": [
+   "A. AWS Artifact",
+   "B. AWS Audit Manager",
+   "C. AWS Trusted Advisor",
+   "D. AWS Config"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Artifact is the self-service portal for downloading AWS compliance reports and agreements, including SOC reports.",
+  "wrongRationale": {
+   "B": "Audit Manager helps collect and organize evidence for your own audits; the AWS SOC report itself is downloaded from Artifact.",
+   "C": "Trusted Advisor checks best practices and does not host compliance reports.",
+   "D": "Config records resource configuration history and compliance rules."
+  },
+  "tags": [
+   "2.2",
+   "Artifact",
+   "SOC 2",
+   "compliance reports"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0028",
+  "domain": "Billing, Pricing and Support",
+  "type": "single",
+  "stem": "A user wants a public page that shows the current operational status of AWS services by Region, without signing in. Which resource should they check?",
+  "options": [
+   "A. AWS Service Health Dashboard",
+   "B. AWS Health Dashboard",
+   "C. AWS Trusted Advisor",
+   "D. AWS CloudTrail"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "The AWS Service Health Dashboard is the public status page for AWS services by Region. It requires no sign-in and shows current operational status.",
+  "wrongRationale": {
+   "B": "The AWS Health Dashboard is the personalized, account-specific view of events affecting your resources.",
+   "C": "Trusted Advisor gives recommendations for your account; it is not a public status page.",
+   "D": "CloudTrail records API activity in your account."
+  },
+  "tags": [
+   "4.3",
+   "Service Health Dashboard",
+   "public status",
+   "regional health"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0029",
+  "domain": "Billing, Pricing and Support",
+  "type": "multi",
+  "stem": "Which two features are included with AWS Enterprise Support? (Choose TWO)",
+  "options": [
+   "A. A named Technical Account Manager",
+   "B. AWS Concierge for billing and account assistance",
+   "C. A 24-hour response time for every case",
+   "D. Unlimited free AWS Professional Services",
+   "E. Automatic waiver of all data-transfer charges"
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
+  "rationale": "Enterprise Support includes a named Technical Account Manager and AWS Concierge. The TAM provides technical guidance and advocacy; Concierge handles billing and account assistance.",
+  "wrongRationale": {
+   "C": "Response targets depend on severity and are faster than 24 hours for business-critical cases; 24 hours for every case is not the Enterprise promise.",
+   "D": "Professional Services engagements are separate and paid; they are not included without limit.",
+   "E": "Data-transfer charges are billed normally; Enterprise Support does not waive them."
+  },
+  "tags": [
+   "4.3",
+   "Enterprise Support",
+   "TAM",
+   "Concierge"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0030",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company needs to replicate its on-premises and cloud servers to AWS so it can recover quickly after a disaster, with continuous block-level replication and automated launch of recovery instances. Which AWS service should it use?",
+  "options": [
+   "A. AWS Elastic Disaster Recovery",
+   "B. AWS Backup",
+   "C. AWS Application Migration Service",
+   "D. Amazon S3 Glacier"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Elastic Disaster Recovery (DRS) continuously replicates servers into a staging area in AWS and orchestrates recovery launches. It is designed for disaster recovery, not one-time migration.",
+  "wrongRationale": {
+   "B": "AWS Backup creates and manages backups; it does not provide continuous server replication and automated DR launch.",
+   "C": "Application Migration Service is for migrating servers to AWS; DRS is the disaster-recovery service for ongoing protection.",
+   "D": "S3 Glacier is archival storage, not a server replication and recovery service."
+  },
+  "tags": [
+   "3.6",
+   "Elastic Disaster Recovery",
+   "disaster recovery",
+   "replication"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0031",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants its VPC workloads to access a SaaS provider service privately, without sending traffic over the public internet or using a VPN. Which AWS service should it use?",
+  "options": [
+   "A. AWS PrivateLink",
+   "B. AWS Transit Gateway",
+   "C. AWS Site-to-Site VPN",
+   "D. Amazon Route 53"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS PrivateLink provides private connectivity to services through interface VPC endpoints. Traffic stays on the AWS network and does not require the internet, a VPN or Direct Connect.",
+  "wrongRationale": {
+   "B": "Transit Gateway connects VPCs and networks but does not by itself provide private access to a third-party service.",
+   "C": "Site-to-Site VPN encrypts traffic over the internet; it is not the private endpoint mechanism.",
+   "D": "Route 53 is DNS and does not provide connectivity."
+  },
+  "tags": [
+   "3.5",
+   "PrivateLink",
+   "private connectivity",
+   "VPC endpoint"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0032",
+  "domain": "Security and Compliance",
+  "type": "single",
+  "stem": "A security team must centrally configure and enforce AWS WAF, Shield Advanced and security group policies across many accounts in an organization. Which AWS service should it use?",
+  "options": [
+   "A. AWS Firewall Manager",
+   "B. AWS Security Hub",
+   "C. Amazon GuardDuty",
+   "D. AWS Network Firewall"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Firewall Manager centrally manages and enforces firewall rules, including WAF, Shield Advanced and VPC security groups, across accounts in AWS Organizations.",
+  "wrongRationale": {
+   "B": "Security Hub aggregates findings; it does not configure firewall rules.",
+   "C": "GuardDuty detects threats; it does not enforce firewall policies.",
+   "D": "Network Firewall is out of scope for CLF-C02 and protects individual VPCs; it is not the central multi-account policy manager."
+  },
+  "tags": [
+   "2.4",
+   "Firewall Manager",
+   "WAF",
+   "central governance"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0033",
+  "domain": "Security and Compliance",
+  "type": "single",
+  "stem": "A company wants to share subnets and other AWS resources with other accounts in its organization instead of duplicating them. Which AWS service should it use?",
+  "options": [
+   "A. AWS Resource Access Manager",
+   "B. AWS Organizations",
+   "C. AWS IAM Identity Center",
+   "D. AWS Service Catalog"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Resource Access Manager (AWS RAM) lets you share supported AWS resources, such as VPC subnets, with other accounts or organizational units.",
+  "wrongRationale": {
+   "B": "Organizations manages accounts and consolidated billing; it does not itself share individual resources.",
+   "C": "IAM Identity Center provides workforce sign-in and permissions, not resource sharing.",
+   "D": "Service Catalog provides approved products for provisioning; it does not share existing resources."
+  },
+  "tags": [
+   "2.3",
+   "Resource Access Manager",
+   "RAM",
+   "resource sharing"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0034",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company is running migrations with several different AWS and partner tools and wants one place to track the progress of each application across migration waves. Which AWS service should it use?",
+  "options": [
+   "A. AWS Migration Hub",
+   "B. AWS Application Migration Service",
+   "C. AWS Database Migration Service",
+   "D. AWS DataSync"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Migration Hub provides a central view of application migrations across supported tools. It tracks progress and groups servers into applications and waves.",
+  "wrongRationale": {
+   "B": "Application Migration Service performs server replication; it is one of the tools Migration Hub can track.",
+   "C": "DMS migrates databases; it does not provide the central migration dashboard.",
+   "D": "DataSync moves data; it does not track migration applications."
+  },
+  "tags": [
+   "1.3",
+   "Migration Hub",
+   "migration tracking"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0035",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company needs to connect millions of sensors to AWS, authenticate each device and route telemetry to backend services. Which AWS service should it use?",
+  "options": [
+   "A. AWS IoT Core",
+   "B. Amazon Kinesis",
+   "C. AWS Direct Connect",
+   "D. Amazon SQS"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS IoT Core is the managed service for connecting IoT devices to AWS. It authenticates devices, receives telemetry and routes messages to AWS services.",
+  "wrongRationale": {
+   "B": "Kinesis processes streaming data but does not provide device connectivity and authentication.",
+   "C": "Direct Connect is a private network link, not an IoT device gateway.",
+   "D": "SQS is a message queue; it does not manage device connections."
+  },
+  "tags": [
+   "3.7",
+   "IoT Core",
+   "IoT",
+   "devices"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0036",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants to build a conversational chatbot that understands natural-language requests and fulfils intents such as checking an order status. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Lex",
+   "B. Amazon Polly",
+   "C. Amazon Transcribe",
+   "D. Amazon Comprehend"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Lex builds conversational interfaces with automatic speech recognition and natural-language understanding. It identifies intents and collects the information needed to fulfil them.",
+  "wrongRationale": {
+   "B": "Polly converts text to speech; it does not understand intents.",
+   "C": "Transcribe converts speech to text; it does not build the conversation flow.",
+   "D": "Comprehend analyzes text for sentiment and entities; it does not provide a chatbot engine."
+  },
+  "tags": [
+   "3.7",
+   "Lex",
+   "chatbot",
+   "conversational AI"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0037",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "An application needs to read articles aloud to users in natural-sounding voices without recording voice actors. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Polly",
+   "B. Amazon Transcribe",
+   "C. Amazon Lex",
+   "D. Amazon Translate"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Polly converts text into lifelike speech in multiple languages and voices. It is the text-to-speech service.",
+  "wrongRationale": {
+   "B": "Transcribe converts speech to text, the opposite direction.",
+   "C": "Lex builds conversational bots; it does not generate speech from arbitrary text.",
+   "D": "Translate converts between languages; it does not synthesize speech."
+  },
+  "tags": [
+   "3.7",
+   "Polly",
+   "text-to-speech",
+   "voice"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0038",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company needs to extract printed text, tables and form fields from scanned invoices and PDFs automatically. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Textract",
+   "B. Amazon Rekognition",
+   "C. Amazon Comprehend",
+   "D. Amazon Transcribe"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Textract extracts text, forms and tables from scanned documents. It goes beyond simple OCR by preserving document structure.",
+  "wrongRationale": {
+   "B": "Rekognition analyzes images and video for objects and faces, not structured document extraction.",
+   "C": "Comprehend analyzes text for sentiment and entities; it does not extract text from scanned documents.",
+   "D": "Transcribe converts speech to text."
+  },
+  "tags": [
+   "3.7",
+   "Textract",
+   "OCR",
+   "documents"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0039",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A media company wants to generate searchable transcripts from recorded interviews and meeting audio. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Transcribe",
+   "B. Amazon Polly",
+   "C. Amazon Translate",
+   "D. Amazon Lex"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Transcribe converts speech to text. It can produce transcripts from audio and video files and supports features such as speaker identification.",
+  "wrongRationale": {
+   "B": "Polly converts text to speech.",
+   "C": "Translate converts text between languages; it does not transcribe audio.",
+   "D": "Lex builds conversational bots; it is not the batch transcription service."
+  },
+  "tags": [
+   "3.7",
+   "Transcribe",
+   "speech-to-text",
+   "audio"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0040",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants to localize its product descriptions into several languages without maintaining its own translation models. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Translate",
+   "B. Amazon Transcribe",
+   "C. Amazon Polly",
+   "D. Amazon Comprehend"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Translate provides neural machine translation between languages. It is used for localization and multilingual content.",
+  "wrongRationale": {
+   "B": "Transcribe converts speech to text; it does not translate between languages.",
+   "C": "Polly converts text to speech; it does not translate.",
+   "D": "Comprehend analyzes text; it does not provide translation."
+  },
+  "tags": [
+   "3.7",
+   "Translate",
+   "language",
+   "localization"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0041",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants to detect objects, faces and unsafe content in images uploaded by users, without building its own computer-vision models. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Rekognition",
+   "B. Amazon Textract",
+   "C. Amazon Comprehend",
+   "D. Amazon Polly"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Rekognition provides image and video analysis, including object and face detection and content moderation, through pre-trained APIs.",
+  "wrongRationale": {
+   "B": "Textract extracts text and structure from documents, not general image content.",
+   "C": "Comprehend analyzes natural-language text.",
+   "D": "Polly converts text to speech."
+  },
+  "tags": [
+   "3.7",
+   "Rekognition",
+   "image analysis",
+   "video"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0042",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants to analyze customer reviews to detect sentiment, key phrases and entities without building its own natural-language models. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Comprehend",
+   "B. Amazon Lex",
+   "C. Amazon Translate",
+   "D. Amazon Textract"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Comprehend is the natural-language processing service. It detects sentiment, entities, key phrases and topics in text.",
+  "wrongRationale": {
+   "B": "Lex builds conversational interfaces; it is not the text-analysis service.",
+   "C": "Translate converts languages; it does not perform sentiment analysis.",
+   "D": "Textract extracts text from documents; it does not analyze sentiment."
+  },
+  "tags": [
+   "3.7",
+   "Comprehend",
+   "NLP",
+   "sentiment"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0043",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A business team wants to build interactive dashboards and ask natural-language questions of its data without managing a BI server. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Quick",
+   "B. Amazon Athena",
+   "C. Amazon Redshift",
+   "D. AWS Glue"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Quick (formerly Amazon QuickSight) is the serverless business-intelligence service for interactive dashboards, reports and natural-language questions.",
+  "wrongRationale": {
+   "B": "Athena runs SQL queries over S3; it does not provide the dashboard and BI experience.",
+   "C": "Redshift is a data warehouse; it stores and queries data but is not the BI dashboard layer.",
+   "D": "Glue prepares and catalogs data; it does not build dashboards."
+  },
+  "tags": [
+   "3.7",
+   "Amazon Quick",
+   "BI",
+   "dashboards"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0044",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants a managed document database that is compatible with MongoDB workloads and scales storage automatically. Which AWS service should it use?",
+  "options": [
+   "A. Amazon DocumentDB",
+   "B. Amazon DynamoDB",
+   "C. Amazon Neptune",
+   "D. Amazon RDS"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon DocumentDB (with MongoDB compatibility) is a managed document database. It stores JSON-like documents and scales storage automatically.",
+  "wrongRationale": {
+   "B": "DynamoDB is a key-value and document database, but it is not MongoDB-compatible.",
+   "C": "Neptune is a graph database for highly connected data.",
+   "D": "RDS is a relational database service, not a document database."
+  },
+  "tags": [
+   "3.4",
+   "DocumentDB",
+   "document database",
+   "MongoDB"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0045",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A small business wants a simple virtual private server with a predictable monthly price, preconfigured applications and no complex networking setup. Which AWS service should it use?",
+  "options": [
+   "A. Amazon Lightsail",
+   "B. Amazon EC2",
+   "C. AWS Elastic Beanstalk",
+   "D. AWS Batch"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Lightsail offers simplified virtual private servers with predictable pricing and preconfigured blueprints. It is aimed at small projects and simple workloads.",
+  "wrongRationale": {
+   "B": "EC2 is more flexible but requires more configuration and has variable pricing.",
+   "C": "Elastic Beanstalk deploys applications but is not a simple VPS bundle.",
+   "D": "Batch runs batch computing jobs, not a simple web server."
+  },
+  "tags": [
+   "3.3",
+   "Lightsail",
+   "VPS",
+   "simple compute"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0046",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A team wants to build and host a full-stack web application with authentication and a managed backend, while focusing on frontend code. Which AWS service should it use?",
+  "options": [
+   "A. AWS Amplify",
+   "B. AWS AppSync",
+   "C. Amazon API Gateway",
+   "D. AWS Elastic Beanstalk"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Amplify provides tools and hosting for full-stack web and mobile applications, including authentication, APIs and a managed backend.",
+  "wrongRationale": {
+   "B": "AppSync is a managed GraphQL API, not the full application platform.",
+   "C": "API Gateway exposes APIs but does not provide the frontend hosting and app tooling.",
+   "D": "Elastic Beanstalk deploys server applications; it is not the frontend-focused full-stack platform."
+  },
+  "tags": [
+   "3.3",
+   "Amplify",
+   "web apps",
+   "frontend"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0047",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A research team needs to run thousands of independent compute jobs that can queue and scale across many instances, without managing a cluster. Which AWS service should it use?",
+  "options": [
+   "A. AWS Batch",
+   "B. AWS Lambda",
+   "C. Amazon ECS",
+   "D. AWS Elastic Beanstalk"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "AWS Batch plans, queues and runs batch computing jobs at any scale. It provisions the required compute capacity and releases it when the jobs finish.",
+  "wrongRationale": {
+   "B": "Lambda is for short event-driven functions, not long-running batch jobs.",
+   "C": "ECS runs containerized services; it does not provide the batch job queue and scheduling described.",
+   "D": "Elastic Beanstalk deploys web applications, not batch job workloads."
+  },
+  "tags": [
+   "3.3",
+   "Batch",
+   "batch computing",
+   "jobs"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0048",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A team needs a private registry to store, scan and retrieve Docker container images for its ECS and EKS workloads. Which AWS service should it use?",
+  "options": [
+   "A. Amazon ECR",
+   "B. Amazon S3",
+   "C. Amazon ECS",
+   "D. AWS CodeBuild"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Elastic Container Registry (ECR) is the managed container image registry. It stores, scans and retrieves container images for ECS, EKS and other runtimes.",
+  "wrongRationale": {
+   "B": "S3 is object storage; it is not a container image registry.",
+   "C": "ECS runs containers; it does not provide the registry.",
+   "D": "CodeBuild builds code and images; it does not store the registry."
+  },
+  "tags": [
+   "3.3",
+   "ECR",
+   "containers",
+   "registry"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
+ },
+ {
+  "id": "cov-0049",
+  "domain": "Cloud Technology and Services",
+  "type": "single",
+  "stem": "A company wants to run Kubernetes workloads on AWS and have AWS manage the Kubernetes control plane. Which AWS service should it use?",
+  "options": [
+   "A. Amazon EKS",
+   "B. Amazon ECS",
+   "C. AWS Fargate",
+   "D. AWS Lambda"
+  ],
+  "correct": [
+   "A"
+  ],
+  "rationale": "Amazon Elastic Kubernetes Service (EKS) is the managed Kubernetes service. AWS manages the control plane, and you run workloads on EC2 or Fargate.",
+  "wrongRationale": {
+   "B": "ECS is the AWS-native orchestrator, not managed Kubernetes.",
+   "C": "Fargate is a serverless compute engine; it can run EKS pods but is not the Kubernetes control plane.",
+   "D": "Lambda runs functions, not Kubernetes clusters."
+  },
+  "tags": [
+   "3.3",
+   "EKS",
+   "Kubernetes",
+   "containers"
+  ],
+  "verified": true,
+  "source": "original-coverage-2026-12"
  }
 ];

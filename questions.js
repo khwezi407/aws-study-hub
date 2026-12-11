@@ -152,12 +152,12 @@ wrongRationale:{"A":"You cannot prevent all hardware failures; you design around
 tags:["Fault tolerance","Architecture"],verified:true},
 
 {id:"cc-019",domain:"Cloud Concepts",type:"single",
-stem:"Which AWS program provides free credits, training and support specifically to early-stage startups?",
-options:["A. AWS IQ","B. AWS Activate","C. AWS re:Start","D. AWS Marketplace"],
+stem:"A team wants to review a workload against AWS best practices and identify improvements across the six Well-Architected pillars. Which AWS tool should it use?",
+options:["A. AWS Trusted Advisor","B. AWS Well-Architected Tool","C. AWS Cloud Adoption Framework","D. AWS Service Catalog"],
 correct:["B"],
-rationale:"AWS Activate gives qualifying startups free credits, technical support and training to help them build on AWS.",
-wrongRationale:{"A":"AWS IQ connects customers with AWS-certified freelancers for paid project work.","C":"AWS re:Start is a free cloud-computing training programme for career transitions, not a startup programme.","D":"AWS Marketplace is a digital catalogue for buying third-party software."},
-tags:["AWS programs","Startups"],verified:true},
+rationale:"The AWS Well-Architected Tool asks a structured set of questions about a workload and compares the answers with AWS best practices for the six pillars: operational excellence, security, reliability, performance efficiency, cost optimization and sustainability.",
+wrongRationale:{"A":"Trusted Advisor automatically checks account-level best practices but does not perform a workload review against the six pillars.","C":"AWS CAF is a transformation framework for organisational change, not a workload review tool.","D":"Service Catalog provides approved products for provisioning, not architecture reviews."},
+tags:["Well-Architected","Cloud Concepts"],verified:true},
 
 {id:"cc-020",domain:"Cloud Concepts",type:"single",
 stem:"Which of the following describes 'loose coupling' in cloud architecture?",

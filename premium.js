@@ -144,7 +144,85 @@
   /* ─────────────────────────────────────────────
      3. COMMAND PALETTE  (Ctrl/⌘ + K)
   ───────────────────────────────────────────── */
-  let cmdItems = [], cmdSel = 0, cmdFiltered = [];
+  let cmdItems = [], cmdSel = 0, cmdFiltered = [], cmdServices = null;
+
+  function buildCmdServices() {
+    if (cmdServices) return cmdServices;
+    let src = {};
+    try { if (typeof SVC !== 'undefined' && SVC) src = SVC; } catch (e) { }
+    const groups = new Map();
+    Object.keys(src).forEach(key => {
+      const desc = String(src[key] || '').trim();
+      if (!desc || key.length < 2) return;
+      const norm = key.toLowerCase().replace(/^(aws|amazon)\s+/, '').replace(/\s+/g, ' ').trim();
+      let g = groups.get(norm);
+      if (!g) { g = { aliases: [], best: key, desc }; groups.set(norm, g); }
+      g.aliases.push(key);
+      if (key.length > g.best.length || (key.length === g.best.length && desc.length > g.desc.length)) {
+        g.best = key; g.desc = desc;
+      }
+    });
+    cmdServices = Array.from(groups.values()).map(g => {
+      let cat = 'AWS Service';
+      try { if (typeof svcCategory === 'function') cat = svcCategory(g.best); } catch (e) { }
+      return {
+        g: 'Services', ico: '◆', label: g.best, hint: cat === 'AWS Service' ? 'AWS service' : cat,
+        normLabel: g.best.toLowerCase().replace(/^(aws|amazon)\s+/, '').replace(/\s+/g, ' ').trim(),
+        search: (g.aliases.join(' ') + ' ' + g.desc + ' ' + cat).toLowerCase(),
+        run: () => openServiceDetail(g.best)
+      };
+    }).sort((a, b) => a.label.localeCompare(b.label));
+    return cmdServices;
+  }
+
+  function svcScore(it, q) {
+    const compact = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const label = it.normLabel || '';
+    const cl = compact(label), cq = compact(q);
+    if (cl && cq && cl === cq) return 0;
+    if (cl && cq && cl.startsWith(cq)) return 1;
+    if (cl && cq && cl.includes(cq)) return 2;
+    if (it.label.toLowerCase().startsWith(q)) return 3;
+    return 4;
+  }
+
+  window.openServiceDetail = function (name) {
+    const desc = (() => { try { return SVC[name] || ''; } catch (e) { return ''; } })();
+    const cat = (() => { try { return svcCategory(name); } catch (e) { return 'AWS Service'; } })();
+    const domain = /^(Security|Monitoring|Compliance|Identity)/.test(cat) ? 'Security and Compliance'
+      : /^(Billing|Support)/.test(cat) ? 'Billing, Pricing and Support'
+      : 'Cloud Technology and Services';
+    const prior = document.getElementById('svc-detail-overlay');
+    if (prior) prior.remove();
+    const el = document.createElement('div');
+    el.className = 'pmodal-overlay';
+    el.id = 'svc-detail-overlay';
+    el.innerHTML = `<div class="pmodal svc-detail" role="dialog" aria-modal="true" aria-label="${esc(name)}">
+      <button type="button" class="svc-detail-x" aria-label="Close" onclick="closeServiceDetail()">✕</button>
+      <div class="pmodal-label">AWS service${cat !== 'AWS Service' ? ' · ' + esc(cat) : ''}</div>
+      <div class="pmodal-title">${esc(name)}</div>
+      <p class="svc-detail-desc">${esc(desc || 'No plain-English definition is stored for this service yet.')}</p>
+      <div class="svc-detail-actions">
+        <button type="button" class="btn btn-primary" onclick="closeServiceDetail();navigate('terminology')">Open Terminology Gym</button>
+        <button type="button" class="btn" onclick="closeServiceDetail();startPractice('domain','${domain}',10)">Practise 10 questions</button>
+      </div>
+      <p class="svc-detail-foot">Search again with <b>Ctrl K</b> — type a service, a page, or an action.</p>
+    </div>`;
+    document.body.appendChild(el);
+    el.addEventListener('click', e => { if (e.target === el) closeServiceDetail(); });
+    const focusBtn = el.querySelector('.svc-detail-actions .btn');
+    if (focusBtn) setTimeout(() => focusBtn.focus(), 30);
+  };
+  window.closeServiceDetail = function () {
+    const el = document.getElementById('svc-detail-overlay');
+    if (el) el.remove();
+  };
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      const el = document.getElementById('svc-detail-overlay');
+      if (el) { e.preventDefault(); window.closeServiceDetail(); }
+    }
+  });
 
   function buildCmdItems() {
     const weakest = (() => {
@@ -191,7 +269,7 @@
     el.innerHTML = `<div class="cmd-panel" role="dialog" aria-label="Command palette">
       <div class="cmd-search-row">
         <span class="cmd-search-ico">⌘</span>
-        <input class="cmd-input" id="cmd-input" type="text" placeholder="Search pages, drills, actions…" autocomplete="off" spellcheck="false">
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Search pages, services, drills…" autocomplete="off" spellcheck="false">
         <span class="cmd-kbd">ESC</span>
       </div>
       <div class="cmd-list" id="cmd-list"></div>
@@ -213,8 +291,14 @@
     const list = document.getElementById('cmd-list');
     if (!list) return;
     q = (q || '').toLowerCase().trim();
-    cmdFiltered = cmdItems.filter(it => !q || (it.label + ' ' + it.g + ' ' + (it.hint || '')).toLowerCase().includes(q));
-    if (!cmdFiltered.length) { list.innerHTML = `<div class="cmd-empty">No matches for “${esc(q)}”. Try “mock”, “focus”, “roadmap”.</div>`; cmdSel = 0; return; }
+    const actions = cmdItems.filter(it => !q || (it.label + ' ' + it.g + ' ' + (it.hint || '')).toLowerCase().includes(q));
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    const services = q.length >= 2 ? buildCmdServices()
+      .filter(it => terms.every(t => it.search.includes(t)))
+      .sort((a, b) => svcScore(a, q) - svcScore(b, q) || a.label.localeCompare(b.label))
+      .slice(0, 8) : [];
+    cmdFiltered = actions.concat(services);
+    if (!cmdFiltered.length) { list.innerHTML = `<div class="cmd-empty">No matches for “${esc(q)}”. Try a service like “Neptune”, or a page like “mock”.</div>`; cmdSel = 0; return; }
     cmdSel = Math.min(cmdSel, cmdFiltered.length - 1);
     let html = '', last = '';
     cmdFiltered.forEach((it, i) => {

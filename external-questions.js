@@ -967,22 +967,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0048",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "What does AWS provide to deploy popular technologies such as IBM MQ on AWS with the least amount of effort and time?",
+  "stem": "A company wants a curated catalogue of approved IT products that employees can deploy themselves, while the cloud team controls which products are available. Which AWS service should it use?",
   "options": [
    "A. Amazon Aurora.",
    "B. Amazon CloudWatch.",
-   "C. AWS Quick Start reference deployments.",
+   "C. AWS Service Catalog.",
    "D. AWS OpsWorks."
   ],
   "correct": [
    "C"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Service Catalog lets an organization create and manage a catalogue of approved products. Administrators control which products are available, and users can provision only those approved resources.",
+  "wrongRationale": {
+   "A": "Aurora is a managed relational database engine, not a catalogue of approved products.",
+   "B": "CloudWatch monitors metrics, logs and alarms; it does not provide a self-service product catalogue.",
+   "D": "OpsWorks is a configuration-management service and is not in the CLF-C02 in-scope list."
+  },
+  "tags": [
+   "Service Catalog",
+   "Governance"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-1"
  },
  {
@@ -4565,22 +4572,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0223",
-  "domain": "Cloud Concepts",
+  "domain": "Security and Compliance",
   "type": "single",
-  "stem": "Which of the below options is true of Amazon Cloud Directory?",
+  "stem": "A company wants a managed Microsoft Active Directory in AWS so that directory-aware workloads can use existing domain credentials. Which AWS service should it use?",
   "options": [
-   "A. Amazon Cloud Directory allows the organization of hierarchies of data across multiple dimensions.",
-   "B. Amazon Cloud Directory enables the analysis of video and data streams in real time.",
-   "C. Amazon Cloud Directory allows users to access AWS with their existing Active Directory credentials.",
-   "D. Amazon Cloud Directory allows for registration and management of domain names."
+   "A. Amazon Cloud Directory.",
+   "B. Amazon Kinesis.",
+   "C. AWS Directory Service.",
+   "D. Amazon Route 53."
   ],
   "correct": [
-   "A"
+   "C"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Directory Service provides managed Microsoft Active Directory and can connect AWS workloads to an existing on-premises directory.",
+  "wrongRationale": {
+   "A": "Cloud Directory is a separate directory for hierarchical data and is not in the CLF-C02 in-scope list.",
+   "B": "Kinesis processes streaming data; it does not provide Active Directory.",
+   "D": "Route 53 is a DNS and domain-registration service, not a directory service."
+  },
+  "tags": [
+   "Directory Service",
+   "Identity"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-5"
  },
  {
@@ -4711,20 +4725,27 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0230",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which AWS Service provides integration with Chef to automate the configuration of EC2 instances?",
+  "stem": "A company wants to automate operating-system patching and run commands across EC2 instances and on-premises servers from one place. Which AWS service should it use?",
   "options": [
    "A. AWS Config.",
-   "B. AWS OpsWorks.",
-   "C. AutoScaling.",
+   "B. AWS Systems Manager.",
+   "C. AWS Auto Scaling.",
    "D. AWS CloudFormation."
   ],
   "correct": [
    "B"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Systems Manager provides tools such as Run Command, Patch Manager and Inventory to operate AWS and on-premises servers from one place.",
+  "wrongRationale": {
+   "A": "AWS Config records resource configuration and evaluates compliance; it does not run commands or patches.",
+   "C": "Auto Scaling adjusts capacity in response to demand.",
+   "D": "CloudFormation provisions infrastructure from templates; it does not patch operating systems."
+  },
+  "tags": [
+   "Systems Manager",
+   "Operations"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-5"
  },
  {
@@ -5265,22 +5286,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0257",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "You need to migrate a large number of on-premises workloads to AWS. Which AWS service is the most appropriate?",
+  "stem": "A company needs to migrate a large number of on-premises servers to AWS with minimal downtime. Which AWS service should it use?",
   "options": [
-   "A. AWS File Transfer Acceleration.",
-   "B. AWS Server Migration Service.",
+   "A. AWS DataSync.",
+   "B. AWS Application Migration Service.",
    "C. AWS Database Migration Service.",
    "D. AWS Application Discovery Service."
   ],
   "correct": [
    "B"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Application Migration Service continuously replicates source servers into AWS and launches them for test or cutover, which supports lift-and-shift migration with minimal downtime.",
+  "wrongRationale": {
+   "A": "DataSync moves files and object data between storage systems; it does not replicate servers for cutover.",
+   "C": "Database Migration Service migrates databases, not whole server operating systems and applications.",
+   "D": "Application Discovery Service collects inventory and dependency data for planning; it does not perform the migration."
+  },
+  "tags": [
+   "Application Migration Service",
+   "Migration"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-6"
  },
  {
@@ -5695,40 +5723,54 @@ window.EXTERNAL_QUESTIONS = [
   "id": "ext-0278",
   "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which of the following AWS services uses Puppet to automate how EC2 instances are configured?",
+  "stem": "A team wants to define infrastructure in a reusable template and provision the same stack repeatedly across Regions. Which AWS service should it use?",
   "options": [
-   "A. AWS OpsWorks.",
-   "B. AWS CloudFormation.",
-   "C. AWS Quick Starts.",
+   "A. AWS CloudFormation.",
+   "B. AWS OpsWorks.",
+   "C. AWS Quick Start.",
    "D. AWS CloudTrail."
   ],
   "correct": [
    "A"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS CloudFormation lets you model infrastructure as code in templates and provision identical stacks repeatedly and consistently.",
+  "wrongRationale": {
+   "B": "OpsWorks is a configuration-management service and is not in the CLF-C02 in-scope list.",
+   "C": "Quick Start provides reference deployments but is not the infrastructure-as-code service you use to define your own stacks.",
+   "D": "CloudTrail records API activity for auditing; it does not provision infrastructure."
+  },
+  "tags": [
+   "CloudFormation",
+   "Infrastructure as Code"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-6"
  },
  {
   "id": "ext-0279",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "An organization uses a hybrid cloud architecture to run their business. Which AWS service enables them to deploy their applications to any AWS or on-premises server?",
+  "stem": "A company runs a hybrid environment and needs one place to view and operate on both AWS and on-premises servers. Which AWS service should it use?",
   "options": [
    "A. Amazon Kinesis.",
    "B. Amazon QuickSight.",
-   "C. AWS CodeDeploy.",
+   "C. AWS Systems Manager.",
    "D. Amazon Athena."
   ],
   "correct": [
    "C"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Systems Manager provides a unified interface for managing AWS and on-premises resources, including patching, command execution and inventory.",
+  "wrongRationale": {
+   "A": "Kinesis ingests and processes streaming data; it does not manage servers.",
+   "B": "QuickSight (now Amazon Quick) builds business-intelligence dashboards.",
+   "D": "Athena runs SQL queries over data in Amazon S3."
+  },
+  "tags": [
+   "Systems Manager",
+   "Hybrid"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-6"
  },
  {
@@ -6207,22 +6249,28 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0303",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "You manage a blog on AWS that has different environments: development, testing, and production. What can you use to create a custom console for each environment to view and manage your resources easily?",
+  "stem": "A company wants a single web-based interface where administrators can view and manage AWS resources across many services. Which tool should it use?",
   "options": [
    "A. AWS Resource Groups.",
    "B. AWS Placement Groups.",
    "C. AWS Management Console.",
-   "D. AWS Tag Editor."
+   "D. AWS Config."
   ],
   "correct": [
-   "A"
+   "C"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "The AWS Management Console is the browser-based graphical interface for viewing and managing AWS services and resources.",
+  "wrongRationale": {
+   "A": "Resource Groups groups resources for management but is not the main web console and is not in the CLF-C02 in-scope list.",
+   "B": "Placement Groups control how EC2 instances are placed across underlying hardware.",
+   "D": "AWS Config records configuration history and evaluates compliance rules."
+  },
+  "tags": [
+   "Management Console"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-7"
  },
  {
@@ -6819,22 +6867,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0333",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "You are working as a web app developer. You are currently facing issues in media playback for mobile devices because your media format is not supported. Which of the following AWS services can help you convert your media into another format?",
+  "stem": "A media company needs to create searchable text transcripts from recorded interviews. Which AWS service should it use?",
   "options": [
-   "A. Amazon Elastic Transcoder.",
+   "A. Amazon Transcribe.",
    "B. Amazon Pinpoint.",
-   "C. AmazonS3.",
+   "C. Amazon S3.",
    "D. Amazon Rekognition."
   ],
   "correct": [
    "A"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "Amazon Transcribe converts speech to text and can produce transcripts from audio and video files.",
+  "wrongRationale": {
+   "B": "Pinpoint is a customer-engagement service and is not in the CLF-C02 in-scope list.",
+   "C": "S3 stores objects; it does not transcribe speech.",
+   "D": "Rekognition analyzes images and video for objects and faces, not speech-to-text."
+  },
+  "tags": [
+   "Transcribe",
+   "Machine Learning"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-7"
  },
  {
@@ -6901,22 +6956,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0337",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which of the following services is an AWS repository management system that allows for storing, versioning, and managing your application code?",
+  "stem": "A developer needs to trace requests through a distributed application to identify performance bottlenecks. Which AWS service should the developer use?",
   "options": [
    "A. AWS CodePipeline.",
-   "B. AWS CodeCommit.",
-   "C. AWS X-Ray.",
+   "B. AWS X-Ray.",
+   "C. AWS CodeBuild.",
    "D. Amazon Inspector."
   ],
   "correct": [
    "B"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS X-Ray collects traces and builds a service map so you can analyze latency and errors across distributed application components.",
+  "wrongRationale": {
+   "A": "CodePipeline orchestrates release stages; it does not trace application requests.",
+   "C": "CodeBuild compiles and tests code; it does not provide request tracing.",
+   "D": "Inspector scans workloads for vulnerabilities; it does not trace requests."
+  },
+  "tags": [
+   "X-Ray",
+   "Monitoring"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-7"
  },
  {
@@ -8077,22 +8139,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0394",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "An administrator needs to rapidly deploy a popular IT solution and start using it immediately. Where can the administrator find assistance?",
+  "stem": "An administrator needs to find preconfigured third-party software that can be launched quickly on AWS. Where should the administrator look?",
   "options": [
    "A. AWS Well-Architected Framework documentation.",
    "B. Amazon CloudFront.",
-   "C. AWS CodeCommit.",
-   "D. AWS Quick Start reference deployments."
+   "C. AWS CodeBuild.",
+   "D. AWS Marketplace."
   ],
   "correct": [
    "D"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Marketplace is a curated digital catalogue of third-party software, data and services that run on AWS and can be launched quickly.",
+  "wrongRationale": {
+   "A": "The Well-Architected Framework is guidance for architecture reviews, not a software catalogue.",
+   "B": "CloudFront is a content-delivery network, not a marketplace.",
+   "C": "CodeBuild compiles and tests code; it does not sell third-party software."
+  },
+  "tags": [
+   "Marketplace",
+   "Billing"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-9"
  },
  {
@@ -11105,22 +11174,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0542",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which service's PRIMARY purpose is software version control?",
+  "stem": "Which AWS service orchestrates the stages of a continuous delivery pipeline from source to deployment?",
   "options": [
-   "A. Amazon CodeStar.",
+   "A. AWS CodeStar.",
    "B. AWS Command Line Interface (AWS CLI).",
    "C. Amazon Cognito.",
-   "D. AWS CodeCommit."
+   "D. AWS CodePipeline."
   ],
   "correct": [
    "D"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS CodePipeline models and automates the stages of a release process, such as source, build, test and deploy.",
+  "wrongRationale": {
+   "A": "CodeStar was a legacy project tool and is not in the CLF-C02 in-scope list.",
+   "B": "The AWS CLI is a command-line tool for calling AWS APIs, not a pipeline orchestrator.",
+   "C": "Cognito provides customer identity and access management."
+  },
+  "tags": [
+   "CodePipeline",
+   "DevOps"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-11"
  },
  {
@@ -11865,24 +11941,32 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0579",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "multi",
-  "stem": "Which of the following services could be used to deploy an application to servers running on-premises? (Select TWO)",
+  "stem": "Which AWS services can run containerized workloads? (Select TWO)",
   "options": [
    "A. AWS Elastic Beanstalk.",
-   "B. AWS OpsWorks.",
+   "B. Amazon ECS.",
    "C. AWS CodeDeploy.",
-   "D. AWS Batch.",
+   "D. Amazon EKS.",
    "E. AWS X-Ray."
   ],
   "correct": [
    "B",
-   "C"
+   "D"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "Amazon ECS is the AWS-native container orchestrator, and Amazon EKS is managed Kubernetes. Both run containerized workloads.",
+  "wrongRationale": {
+   "A": "Elastic Beanstalk deploys applications but is not a container orchestrator.",
+   "C": "CodeDeploy automates application deployments and is not in the CLF-C02 in-scope list.",
+   "E": "X-Ray traces requests; it does not run containers."
+  },
+  "tags": [
+   "ECS",
+   "EKS",
+   "Containers"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-12"
  },
  {
@@ -12171,22 +12255,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0601",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "An administrator is migrating a standard three-tier web application to AWS and must deploy it quickly without designing the architecture from scratch. Where can the administrator find assistance?",
+  "stem": "An administrator must deploy a standard three-tier web application quickly without designing the underlying infrastructure from scratch. Which AWS service should the administrator use?",
   "options": [
-   "A. AWS Well-Architected Framework documentation",
-   "B. Amazon CloudFront",
-   "C. AWS CodeCommit",
-   "D. AWS Quick Start reference deployments"
+   "A. AWS Well-Architected Framework documentation.",
+   "B. Amazon CloudFront.",
+   "C. AWS Elastic Beanstalk.",
+   "D. AWS CodeBuild."
   ],
   "correct": [
-   "D"
+   "C"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Elastic Beanstalk deploys and scales web applications while handling capacity provisioning, load balancing and health monitoring, so the administrator can focus on the application.",
+  "wrongRationale": {
+   "A": "The Well-Architected Framework provides guidance, not a deployment platform.",
+   "B": "CloudFront is a content-delivery network and does not deploy application servers.",
+   "D": "CodeBuild builds and tests code; it does not run the web application."
+  },
+  "tags": [
+   "Elastic Beanstalk",
+   "Compute"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-15"
  },
  {
@@ -13167,22 +13258,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0654",
-  "domain": "Billing, Pricing and Support",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which AWS service provides a secure, fast, and cost-effective way to migrate or transport exabyte-scale datasets into AWS?",
+  "stem": "A company needs a dedicated private network connection between its data centre and AWS instead of transferring large datasets over the public internet. Which AWS service should it use?",
   "options": [
-   "A. AWS Batch",
-   "B. AWS Snowball",
-   "C. AWS Migration Hub",
-   "D. AWS Snowmobile"
+   "A. AWS Batch.",
+   "B. AWS Snowball.",
+   "C. AWS Migration Hub.",
+   "D. AWS Direct Connect."
   ],
   "correct": [
    "D"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Direct Connect establishes a dedicated private fibre connection between an on-premises network and AWS.",
+  "wrongRationale": {
+   "A": "Batch runs batch computing jobs; it does not provide network connectivity.",
+   "B": "Snowball is a physical data-transfer device, not a dedicated network link.",
+   "C": "Migration Hub tracks migration progress across tools."
+  },
+  "tags": [
+   "Direct Connect",
+   "Networking"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-16"
  },
  {
@@ -16952,22 +17050,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0840",
-  "domain": "Cloud Concepts",
+  "domain": "Security and Compliance",
   "type": "single",
-  "stem": "Which AWS service is used to automate configuration management using Chef and Puppet?",
+  "stem": "A security team needs to record AWS resource configuration changes and evaluate them against compliance rules. Which AWS service should it use?",
   "options": [
-   "A. AWS Config",
-   "B. AWS OpsWorks",
-   "C. AWS CloudFormation",
-   "D. AWS Systems Manager"
+   "A. AWS Config.",
+   "B. AWS OpsWorks.",
+   "C. AWS CloudFormation.",
+   "D. AWS Systems Manager."
   ],
   "correct": [
-   "B"
+   "A"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS Config records resource configuration history and evaluates AWS Config rules to report compliance.",
+  "wrongRationale": {
+   "B": "OpsWorks is a configuration-management service and is not in the CLF-C02 in-scope list.",
+   "C": "CloudFormation provisions infrastructure from templates; it does not evaluate compliance rules.",
+   "D": "Systems Manager operates resources; it does not provide configuration-compliance history."
+  },
+  "tags": [
+   "Config",
+   "Compliance"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-21"
  },
  {
@@ -17336,24 +17441,32 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0859",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "multi",
-  "stem": "Which AWS services can be used as infrastructure automation tools? (Choose two.)",
+  "stem": "Which AWS services can help automate infrastructure provisioning and configuration? (Select TWO)",
   "options": [
-   "A. AWS CloudFormation",
-   "B. Amazon CloudFront",
-   "C. AWS Batch",
-   "D. AWS OpsWorks",
-   "E. Amazon QuickSight"
+   "A. AWS CloudFormation.",
+   "B. Amazon CloudFront.",
+   "C. AWS Batch.",
+   "D. AWS Systems Manager.",
+   "E. Amazon Quick."
   ],
   "correct": [
    "A",
    "D"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "CloudFormation provisions infrastructure as code, and Systems Manager automates configuration and operational tasks across resources.",
+  "wrongRationale": {
+   "B": "CloudFront is a content-delivery network.",
+   "C": "Batch schedules batch computing jobs.",
+   "E": "Amazon Quick is a business-intelligence service."
+  },
+  "tags": [
+   "CloudFormation",
+   "Systems Manager",
+   "Automation"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-21"
  },
  {
@@ -18862,24 +18975,32 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0934",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "multi",
-  "stem": "Which services can be used to deploy applications on AWS? (Choose two.)",
+  "stem": "Which AWS services can be used to deploy and run applications? (Select TWO)",
   "options": [
-   "A. AWS Elastic Beanstalk",
-   "B. AWS Config",
-   "C. AWS OpsWorks",
-   "D. AWS Application Discovery Service",
-   "E. Amazon Kinesis"
+   "A. AWS Elastic Beanstalk.",
+   "B. AWS Config.",
+   "C. Amazon ECS.",
+   "D. AWS Application Discovery Service.",
+   "E. Amazon Kinesis."
   ],
   "correct": [
    "A",
    "C"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "Elastic Beanstalk deploys and runs web applications, and Amazon ECS runs containerized applications.",
+  "wrongRationale": {
+   "B": "AWS Config records configuration and compliance; it does not run applications.",
+   "D": "Application Discovery Service inventories servers for migration planning.",
+   "E": "Kinesis processes streaming data; it does not host applications."
+  },
+  "tags": [
+   "Elastic Beanstalk",
+   "ECS",
+   "Compute"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-23"
  },
  {
@@ -19372,22 +19493,29 @@ window.EXTERNAL_QUESTIONS = [
  },
  {
   "id": "ext-0959",
-  "domain": "Cloud Concepts",
+  "domain": "Cloud Technology and Services",
   "type": "single",
-  "stem": "Which AWS service can be used to privately store and manage versions of source code?",
+  "stem": "Which AWS service can compile source code and run tests as part of a CI/CD pipeline?",
   "options": [
-   "A. AWS CodeBuild",
-   "B. AWS CodeCommit",
-   "C. AWS CodePipeline",
-   "D. AWS CodeStar"
+   "A. AWS CodeBuild.",
+   "B. AWS CodeCommit.",
+   "C. AWS CodePipeline.",
+   "D. AWS CodeStar."
   ],
   "correct": [
-   "B"
+   "A"
   ],
-  "rationale": "",
-  "wrongRationale": {},
-  "tags": [],
-  "verified": false,
+  "rationale": "AWS CodeBuild is a managed build service that compiles source code, runs tests and produces deployable artefacts.",
+  "wrongRationale": {
+   "B": "CodeCommit is a managed Git repository and is not in the CLF-C02 in-scope list.",
+   "C": "CodePipeline orchestrates pipeline stages but does not compile or test code itself.",
+   "D": "CodeStar was a legacy project tool and is not in the CLF-C02 in-scope list."
+  },
+  "tags": [
+   "CodeBuild",
+   "DevOps"
+  ],
+  "verified": true,
   "source": "kananinirav-exam-23"
  },
  {

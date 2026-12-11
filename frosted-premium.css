@@ -1,0 +1,516 @@
+/* ═══════════════════════════════════════════════════════════════
+   frosted-premium.css — intentional frosted-glass finishing layer.
+   Loaded last, after every theme layer, so it behaves as one material.
+
+   Purpose of each layer (beauty must serve the learner):
+   1. Calm the moving ocean behind text — fewer high-frequency
+      details competing with words means less eye strain.
+   2. Hold a stable dark tint under reading text — contrast stays
+      consistent no matter what drifts behind the glass.
+   3. Add a crisp rim + inner top light — a surface reads as a real,
+      touchable object, so the eye knows what is a card vs. canvas.
+   4. Preserve semantic colour — correct/wrong, gold/blue, domain
+      identity still communicate instantly through the frost.
+   5. Blur only where it pays — outer surfaces blur the world once;
+      inner panels use tint + hairline instead of stacking blur
+      (faster paint, cleaner text on low-end phones).
+   ═══════════════════════════════════════════════════════════════ */
+
+:root{
+  /* Blur budget: one deep pass for focal surfaces, one normal pass
+     for reading cards, nothing for nested panels. */
+  --frost-blur:18px;
+  --frost-blur-deep:28px;
+  --frost-sat:150%;
+  --frost-dim:.95;
+
+  /* Very fine grain so large glass areas never look like flat plastic.
+     Kept at low opacity: texture you feel, not texture you read. */
+  --frost-noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+
+  /* Material palette: ice rim, warm top light, deep navy body. */
+  --frost-rim:rgba(196,226,250,.22);
+  --frost-top:rgba(255,255,255,.16);
+  --frost-shadow:0 18px 50px rgba(0,0,0,.46),0 3px 12px rgba(0,0,0,.32);
+  --frost-inner:inset 0 1px 0 var(--frost-top),inset 0 -24px 48px rgba(0,0,0,.20),inset 0 0 0 1px rgba(255,255,255,.02);
+  --frost-glow:rgba(120,178,235,.08);
+  --frost-tint-1:rgba(24,47,74,.56);
+  --frost-tint-2:rgba(9,21,40,.66);
+  --frost-tint-3:rgba(4,11,24,.76);
+}
+
+/* ── 1. PRIMARY READING SURFACES ──────────────────────────────
+   Every major card gets the same body: grain, cool top sheen,
+   navy tint, one backdrop blur, one rim light, one soft depth.
+   Cards keep their own borders and colour accents; only the
+   material is unified. */
+#main-content :is(.glass-card,.card,.card-sm,.learn-domain-card,.domain-card,.service-card,.pod-cat,.mp-panel,.mp-block,.mission-card,.achievements-card,.challenge-card,.cc-intel-card,.rec-method-card,.al-panel,.academy-labs,.lab-guide,.lab-review,.mt-card,.al-output,.al-library,.academy-mission-bar,.cram-card,.keyword-topic,.silk-lab),
+.bottom-row :is(.mission-card,.achievements-card,.challenge-card){
+  background:
+    var(--frost-noise) center/170px 170px,
+    radial-gradient(135% 90% at 18% -12%,rgba(178,220,255,.13),transparent 58%),
+    radial-gradient(140px 90px at 88% -10%,var(--cc-card-glow,rgba(0,0,0,0)),transparent 66%),
+    linear-gradient(155deg,var(--frost-tint-1),var(--frost-tint-2) 52%,var(--frost-tint-3))!important;
+  background-blend-mode:soft-light,normal,normal,normal!important;
+  -webkit-backdrop-filter:blur(var(--frost-blur)) saturate(var(--frost-sat)) brightness(var(--frost-dim))!important;
+  backdrop-filter:blur(var(--frost-blur)) saturate(var(--frost-sat)) brightness(var(--frost-dim))!important;
+  box-shadow:var(--frost-shadow),var(--frost-inner),0 0 34px var(--frost-glow)!important;
+}
+
+/* Stat cards are instruments, not reading cards: same frost, slightly
+   deeper tint so the big numbers stay the brightest thing in the row. */
+#main-content .stat-card{
+  background:
+    var(--frost-noise) center/170px 170px,
+    radial-gradient(120% 100% at 20% -20%,rgba(190,225,255,.12),transparent 60%),
+    linear-gradient(155deg,rgba(18,38,60,.72),rgba(6,15,30,.84))!important;
+  background-blend-mode:soft-light,normal,normal!important;
+  -webkit-backdrop-filter:blur(var(--frost-blur)) saturate(var(--frost-sat)) brightness(var(--frost-dim))!important;
+  backdrop-filter:blur(var(--frost-blur)) saturate(var(--frost-sat)) brightness(var(--frost-dim))!important;
+  box-shadow:var(--frost-shadow),var(--frost-inner),0 0 34px var(--frost-glow)!important;
+}
+
+/* Nested panels: a second glass layer would blur the first one and
+   cost real paint time. Instead they read as inset plates — slightly
+   lighter tint, inner light, no backdrop filter. */
+#main-content :is(.glass-card,.card,.card-sm,.learn-domain-card,.domain-card,.service-card,.pod-cat,.mp-panel,.mission-card,.achievements-card,.challenge-card,.cc-intel-card,.al-panel,.academy-labs,.mt-card,.al-output,.al-library,.cram-card,.keyword-topic)
+  :is(.card,.card-sm,.glass-card,.mp-block,.cram-card){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.20)!important;
+}
+
+/* Secondary rows (podcasts, roadmap days, topic rows) sit inside a
+   frosted parent. Translucent fill + hairline is enough; no extra blur. */
+#main-content :is(.pod-card,.learn-topic-row,[id^="roadmap-day-"]){
+  background:
+    var(--frost-noise) center/160px 160px,
+    linear-gradient(155deg,rgba(28,54,82,.40),rgba(7,18,34,.52))!important;
+  background-blend-mode:soft-light,normal!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:1px solid rgba(180,216,244,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(0,0,0,.18)!important;
+}
+#main-content :is(.pod-card,.learn-topic-row,.service-card,.glass-card):hover{
+  box-shadow:0 24px 62px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.20),0 0 36px var(--frost-glow)!important;
+}
+
+/* Keep identity colours through the uniform frost. */
+#main-content :is(.mission-card,.achievements-card,.mt-card,.cram-card,.keyword-topic,.glass-card.gold-card){--frost-glow:rgba(233,169,47,.09)}
+#main-content :is(.challenge-card){--frost-glow:rgba(139,92,246,.12)}
+#main-content :is(.glass-card.blue-card){--frost-glow:rgba(8,123,255,.11)}
+#main-content .cc-intel-card{--frost-glow:var(--cc-card-glow,rgba(120,178,235,.08))}
+#main-content .stat-card.sc-streak{--frost-glow:rgba(255,153,0,.10)}
+#main-content .stat-card.sc-xp{--frost-glow:rgba(255,176,32,.10)}
+#main-content .stat-card.sc-readiness{--frost-glow:rgba(34,197,94,.10)}
+#main-content .stat-card.sc-practice{--frost-glow:rgba(139,92,246,.10)}
+#main-content :is(.domain-card,.learn-domain-card){
+  box-shadow:var(--frost-shadow),var(--frost-inner),0 0 30px color-mix(in srgb,var(--dc,#6fb7ff) 12%,transparent)!important;
+}
+
+/* ── 2. QUIZ CONTROLS ─────────────────────────────────────────
+   Options are the learner's hands: they must look raised from the
+   card, stay readable, and show hover/selection with a gold edge. */
+#main-content .opt-btn{
+  background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(7,17,34,.38));
+  border-color:rgba(196,226,250,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 10px rgba(0,0,0,.16);
+}
+#main-content .opt-btn:hover:not(:disabled){
+  background:linear-gradient(150deg,rgba(255,202,110,.13),rgba(12,27,50,.42));
+  border-color:rgba(233,169,47,.48);
+  box-shadow:-3px 0 0 rgba(233,169,47,.30),inset 0 1px 0 rgba(255,255,255,.14),0 0 18px rgba(233,169,47,.10);
+}
+#main-content .opt-btn.selected{
+  background:linear-gradient(150deg,rgba(255,196,96,.16),rgba(20,25,28,.44));
+  border-color:rgba(255,196,96,.55);
+  color:#ffe6b0;
+  box-shadow:-3px 0 0 var(--gold),inset 0 1px 0 rgba(255,255,255,.15),0 0 18px rgba(233,169,47,.14);
+}
+#main-content .opt-btn.correct{
+  background:linear-gradient(150deg,rgba(16,201,149,.18),rgba(5,24,22,.55))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 20px rgba(16,201,149,.20)!important;
+}
+#main-content .opt-btn.incorrect{
+  background:linear-gradient(150deg,rgba(239,68,68,.18),rgba(30,8,12,.55))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 20px rgba(239,68,68,.20)!important;
+}
+#main-content .opt-btn.reveal-correct{
+  background:linear-gradient(150deg,rgba(16,201,149,.10),rgba(5,24,22,.45))!important;
+}
+
+/* ── 3. FEEDBACK / RATIONALE PANELS ───────────────────────────
+   These appear exactly when the learner is most fragile: after a
+   wrong answer. Frost them as quiet inset plates with a strong
+   semantic edge, so the reason is the focus — not the background. */
+#main-content :is(.rationale-box,.exp-box,.exp-feynman,.exp-mental-fix,.exp-interview,.interview-tip,.wrong-opt-item,.eww-hero){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.18);
+}
+#main-content .rationale-box{
+  background:linear-gradient(155deg,rgba(10,42,32,.52),rgba(4,16,20,.62));
+  border-color:rgba(16,201,149,.22);
+}
+#main-content .rationale-box.wrong{
+  background:linear-gradient(155deg,rgba(52,12,18,.52),rgba(20,6,12,.62));
+  border-color:rgba(239,68,68,.24);
+}
+#main-content .exp-correct{
+  background:
+    var(--frost-noise) center/160px 160px,
+    radial-gradient(120% 80% at 16% -12%,rgba(52,237,182,.14),transparent 58%),
+    linear-gradient(160deg,rgba(12,52,40,.72),rgba(4,15,28,.84) 60%,rgba(3,10,22,.90))!important;
+  background-blend-mode:soft-light,normal,normal!important;
+  border-color:rgba(16,201,149,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 26px rgba(16,201,149,.08)!important;
+}
+#main-content .exp-wrong{
+  background:
+    var(--frost-noise) center/160px 160px,
+    radial-gradient(120% 80% at 16% -12%,rgba(255,120,120,.12),transparent 58%),
+    linear-gradient(160deg,rgba(44,10,16,.74),rgba(17,6,12,.86) 60%,rgba(7,4,11,.91))!important;
+  background-blend-mode:soft-light,normal,normal!important;
+  border-color:rgba(239,68,68,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 0 26px rgba(239,68,68,.08)!important;
+}
+
+/* Feedback labels are signposts through a long explanation. The metallic
+   page-title pass made them dim on tinted glass, so restore clear,
+   meaning-coded labels inside the answer box: gold for guides,
+   green for correct, red for wrong. */
+#main-content .exp-box .exp-section-label,
+#main-content .eww-label{
+  background-image:none!important;
+  color:#ffe2a0!important;
+  -webkit-text-fill-color:#ffe2a0!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.70)!important;
+}
+#main-content .exp-box .exp-label-ok{
+  color:#57e8b7!important;
+  -webkit-text-fill-color:#57e8b7!important;
+}
+#main-content .exp-box .exp-label-err,
+#main-content .eww-label{
+  color:#ff9b9b!important;
+  -webkit-text-fill-color:#ff9b9b!important;
+}
+#main-content .exp-feynman .exp-feynman-label{
+  background-image:none!important;
+  color:#c3a8ff!important;
+  -webkit-text-fill-color:#c3a8ff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65)!important;
+}
+#main-content .exp-mental-fix .exp-feynman-label{
+  background-image:none!important;
+  color:#ff9b9b!important;
+  -webkit-text-fill-color:#ff9b9b!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65)!important;
+}
+#main-content .exp-interview .exp-feynman-label{
+  background-image:none!important;
+  color:#ffe2a0!important;
+  -webkit-text-fill-color:#ffe2a0!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65)!important;
+}
+
+/* The global reading-text pass turns every span ivory with `!important`.
+   These two labels sit inside #rationale-area, so the second ID restores
+   their meaning colour without touching the reading text around them. */
+#main-content #rationale-area .eww-hero .eww-label{
+  background-image:none!important;
+  color:#ff9b9b!important;
+  -webkit-text-fill-color:#ff9b9b!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.70)!important;
+}
+#main-content #rationale-area .eww-reason .eww-why-tag,
+#main-content #rationale-area .eww-choice b{
+  background-image:none!important;
+  color:#ff9b9b!important;
+  -webkit-text-fill-color:#ff9b9b!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65)!important;
+}
+#main-content .exp-correct-item{
+  background:linear-gradient(145deg,rgba(16,201,149,.10),rgba(4,20,16,.18));
+  border-color:rgba(16,201,149,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#main-content .exp-wrong-item{
+  background:linear-gradient(145deg,rgba(239,68,68,.08),rgba(24,6,10,.20));
+  border-color:rgba(239,68,68,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+#main-content .exp-svc-def{
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(6,16,30,.30));
+  border-left-color:rgba(98,178,255,.38);
+}
+#main-content .eww-hero{
+  background:
+    var(--frost-noise) center/150px 150px,
+    radial-gradient(120% 100% at 18% -15%,rgba(255,120,120,.16),transparent 60%),
+    linear-gradient(155deg,rgba(56,14,20,.58),rgba(20,7,14,.70) 60%,rgba(6,10,20,.74))!important;
+  background-blend-mode:soft-light,normal,normal!important;
+  border-color:rgba(239,68,68,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 30px rgba(239,68,68,.10)!important;
+}
+#main-content .eww-reason{
+  background:linear-gradient(145deg,rgba(0,0,0,.30),rgba(80,10,18,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+#main-content .eww-hook{
+  background:linear-gradient(145deg,rgba(255,196,96,.12),rgba(60,30,4,.24));
+  border-color:rgba(233,169,47,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+
+/* ── 4. FLASHCARDS — the signature frosted object ─────────────
+   Front = cool sapphire: calm attention on the question.
+   Back  = emerald: confirmation and recall reward.
+   Gold/deck colour stays on the integrated chips and story strip,
+   so the card still belongs to its deck while the material is shared. */
+html #main-content .fc3-face{
+  -webkit-backdrop-filter:blur(var(--frost-blur-deep)) saturate(var(--frost-sat)) brightness(.94);
+  backdrop-filter:blur(var(--frost-blur-deep)) saturate(var(--frost-sat)) brightness(.94);
+}
+html #main-content .fc3-front{
+  background:
+    var(--frost-noise) center/170px 170px,
+    radial-gradient(130% 100% at 15% -15%,rgba(120,200,255,.20),transparent 56%),
+    linear-gradient(155deg,rgba(17,38,82,.66),rgba(7,17,40,.74) 55%,rgba(3,9,24,.82))!important;
+  background-blend-mode:soft-light,normal,normal!important;
+  border-color:rgba(96,184,255,.30);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.55),
+    0 0 0 1px rgba(255,255,255,.04),
+    0 0 46px rgba(59,168,255,.10),
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -30px 60px rgba(0,0,0,.24)!important;
+}
+html #main-content .fc3-back{
+  background:
+    var(--frost-noise) center/170px 170px,
+    radial-gradient(130% 100% at 15% -15%,rgba(70,255,200,.16),transparent 58%),
+    linear-gradient(155deg,rgba(7,48,38,.66),rgba(3,24,20,.76) 55%,rgba(2,14,11,.84))!important;
+  background-blend-mode:soft-light,normal,normal!important;
+  border-color:rgba(52,237,182,.32);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.55),
+    0 0 0 1px rgba(255,255,255,.04),
+    0 0 46px rgba(16,201,149,.10),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -30px 60px rgba(0,0,0,.26)!important;
+}
+/* Hidden face costs no blur until it is needed. */
+html #main-content .flashcard-3d:not(.flipped) .fc3-back,
+html #main-content .flashcard-3d.flipped .fc3-front{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+/* Lift the card that is actually facing the learner. */
+@media (hover:hover){
+  .flashcard-3d:hover .flashcard-3d-inner{transform:translateY(-2px)}
+  .flashcard-3d .flashcard-3d-inner{transition:transform .25s ease,box-shadow .25s ease}
+  .flashcard-3d:not(.flipped):hover .fc3-front{
+    box-shadow:0 34px 92px rgba(0,0,0,.60),0 0 56px rgba(70,170,255,.16),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -30px 60px rgba(0,0,0,.22)!important;
+  }
+  .flashcard-3d.flipped:hover .fc3-back{
+    box-shadow:0 34px 92px rgba(0,0,0,.60),0 0 56px rgba(16,201,149,.18),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -30px 60px rgba(0,0,0,.24)!important;
+  }
+}
+
+/* Flashcard micro-surfaces: chips, hint, rationale, story. */
+html #main-content .fc3-domain{
+  background:linear-gradient(135deg,rgba(116,196,255,.16),rgba(58,130,220,.08))!important;
+  border-color:rgba(120,200,255,.30)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 14px rgba(70,160,255,.14)!important;
+}
+html #main-content .fc3-hint{
+  color:#cfe3f7!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(8,22,42,.30))!important;
+  border-color:rgba(196,226,250,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+html #main-content .fc3-option-chip{
+  font-size:.72rem;
+  color:#d7e6f7!important;
+  background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(10,24,44,.30))!important;
+  border:1px solid rgba(196,226,250,.16)!important;
+  border-radius:9px;
+  padding:.22rem .6rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+html #main-content .fc3-rationale{
+  color:#eaf4ee!important;
+  background:linear-gradient(150deg,rgba(10,44,34,.55),rgba(4,20,16,.45))!important;
+  border-color:rgba(52,237,182,.20)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 8px rgba(0,0,0,.18);
+}
+html #main-content .fc3-story{
+  color:#f4e9d2!important;
+  background:
+    var(--frost-noise) center/150px 150px,
+    linear-gradient(150deg,rgba(60,42,8,.58),rgba(30,17,2,.62))!important;
+  background-blend-mode:soft-light,normal!important;
+  border-color:rgba(233,169,47,.28)!important;
+  border-left-color:var(--gold)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 14px rgba(0,0,0,.16);
+}
+/* The <b> inside the clue line is the actual exam trigger. Give it the
+   gold cue using the card's own ID so it outranks the global ivory pass. */
+html #flashcard .fc3-rationale b{
+  background-image:none!important;
+  color:#ffe3a3!important;
+  -webkit-text-fill-color:#ffe3a3!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
+}
+
+/* ── 5. NAVIGATION CHROME ─────────────────────────────────────
+   Heavy frost is functional here: content keeps moving behind the
+   nav, so the chrome must stay stable and clearly separate. */
+.sidebar{
+  background:
+    var(--frost-noise) center/180px 180px,
+    linear-gradient(180deg,rgba(5,13,26,.86),rgba(4,10,22,.90) 55%,rgba(3,8,18,.92))!important;
+  background-blend-mode:soft-light,normal!important;
+  -webkit-backdrop-filter:blur(30px) saturate(var(--frost-sat)) brightness(.92);
+  backdrop-filter:blur(30px) saturate(var(--frost-sat)) brightness(.92);
+  border-right-color:rgba(154,196,232,.16)!important;
+  box-shadow:6px 0 60px rgba(0,0,0,.55),inset -1px 0 0 rgba(255,255,255,.05)!important;
+}
+.sidebar .nav-btn:not(.active){color:rgba(232,242,252,.76)}
+.topbar{
+  background:
+    var(--frost-noise) center/170px 170px,
+    linear-gradient(180deg,rgba(5,13,26,.78),rgba(4,10,22,.84))!important;
+  background-blend-mode:soft-light,normal!important;
+  -webkit-backdrop-filter:blur(30px) saturate(155%) brightness(.94)!important;
+  backdrop-filter:blur(30px) saturate(155%) brightness(.94)!important;
+  border-bottom-color:rgba(180,214,240,.14)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.05),0 12px 40px rgba(0,0,0,.35)!important;
+}
+.bottom-nav{
+  background:
+    var(--frost-noise) center/170px 170px,
+    linear-gradient(180deg,rgba(5,13,26,.86),rgba(3,8,18,.90))!important;
+  background-blend-mode:soft-light,normal!important;
+  -webkit-backdrop-filter:blur(26px) saturate(150%) brightness(.94)!important;
+  backdrop-filter:blur(26px) saturate(150%) brightness(.94)!important;
+  border-top-color:rgba(180,214,240,.14)!important;
+}
+.topbar-user,.topbar-bell{
+  background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(6,16,30,.30))!important;
+  border-color:rgba(196,226,250,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+
+/* ── 6. OVERLAYS / MODALS / COMMAND PALETTE ───────────────────
+   The world must recede when a decision is on screen. Overlay
+   gets more blur and darkness; the panel itself is deep glass. */
+.pmodal-overlay{
+  background:rgba(1,4,12,.78)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(130%)!important;
+  backdrop-filter:blur(18px) saturate(130%)!important;
+}
+.pmodal,.cmd-panel,.focus-card{
+  background:
+    var(--frost-noise) center/170px 170px,
+    radial-gradient(135% 90% at 18% -12%,rgba(178,220,255,.12),transparent 58%),
+    linear-gradient(155deg,rgba(15,32,58,.88),rgba(6,14,28,.92) 55%,rgba(3,8,18,.95))!important;
+  background-blend-mode:soft-light,normal,normal!important;
+  -webkit-backdrop-filter:blur(var(--frost-blur-deep)) saturate(var(--frost-sat)) brightness(.94);
+  backdrop-filter:blur(var(--frost-blur-deep)) saturate(var(--frost-sat)) brightness(.94);
+  box-shadow:0 34px 100px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -30px 60px rgba(0,0,0,.22)!important;
+}
+.cmd-overlay{background:rgba(1,4,12,.74)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
+.focus-overlay{background:radial-gradient(ellipse at 50% 40%,rgba(8,20,45,.92),rgba(1,4,12,.97))!important}
+.toast{
+  background:
+    var(--frost-noise) center/120px 120px,
+    linear-gradient(150deg,rgba(14,28,52,.90),rgba(4,10,22,.94))!important;
+  background-blend-mode:soft-light,normal!important;
+  -webkit-backdrop-filter:blur(24px) saturate(150%)!important;
+  backdrop-filter:blur(24px) saturate(150%)!important;
+  border-color:rgba(196,226,250,.20)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+.pmodal-input,.cmd-input{
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.28);
+}
+
+/* Service search result card — opened from the top command palette. */
+.svc-detail{
+  width:min(560px,92vw)!important;
+  padding:2.1rem 2.2rem 1.55rem!important;
+  overflow:hidden;
+}
+.svc-detail::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,204,112,.72),transparent);
+}
+.svc-detail-x{
+  position:absolute;top:.85rem;right:.85rem;width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;border:1px solid rgba(196,226,250,.16);
+  background:rgba(255,255,255,.05);color:rgba(232,242,252,.72);
+  font-size:.72rem;font-weight:900;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.svc-detail-x:hover{background:rgba(255,153,0,.14);border-color:rgba(255,180,70,.4);color:#FFDFA0}
+.svc-detail .pmodal-label{color:rgba(255,211,120,.88);letter-spacing:.16em;margin-bottom:.55rem}
+.svc-detail .pmodal-title{font-size:1.55rem;line-height:1.25;letter-spacing:-.01em}
+.svc-detail-desc{
+  margin:.7rem 0 1.15rem;color:#EAF4FF;font-size:.94rem;line-height:1.8;
+  font-weight:500;max-width:46ch;
+}
+.svc-detail-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.05rem}
+.svc-detail-actions .btn{font-size:.72rem;padding:.5rem .9rem}
+.svc-detail-foot{
+  margin:0;padding-top:.85rem;border-top:1px solid rgba(196,226,250,.10);
+  font-size:.66rem;line-height:1.6;color:rgba(214,230,246,.58);font-weight:600;
+}
+.svc-detail-foot b{color:rgba(255,211,120,.82)}
+@media (max-width:560px){
+  .svc-detail{width:min(94vw,560px)!important;padding:1.8rem 1.35rem 1.3rem!important}
+  .svc-detail .pmodal-title{font-size:1.32rem;padding-right:1.8rem}
+  .svc-detail-desc{font-size:.88rem}
+}
+
+/* ── 7. SMALL SCREENS ─────────────────────────────────────────
+   Smaller viewports get a smaller blur radius (same look, less GPU)
+   and a slightly deeper tint so text contrast never drops. */
+@media (max-width:900px){
+  :root{--frost-blur:12px;--frost-blur-deep:18px}
+}
+@media (max-width:640px){
+  :root{--frost-blur:10px;--frost-blur-deep:16px;--frost-tint-1:rgba(24,47,74,.64);--frost-tint-2:rgba(9,21,40,.74);--frost-tint-3:rgba(4,11,24,.82)}
+  html #main-content .fc3-face{-webkit-backdrop-filter:blur(var(--frost-blur-deep)) saturate(145%) brightness(.95);backdrop-filter:blur(var(--frost-blur-deep)) saturate(145%) brightness(.95)}
+}
+
+/* ── 8. RESPECT USER SETTINGS & OLD ENGINES ───────────────────
+   If transparency is unwanted or blur is unsupported, trade the
+   effect for opaque, high-contrast surfaces. Readability wins. */
+@media (prefers-reduced-transparency: reduce){
+  #main-content :is(.glass-card,.card,.card-sm,.learn-domain-card,.domain-card,.service-card,.pod-cat,.mp-panel,.mp-block,.mission-card,.achievements-card,.challenge-card,.cc-intel-card,.rec-method-card,.al-panel,.academy-labs,.lab-guide,.lab-review,.mt-card,.al-output,.al-library,.academy-mission-bar,.cram-card,.keyword-topic,.silk-lab,.stat-card),
+  .sidebar,.topbar,.bottom-nav,.pmodal,.cmd-panel,.focus-card{
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    background:linear-gradient(155deg,#12243a,#07111f)!important;
+  }
+  html #main-content .fc3-front{background:linear-gradient(155deg,#0d2148,#040b1e)!important}
+  html #main-content .fc3-back{background:linear-gradient(155deg,#073226,#02120e)!important}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  #main-content :is(.glass-card,.card,.card-sm,.learn-domain-card,.domain-card,.service-card,.pod-cat,.mp-panel,.mp-block,.mission-card,.achievements-card,.challenge-card,.cc-intel-card,.rec-method-card,.al-panel,.academy-labs,.lab-guide,.lab-review,.mt-card,.al-output,.al-library,.academy-mission-bar,.cram-card,.keyword-topic,.silk-lab,.stat-card),
+  .sidebar,.topbar,.bottom-nav,.pmodal,.cmd-panel,.focus-card{
+    background:linear-gradient(155deg,rgba(16,32,54,.97),rgba(4,11,24,.99))!important;
+  }
+  html #main-content .fc3-front{background:linear-gradient(155deg,#0d2148,#040b1e)!important}
+  html #main-content .fc3-back{background:linear-gradient(155deg,#073226,#02120e)!important}
+}
+html[data-effects=off] :is(.sidebar,.topbar,.bottom-nav,.pmodal,.cmd-panel,.focus-card),
+html[data-effects=off] #main-content :is(.glass-card,.card,.card-sm,.learn-domain-card,.domain-card,.service-card,.pod-cat,.mp-panel,.mp-block,.mission-card,.achievements-card,.challenge-card,.cc-intel-card,.rec-method-card,.al-panel,.academy-labs,.lab-guide,.lab-review,.mt-card,.al-output,.al-library,.academy-mission-bar,.cram-card,.keyword-topic,.silk-lab,.stat-card){
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html[data-effects=off] #main-content :is(.fc3-face){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
