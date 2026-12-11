@@ -2878,7 +2878,6 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 
 <!-- Data / logic scripts (moved out of <head> so body paints before heavy JS parses) -->
 <script src="questions.js?v=2"></script>
-<script src="external-questions.js?v=3"></script>
 <script src="exam-bank.js?v=3"></script>
 <script src="flashcards.js"></script>
 <script src="studyplan.js"></script>
@@ -2990,7 +2989,6 @@ const _bootHash = (location.hash||'').replace('#','').trim();
 // ═══════════════════════════════════════════════════════════════
 //  MERGE QUESTIONS
 // ═══════════════════════════════════════════════════════════════
-if(window.EXTERNAL_QUESTIONS) window.QUESTIONS=window.QUESTIONS.concat(window.EXTERNAL_QUESTIONS);
 if(window.EXAM_BANK_QUESTIONS) window.QUESTIONS=window.QUESTIONS.concat(window.EXAM_BANK_QUESTIONS);
 window.QUESTIONS=window.QUESTIONS.concat(window.MASTERY_QUESTIONS||[]);
 
@@ -2999,7 +2997,7 @@ window.QUESTIONS=window.QUESTIONS.concat(window.MASTERY_QUESTIONS||[]);
 // ═══════════════════════════════════════════════════════════════
 const SVC={'Management Console':'a web-based UI for managing AWS services','AWS CLI':'a command-line tool for scripting AWS operations','AWS SDK':'libraries for calling AWS from app code in many languages','AWS API':'the low-level REST interface for AWS services','EC2':'virtual servers you manage — you control the OS, apps and config. It is IaaS.','Amazon EC2':'virtual servers you manage — you control the OS, apps and config. It is IaaS.','EC2 Auto Scaling':'automatically adds or removes EC2 instances based on demand','Auto Scaling':'automatically adds or removes EC2 instances based on demand','S3':'object storage — files in buckets, accessed via HTTP, virtually unlimited, 99.999999999% durable','Amazon S3':'object storage — files in buckets, accessed via HTTP, virtually unlimited','EBS':'block storage attached to one EC2 instance like a virtual hard drive, tied to one AZ','Amazon EBS':'block storage attached to one EC2 instance like a virtual hard drive, tied to one AZ','EFS':'managed NFS file system mountable by many EC2 instances at once, auto-scales','Amazon EFS':'managed NFS file system mountable by many EC2 instances at once, auto-scales','Instance Store':'ephemeral storage on the EC2 host — data is lost when the instance stops or terminates','RDS':'managed relational database — AWS handles patching, backups, failover. Supports MySQL, PostgreSQL, Oracle, SQL Server','Amazon RDS':'managed relational database — AWS handles patching, backups, failover','Aurora':'AWS cloud-native relational DB, MySQL/PostgreSQL compatible, 5x MySQL throughput, auto-replicates across 3 AZs','Amazon Aurora':'AWS cloud-native relational DB, MySQL/PostgreSQL compatible, 5x MySQL throughput','DynamoDB':'managed serverless NoSQL database — key-value and document, single-digit ms latency, auto-scales','Amazon DynamoDB':'managed serverless NoSQL database — key-value and document, single-digit ms latency','Redshift':'petabyte-scale data warehouse for analytical SQL on large datasets','Amazon Redshift':'petabyte-scale data warehouse for analytical SQL on large datasets','ElastiCache':'managed in-memory cache (Redis/Memcached) that reduces database read load','Amazon ElastiCache':'managed in-memory cache (Redis/Memcached) that reduces database read load','DAX':'DynamoDB Accelerator — in-memory cache for DynamoDB, microsecond latency','Lambda':'serverless compute — runs code on events, no server management, pay per execution','AWS Lambda':'serverless compute — runs code on events, no server management, pay per execution','ECS':'container orchestration — runs Docker containers on EC2 or Fargate','Amazon ECS':'container orchestration — runs Docker containers on EC2 or Fargate','EKS':'managed Kubernetes — AWS runs the control plane, you manage worker nodes','Amazon EKS':'managed Kubernetes — AWS runs the control plane, you manage worker nodes','Fargate':'serverless container runtime — AWS manages infrastructure, you define the container task','AWS Fargate':'serverless container runtime — AWS manages infrastructure, you define the container task','Elastic Beanstalk':'PaaS — upload code, AWS handles deployment, scaling, load balancing, monitoring','AWS Elastic Beanstalk':'PaaS — upload code, AWS handles deployment, scaling, load balancing, monitoring','Lightsail':'simplified VPS with pre-configured instances — easiest way to launch a simple website','Amazon Lightsail':'simplified VPS with pre-configured instances — easiest way to launch a simple website','VPC':'virtual private cloud — your isolated network in AWS where you define IP ranges and subnets','Amazon VPC':'virtual private cloud — your isolated network in AWS where you define IP ranges and subnets','Security Group':'stateful firewall at the instance level — allow rules only, return traffic auto-allowed','Network ACL':'stateless firewall at the subnet level — allow AND deny rules, must explicitly allow return traffic','NACL':'stateless firewall at the subnet level — allow AND deny rules, return traffic NOT auto-allowed','Route 53':'managed DNS service — domain registration, health checks, routing policies (latency, geolocation, failover)','Amazon Route 53':'managed DNS service — domain registration, health checks, routing policies','CloudFront':'CDN — caches content at edge locations globally to reduce latency for users','Amazon CloudFront':'CDN — caches content at edge locations globally to reduce latency for users','Elastic Load Balancing':'distributes traffic across targets (EC2, containers, Lambda) with health checks','ELB':'distributes traffic across targets (EC2, containers, Lambda) with health checks','Application Load Balancer':'Layer 7 load balancer — routes HTTP/HTTPS by URL path, host, headers','ALB':'Layer 7 load balancer — routes HTTP/HTTPS by URL path, host, headers','Network Load Balancer':'Layer 4 load balancer for TCP/UDP — ultra-high performance','NLB':'Layer 4 load balancer for TCP/UDP — ultra-high performance','SQS':'managed message queue — decouples components, one consumer per message, messages persist until processed','Amazon SQS':'managed message queue — decouples components, one consumer per message','SNS':'pub/sub notifications — fans out one message to many subscribers (email, SMS, Lambda, SQS)','Amazon SNS':'pub/sub notifications — fans out one message to many subscribers','Kinesis':'real-time data streaming for IoT, clickstreams, log aggregation at massive scale','Amazon Kinesis':'real-time data streaming for IoT, clickstreams, log aggregation at massive scale','CloudTrail':'records all API calls — audit trail showing who did what, when, from where. Logs go to S3','AWS CloudTrail':'records all API calls — audit trail showing who did what, when, from where','CloudWatch':'monitoring — collects metrics, stores logs, creates dashboards, triggers alarms on thresholds','Amazon CloudWatch':'monitoring — collects metrics, stores logs, creates dashboards, triggers alarms','Config':'records resource configuration changes over time, evaluates against compliance rules','AWS Config':'records resource configuration changes over time, evaluates against compliance rules','Trusted Advisor':'best-practice recommendations across cost, performance, security, fault tolerance, service limits','AWS Trusted Advisor':'best-practice recommendations across cost, performance, security, fault tolerance, service limits','Inspector':'automated vulnerability scanning for EC2 instances and ECR container images','Amazon Inspector':'automated vulnerability scanning for EC2 instances and ECR container images','GuardDuty':'ML-based threat detection — analyses CloudTrail, VPC Flow Logs, DNS logs for suspicious activity','Amazon GuardDuty':'ML-based threat detection — analyses CloudTrail, VPC Flow Logs, DNS logs','Macie':'ML-based discovery and classification of sensitive data (PII) in S3','Amazon Macie':'ML-based discovery and classification of sensitive data (PII) in S3','Security Hub':'aggregates security findings from GuardDuty, Inspector, Macie into one dashboard','AWS Security Hub':'aggregates security findings from GuardDuty, Inspector, Macie into one dashboard','Shield':'DDoS protection — Standard is free and automatic, Advanced costs ~$3000/month','AWS Shield':'DDoS protection — Standard is free and automatic, Advanced costs ~$3000/month','WAF':'web application firewall — blocks SQL injection, XSS at Layer 7','AWS WAF':'web application firewall — blocks SQL injection, XSS at Layer 7','KMS':'managed encryption key service — create, store, rotate, delete keys. Integrates with S3, RDS, EBS','AWS KMS':'managed encryption key service — create, store, rotate, delete keys','CloudHSM':'dedicated single-tenant HSM for FIPS 140-2 Level 3 compliance','AWS CloudHSM':'dedicated single-tenant HSM for FIPS 140-2 Level 3 compliance','Secrets Manager':'stores and auto-rotates secrets (DB passwords, API keys) via Lambda','AWS Secrets Manager':'stores and auto-rotates secrets (DB passwords, API keys) via Lambda','Certificate Manager':'provisions and manages SSL/TLS certificates for CloudFront and Load Balancers — free with AWS services','ACM':'provisions and manages SSL/TLS certificates — free with AWS services','Artifact':'self-service portal for downloading compliance reports (SOC, ISO, PCI) and agreements','AWS Artifact':'self-service portal for downloading compliance reports (SOC, ISO, PCI)','IAM':'Identity and Access Management — users, groups, roles, policies. Controls who can access what','AWS IAM':'Identity and Access Management — users, groups, roles, policies','IAM Role':'temporary credentials for AWS services or cross-account access — no permanent keys','IAM User':'long-term identity with password and/or access keys','IAM Group':'collection of users — attach a policy once, all members inherit it','IAM Policy':'JSON document defining permissions','MFA':'Multi-Factor Authentication — second factor on top of password for extra security','Cognito':'user authentication for web/mobile apps — supports social providers via identity pools','Amazon Cognito':'user authentication for web/mobile apps — supports social providers via identity pools','Organizations':'groups multiple accounts into hierarchy with consolidated billing and SCP guardrails','AWS Organizations':'groups multiple accounts into hierarchy with consolidated billing and SCP guardrails','SCP':'Service Control Policy — organisation-level guardrail that overrides even AdministratorAccess','Control Tower':'automates landing zone setup — secure multi-account environment with built-in guardrails','AWS Control Tower':'automates landing zone setup — secure multi-account environment with built-in guardrails','CloudFormation':'Infrastructure as Code — define resources in JSON/YAML templates, CloudFormation provisions them as a stack','AWS CloudFormation':'Infrastructure as Code — define resources in JSON/YAML templates','Snowball':'physical device for offline data transfer — AWS ships it, you load data, ship it back. For 50-80TB','AWS Snowball':'physical device for offline data transfer — AWS ships it, you load data, ship it back','Snowmobile':'shipping container for exabyte-scale data transfer to AWS. For 100PB+ migrations','Storage Gateway':'hybrid storage — connects on-premises apps to cloud storage, caches locally','AWS Storage Gateway':'hybrid storage — connects on-premises apps to cloud storage','Direct Connect':'dedicated private physical network connection to AWS — bypasses the public internet','AWS Direct Connect':'dedicated private physical network connection to AWS','Transit Gateway':'connects multiple VPCs and on-premises networks through a central hub','Athena':'serverless SQL queries directly on S3 data — no loading into a database needed','Amazon Athena':'serverless SQL queries directly on S3 data — no loading needed','Glue':'serverless ETL — discovers, prepares and combines data for analytics','AWS Glue':'serverless ETL — discovers, prepares and combines data for analytics','SageMaker':'fully managed ML platform — build, train and deploy models','Amazon SageMaker':'fully managed ML platform — build, train and deploy models','Cost Explorer':'visualises and analyses historical AWS spending with charts and forecasts','AWS Cost Explorer':'visualises and analyses historical AWS spending with charts and forecasts','Budgets':'sets cost/usage thresholds and sends alerts when breached','AWS Budgets':'sets cost/usage thresholds and sends alerts when breached','Pricing Calculator':'estimates AWS costs before deployment by modelling expected usage','Consolidated Billing':'combines multiple accounts into one bill, aggregates usage for volume discounts','NAT Gateway':'allows private subnet resources to access internet outbound without allowing inbound','Internet Gateway':'allows VPC instances to communicate with the public internet','Global Accelerator':'improves availability and performance using the AWS backbone network','Backup':'centralised automated backup service across AWS services','ECR':'Elastic Container Registry — managed Docker image registry','Amazon ECR':'Elastic Container Registry — managed Docker image registry','X-Ray':'distributed tracing — tracks requests through your app to find performance issues','Systems Manager':'operational management for EC2 and hybrid — patch management, automation','DMS':'Database Migration Service — migrates databases to AWS with minimal downtime','Rekognition':'image/video analysis API — face detection, object recognition','Amazon Rekognition':'image/video analysis API — face detection, object recognition','CodePipeline':'CI/CD pipeline orchestration — build, test, deploy stages'};
 
-// Extra service definitions for the external question bank. These fill gaps so that
+// Extra service definitions for the authored question banks. These fill gaps so that
 // "why this option is wrong" and memory hooks name the real service instead of a generic line.
 // Existing definitions win — this only adds keys that are missing.
 const SVC_EXTRA={
@@ -3319,12 +3317,13 @@ function genWrongRationale(q){
     const cat=wrongKey?svcCategory(wrongKey):null;
     let correctCat=null;
     for(const ct of correctTexts){ const ck=svcNameOfOptText(ct); if(ck) correctCat=svcCategory(ck); }
+    const correctLabel=correctTexts.map(t=>t.replace(/[.\s]+$/,'')).join(' or ');
     if(wrongKey && correctCat && cat && cat!==correctCat){
-      why=`${wrongKey} — ${SVC[wrongKey]}. It belongs to the ${cat} category, but this question is looking for the ${correctCat} answer, so it cannot satisfy the requirement here.`;
+      why=`${wrongKey} — ${SVC[wrongKey]}. It belongs to the ${cat} category, but this question asks for the ${correctCat} answer (${correctLabel}), so it cannot satisfy the requirement.`;
     } else if(wrongKey){
-      why=`${wrongKey} — ${SVC[wrongKey]}. It can be related to the topic, but the question asks for a specific capability that does not match the requirement stated in the stem, so it is the trap option.`;
+      why=`${wrongKey} — ${SVC[wrongKey]}. The option "${text.replace(/[.\s]+$/,'')}" is offered by ${wrongKey}, but the question asks for ${correctLabel}; that specific capability is what answers the stem.`;
     } else {
-      why=`"${text}" is plausible but does not address the specific requirement in the question stem. The correct option is the one that matches the scenario's key constraint.`;
+      why=`"${text.replace(/[.\s]+$/,'')}" is plausible, but the question asks for ${correctLabel}; this option does not provide that specific capability.`;
     }
     result[letter]=why;
   }
@@ -4850,7 +4849,6 @@ function renderPracticeMenu(){
   return `<div class="practice-header"><h1>🎯 Practice</h1></div>
   <div class="sub-tabs" id="practice-subtabs">
     <button class="sub-tab active" data-stab="by-domain">By Domain</button>
-    <button class="sub-tab" data-stab="exams">Practice Exams</button>
     <button class="sub-tab" data-stab="visuals">🗺️ Cloud Map</button>
     <button class="sub-tab" data-stab="keywords">🔑 Exam Keywords</button>
     <button class="sub-tab" data-stab="terms">📖 Key Terms</button>
@@ -4892,26 +4890,6 @@ function renderPracticeByDomain(){
     }).join('')}
   </div>`;
 }
-function renderPracticeExams(){
-  const examSources={};
-  window.QUESTIONS.forEach(q=>{if(q.source){const m=q.source.match(/exam-(\d+)/);if(m){const n=parseInt(m[1]);if(!examSources[n])examSources[n]={num:n,questions:[],attempted:0,correct:0};examSources[n].questions.push(q);const p=progress[q.id];if(p&&p.attempts>0){examSources[n].attempted++;examSources[n].correct+=p.correct;}}}});
-  const exams=Object.values(examSources).sort((a,b)=>a.num-b.num);
-  if(exams.length===0) return `<div class="card-sm"><p class="muted">No practice exams loaded.</p></div>`;
-  return `<div class="card-sm" style="margin-bottom:1rem"><h2>Practice Exams 1–${exams.length}</h2><p class="muted" style="font-size:.85rem">${window.EXTERNAL_QUESTIONS?window.EXTERNAL_QUESTIONS.length:0} questions across ${exams.length} exams.</p></div>
-  <div class="grid-2">
-    ${exams.map(e=>{const acc=e.attempted>0?Math.round(e.correct/e.attempted*100):null;return `<div class="card-sm">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem"><span style="font-weight:800">Exam ${e.num}</span>${acc!==null?`<span style="font-weight:800;color:${acc>=80?'var(--ok)':acc>=60?'var(--gold)':'var(--red)'}">${acc}%</span>`:''}</div>
-      <div class="muted" style="margin-bottom:.5rem">${e.questions.length} questions</div>
-      <button class="btn btn-primary btn-sm" onclick="startPracticeExam(${e.num})">Start Exam ${e.num} →</button>
-    </div>`;}).join('')}
-  </div>`;
-}
-function startPracticeExam(num){
-  const qs=shuffle(window.QUESTIONS.filter(q=>q.source&&q.source.includes(`exam-${num}`)));
-  if(!qs.length){toast('No questions found.','err');return;}
-  runQuiz(qs,'practice',onPracticeComplete);
-}
-
 // ═══════════════════════════════════════════════════════════════
 //  UNIVERSE
 // ═══════════════════════════════════════════════════════════════
@@ -5684,7 +5662,7 @@ function wrongAnswerReason(q,letter,wrongRationale){
   const chosenText=((q.options.find(o=>o.startsWith(letter+'.'))||'').replace(/^[A-E]\.\s*/,'')).trim();
   const base=(wrongRationale&&wrongRationale[letter])||'';
   if(base) return base;
-  const svcName=null;
+  let svcName=null;
   for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(chosenText.includes(key)){svcName=key;break;}}
   if(svcName) return `${svcName} — ${SVC[svcName]}. That is real AWS, but it does not answer what this question is asking for, so it is the trap option.`;
   return `"${chosenText}" is a plausible-sounding option, but it does not satisfy the exact requirement in the question stem. The correct option is the one that matches the scenario's key constraint.`;
@@ -5725,10 +5703,20 @@ function keywordCluesFor(q){
 }
 function buildMemoryHook(q){
   const stem=(q.stem||'').toLowerCase();
-  for(const [pattern,answer] of EXAM_PATTERNS){try{if(stem.match(pattern)) return answer;}catch(e){}}
   const correctOpt=q.options.find(o=>q.correct.some(c=>o.startsWith(c+'.')))||'';
   const text=correctOpt.replace(/^[A-E]\.\s*/,'');
-  for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(text.includes(key)) return `${key} — ${SVC[key]}`;}
+  let correctKey=null;
+  for(const key of Object.keys(SVC).sort((a,b)=>b.length-a.length)){if(text.includes(key)){correctKey=key;break;}}
+  if(correctKey){
+    for(const [pattern,answer] of EXAM_PATTERNS){
+      const svcName=(answer.split(' —')[0]||'').trim();
+      const same=svcName===correctKey||answer.startsWith(correctKey)||svcName.endsWith(correctKey)||correctKey.endsWith(svcName);
+      if(!same) continue;
+      try{if(stem.match(pattern)) return answer;}catch(e){}
+    }
+    return `${correctKey} — ${SVC[correctKey]}`;
+  }
+  for(const [pattern,answer] of EXAM_PATTERNS){try{if(stem.match(pattern)) return answer;}catch(e){}}
   // No pattern or service-dictionary match: reuse the synthesised rationale so the hook
   // still names the actual answer instead of a generic "remember this keyword" line.
   let rat='';
@@ -5827,7 +5815,7 @@ function submitQuizAnswer(chosen){
       const chosenWrong=chosen.filter(l=>!q.correct.includes(l));
       if(!chosenWrong.length) return '';
       const correctLetters=q.correct;
-      const correctText=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.'))).map(o=>o.replace(/^[A-E]\.\s*/,'')).join('; ')||'';
+      const correctText=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.'))).map(o=>o.replace(/^[A-E]\.\s*/,'').replace(/[.\s]+$/,'')).join('; ')||'';
       const rows=chosenWrong.map(l=>{
         const t=((q.options.find(o=>o.startsWith(l+'.'))||'').replace(/^[A-E]\.\s*/,'')).trim();
         return `<div class="eww-choice">You chose <b>${l} — ${t}</b></div>
@@ -6220,7 +6208,6 @@ function attachTabListeners(tab){
         const stab=btn.dataset.stab,content=document.getElementById('practice-content');
         if(stab==='by-domain') content.innerHTML=renderPracticeByDomain();
         else if(stab==='due') content.innerHTML=renderPracticeDue();
-        else if(stab==='exams') content.innerHTML=renderPracticeExams();
         else if(stab==='visuals') content.innerHTML=renderUniverse();
         else if(stab==='keywords') content.innerHTML=renderExamKeywords();
         else if(stab==='terms') content.innerHTML=renderKeyTerms();

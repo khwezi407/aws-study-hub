@@ -112,10 +112,12 @@ podcast-data.json     # episode scripts (source)
 podcast-audio/ep*.mp3 # 8 episode tracks
 gen_podcast.py        # regenerates audio + timing (needs edge-tts)
 coach.js              # guided 10-Minute Win
-questions.js / external-questions.js  # question bank
+questions.js / exam-bank.js  # original question banks
 flashcards.js / studyplan.js          # decks + study plan
 _serve.js             # tiny local static server
 ```
+
+Third-party question banks are not bundled. The app ships only the question sets in `questions.js` and `exam-bank.js`.
 
 All progress is stored in `localStorage` (keys prefixed `clf_`). Nothing leaves the browser.
 

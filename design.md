@@ -7,7 +7,7 @@ AWS Study Hub/
 ├── theme-v3.css          # "Studio" layer: depth, light, 3D icon tiles
 ├── premium.js            # Mission timeline, command palette, focus mode, cram sheet
 ├── questions.js          # Authored question bank (window.QUESTIONS)
-├── external-questions.js # Additional bank, merged at load
+├── exam-bank.js          # Authored CLF-C02 supplement bank, merged at load
 ├── flashcards.js         # window.FLASHCARD_DECKS
 ├── studyplan.js          # window.STUDY_PLAN (9-day exam sprint)
 ├── requirements.md
