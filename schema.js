@@ -1210,24 +1210,88 @@
     });
   }
 
-  function toggleNavGroup(group) {
-    const el = document.querySelector('.nav-group[data-group="' + group + '"]');
-    if (!el) return;
-    if (el.classList.contains('open')) {
-      el.classList.remove('open');
-      const head = el.querySelector('.nav-group-head');
-      if (head) head.setAttribute('aria-expanded', 'false');
-      return;
-    }
+  function updateSubmenuBackdrop() {
+    const anyOpen = !!document.querySelector('.nav-group.open') || !!document.querySelector('.nav-group-items.is-flyout-open');
+    document.documentElement.classList.toggle('submenu-open', anyOpen);
+  }
+
+  function positionNavFlyout(panel, head) {
+    if (!panel || !head) return;
+    const r = head.getBoundingClientRect();
+    const left = Math.min(r.right + 8, window.innerWidth - 290);
+    // measure after it's visible
+    const ph = panel.offsetHeight || 300;
+    const top = Math.max(12, Math.min(r.top, window.innerHeight - ph - 12));
+    panel.style.left = left + 'px';
+    panel.style.top = top + 'px';
+  }
+
+  function _returnFlyout(panel) {
+    if (!panel || !panel._navGroupHome) return;
+    const home = panel._navGroupHome;
+    if (home.parentNode) home.parentNode.insertBefore(panel, home.nextSibling);
+    else home.appendChild && home.appendChild(panel);
+    panel._navGroupHome = null;
+  }
+
+  function closeAllNavGroups() {
+    // Return any portaled flyout panels back to their group
+    document.querySelectorAll('.nav-group-items.is-flyout-open').forEach(p => {
+      p.classList.remove('is-flyout-open');
+      p.style.left = '';
+      p.style.top = '';
+      _returnFlyout(p);
+    });
     document.querySelectorAll('.nav-group').forEach(g => {
       g.classList.remove('open');
       const h = g.querySelector('.nav-group-head');
       if (h) h.setAttribute('aria-expanded', 'false');
     });
-    el.classList.add('open');
-    const head = el.querySelector('.nav-group-head');
-    if (head) head.setAttribute('aria-expanded', 'true');
+    updateSubmenuBackdrop();
   }
+
+  function toggleNavGroup(group) {
+    const el = document.querySelector('.nav-group[data-group="' + group + '"]');
+    if (!el) return;
+    const wasOpen = el.classList.contains('open');
+    closeAllNavGroups();
+    if (wasOpen) return;
+
+    const panel = el.querySelector('.nav-group-items');
+    const head = el.querySelector('.nav-group-head');
+    if (!panel || !head) return;
+
+    el.classList.add('open');
+    if (head) head.setAttribute('aria-expanded', 'true');
+
+    // Portal the panel to body so it escapes sidebar overflow clipping
+    if (!panel._navGroupHome) {
+      const placeholder = document.createComment('nav-flyout-home-' + group);
+      panel.parentNode.insertBefore(placeholder, panel);
+      panel._navGroupHome = placeholder;
+    }
+    document.body.appendChild(panel);
+    panel.classList.add('is-flyout-open');
+
+    // Position after display
+    positionNavFlyout(panel, head);
+    // Reposition once more after layout settles
+    requestAnimationFrame(() => positionNavFlyout(panel, head));
+
+    updateSubmenuBackdrop();
+  }
+
+  // Close submenu when clicking the frost backdrop
+  document.addEventListener('click', function(e) {
+    const backdrop = document.getElementById('sidebar-backdrop');
+    if (backdrop && e.target === backdrop) closeAllNavGroups();
+  });
+
+  // Close submenu when a menu item inside it is clicked
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.nav-group-items .nav-btn');
+    if (btn) closeAllNavGroups();
+  });
 
   /* ── Inject the loop into existing pages ───────────────────── */
   function injectToday(main) {
