@@ -1293,6 +1293,38 @@
     if (btn) closeAllNavGroups();
   });
 
+  // Auto-open submenu on hover (desktop sidebar)
+  let _navHoverCloseTimer = null;
+  function _clearNavHoverClose(){ if(_navHoverCloseTimer){ clearTimeout(_navHoverCloseTimer); _navHoverCloseTimer = null; } }
+  function _scheduleNavHoverClose(){ _clearNavHoverClose(); _navHoverCloseTimer = setTimeout(() => { closeAllNavGroups(); }, 260); }
+
+  document.addEventListener('mouseover', function(e) {
+    const head = e.target.closest && e.target.closest('.nav-group-head[data-group]');
+    if (head) {
+      const group = head.dataset.group;
+      if (!group) return;
+      _clearNavHoverClose();
+      const g = head.closest('.nav-group');
+      if (g && !g.classList.contains('open')) toggleNavGroup(group);
+      return;
+    }
+    const panel = e.target.closest && e.target.closest('.nav-group-items');
+    if (panel) _clearNavHoverClose();
+  });
+
+  document.addEventListener('mouseout', function(e) {
+    const head = e.target.closest && e.target.closest('.nav-group-head[data-group]');
+    const panel = e.target.closest && e.target.closest('.nav-group-items');
+    if (!head && !panel) return;
+    const to = e.relatedTarget;
+    // Still inside same head/panel
+    if (head && to && head.contains(to)) return;
+    if (panel && to && panel.contains(to)) return;
+    // Moving between head and panel -> keep open
+    if (to && to.closest && (to.closest('.nav-group-items') || to.closest('.nav-group-head[data-group]'))) return;
+    _scheduleNavHoverClose();
+  });
+
   /* ── Inject the loop into existing pages ───────────────────── */
   function injectToday(main) {
     const old = document.getElementById('schema-today');
