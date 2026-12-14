@@ -1336,7 +1336,8 @@
   function syncNavGroups(tab) {
     let active = '';
     Object.keys(NAV_GROUPS).forEach(g => { if (NAV_GROUPS[g].includes(tab)) active = g; });
-    // Return any portaled flyout panels before resetting group state.
+    // Close/return any portaled flyout panels on navigation. Do NOT auto-open
+    // the active group's flyout (that leaves a fixed panel stuck at 0,0).
     document.querySelectorAll('.nav-group-items.is-flyout-open').forEach(p => {
       p.classList.remove('is-flyout-open');
       p.style.left = '';
@@ -1344,12 +1345,12 @@
       _returnFlyout(p);
     });
     document.querySelectorAll('.nav-group').forEach(group => {
-      const open = group.dataset.group === active;
-      group.classList.toggle('open', open);
+      const isActiveGroup = group.dataset.group === active;
+      group.classList.remove('open');
       const head = group.querySelector('.nav-group-head');
       if (head) {
-        head.classList.toggle('is-active', open);
-        head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        head.classList.toggle('is-active', isActiveGroup);
+        head.setAttribute('aria-expanded', 'false');
       }
     });
     updateSubmenuBackdrop();
