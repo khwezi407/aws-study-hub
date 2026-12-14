@@ -1336,6 +1336,13 @@
   function syncNavGroups(tab) {
     let active = '';
     Object.keys(NAV_GROUPS).forEach(g => { if (NAV_GROUPS[g].includes(tab)) active = g; });
+    // Return any portaled flyout panels before resetting group state.
+    document.querySelectorAll('.nav-group-items.is-flyout-open').forEach(p => {
+      p.classList.remove('is-flyout-open');
+      p.style.left = '';
+      p.style.top = '';
+      _returnFlyout(p);
+    });
     document.querySelectorAll('.nav-group').forEach(group => {
       const open = group.dataset.group === active;
       group.classList.toggle('open', open);
@@ -1345,6 +1352,7 @@
         head.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
     });
+    updateSubmenuBackdrop();
   }
 
   function updateSubmenuBackdrop() {
