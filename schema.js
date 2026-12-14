@@ -939,6 +939,7 @@
         ${cardHTML(s, { actions: false })}
         <div class="schema-focus-actions">
           <button type="button" class="btn btn-secondary" onclick="SCHEMA.speakCurrent()">🔊 Listen</button>
+        <button type="button" class="btn btn-secondary" onclick="SCHEMA.compareCurrent()">⇄ Compare trap</button>
           <button type="button" class="btn schema-rate again" onclick="SCHEMA.rateFocus(1)">1 · Again</button>
           <button type="button" class="btn schema-rate got" onclick="SCHEMA.rateFocus(2)">2 · Got it</button>
           <button type="button" class="btn schema-rate mastered" onclick="SCHEMA.rateFocus(4)">3 · Mastered</button>
@@ -1033,6 +1034,13 @@
     }
     try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { }
     state.focus = null;
+  }
+
+  function compareCurrent() {
+    const f = state.focus;
+    if (!f || f.done) return;
+    const s = f.deck[f.idx];
+    if (s) openCompare(s.name);
   }
 
   function speakCurrent() {
@@ -1504,7 +1512,7 @@
     renderSchemaLibrary, filterLibrary, setDomain, toggleGroup, expandAll, openLibrary,
     compareLine, compareHTML, openCompare, closeCompare, renderCompare,
     findMention, explainHTML,
-    focus, reveal, rateFocus, nextFocus, prevFocus, closeFocus, finishFocus, speakCurrent,
+    focus, reveal, rateFocus, nextFocus, prevFocus, closeFocus, finishFocus, speakCurrent, compareCurrent,
     focusDue, todayHTML, todayStart, duePanelHTML, progressPanelHTML, roadmapPanelHTML,
     stats, masteryFor, rate, recordQuestion, afterTabRender, syncNavGroups,
     get state() { return state; }
