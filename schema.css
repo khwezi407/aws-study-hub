@@ -713,6 +713,12 @@
 .schema-drill-banner .btn{font-size:.68rem;padding:.38rem .75rem}
 
 /* ── RESPONSIVE ─────────────────────────────────────────────── */
+/* -- Connect / Trap boxes (schema learning method) -- */
+.schema-box-join{border-color:rgba(59,168,255,.28);background:linear-gradient(180deg,rgba(59,168,255,.07),rgba(255,255,255,.018))}
+.schema-box-join .schema-box-title{color:#9ad2ff}
+.schema-box-trap{border-color:rgba(255,176,32,.28);background:linear-gradient(180deg,rgba(255,176,32,.07),rgba(255,255,255,.018))}
+.schema-box-trap .schema-box-title{color:#ffd27a}
+
 @media(max-width:900px){
   .schema-grid{grid-template-columns:1fr 1fr}
   .schema-grid .schema-box:first-child{grid-column:1/-1}

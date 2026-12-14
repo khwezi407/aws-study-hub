@@ -197,6 +197,88 @@
     }
   };
 
+
+  // Schema-learning overlay (connect-the-dots): families, joins, traps.
+  // Keeps existing profiles and adds relationship fields for exam discrimination.
+  const SCHEMA_LINKS = {
+    'AWS CloudTrail': {
+      tagline:'CCTV for your AWS account — who did what, from where, when',
+      what:'Records every API call in the account: who made it, from which IP, when, and what parameters were used. The audit trail for governance and investigations.',
+      when:['Investigate "who deleted/changed this resource?"','Compliance or security audit trail','Detect unusual API activity (pair with GuardDuty)'],
+      notFor:['Performance/CPU metrics (CloudWatch)','Resource configuration history/compliance state (AWS Config)','Real-time threat blocking (WAF/Shield)'],
+      connectsWith:['S3 (store logs)', 'CloudWatch Logs', 'Athena (query logs)', 'GuardDuty', 'Organizations'],
+      dontConfuse:['CloudWatch = app health/metrics/alarms', 'AWS Config = configuration history & compliance', 'GuardDuty = threat detection from logs'],
+      trick:'CloudTrail = WHO DID WHAT. CloudWatch = IS IT SICK? Config = WAS IT CONFIGURED RIGHT?'
+    },
+    'Amazon CloudWatch': {
+      tagline:'ICU monitor for AWS — metrics, logs, alarms',
+      what:'Collects metrics, logs, and events; triggers alarms and dashboards. Answers "is the workload healthy right now?"',
+      when:['Alarm when CPU > 80% or errors spike','Centralise Lambda/EC2 logs','Trigger actions via SNS/EventBridge on thresholds'],
+      notFor:['API audit trail of who did what (CloudTrail)','Resource configuration compliance history (AWS Config)','Distributed request tracing (X-Ray)'],
+      connectsWith:['EC2/Lambda/RDS metrics', 'SNS alarms', 'CloudWatch Logs', 'Dashboards', 'EventBridge'],
+      dontConfuse:['CloudTrail = WHO did what (audit)', 'AWS Config = resource config history', 'X-Ray = request tracing across microservices'],
+      trick:'CloudWatch = ICU MONITOR (is it sick?). CloudTrail = CCTV (who did it?).'
+    },
+    'AWS Config': {
+      tagline:'Configuration diary — what did this resource look like over time?',
+      what:'Continuously records AWS resource configurations and evaluates them against compliance rules. Shows configuration history and drift.',
+      when:['"Was this S3 bucket public yesterday?"','Check compliance (e.g. encryption/MFA rules)','Track configuration drift and auto-remediate'],
+      notFor:['Who made the API call (CloudTrail)','Performance metrics/alarms (CloudWatch)','Vulnerability scanning (Inspector)'],
+      connectsWith:['AWS Organizations', 'S3 (history)', 'Lambda (auto-remediation)', 'Security Hub'],
+      dontConfuse:['CloudTrail = API activity log', 'CloudWatch = metrics/alarms', 'Inspector = software vulnerabilities'],
+      trick:'Config = DIARY OF CHANGES. It remembers the resource state, not who pressed the button.'
+    },
+    'AWS Trusted Advisor': { connectsWith:['Support plans (full checks need Business/Enterprise)', 'Cost optimization', 'Service quotas'], dontConfuse:['CloudWatch = live metrics', 'GuardDuty = threat detection', 'Inspector = vulnerability scanning'], trick:'Trusted Advisor = WISE CONSULTANT with a checklist. It advises; it does not enforce.' },
+    'AWS Health Dashboard': { tagline:'AWS service status and your account-specific events', what:'Shows AWS service health events and personalized account impact (maintenance, outages, scheduled changes).', when:['"Is AWS down or is it me?"','See account-specific maintenance/impact notifications','Trigger automation from AWS health events'], notFor:['Best-practice recommendations (Trusted Advisor)','Resource performance metrics (CloudWatch)'], connectsWith:['AWS Organizations', 'EventBridge (automation)', 'SNS notifications'], dontConfuse:['Trusted Advisor = best-practice advice', 'CloudWatch = your workload metrics'], trick:'Health Dashboard = HOSPITAL BOARD for AWS services + your account\'s own incidents.' },
+    'AWS X-Ray': { tagline:'GPS for a slow request through microservices', what:'Distributed tracing that shows how a request travels across services, where latency/errors happen, and which component is slow.', when:['Debug slow microservice/API requests','Trace a request across Lambda/API Gateway/ECS','Find bottlenecks and errors in distributed apps'], notFor:['Account API audit (CloudTrail)','General metrics/alarms (CloudWatch)'], connectsWith:['Lambda', 'API Gateway', 'ECS/EKS', 'EC2', 'CloudWatch'], dontConfuse:['CloudWatch = metrics/logs/alarms', 'CloudTrail = who made API calls'], trick:'X-Ray = GPS TRACE for one request. CloudWatch = vital signs for the whole app.' },
+    'AWS IAM': { connectsWith:['All AWS services', 'IAM roles/policies', 'MFA', 'Organizations (SCPs)'], dontConfuse:['Cognito = sign-up/sign-in for YOUR APP customers', 'IAM Identity Center = workforce SSO across accounts/apps'], trick:'IAM = KEYCARD SYSTEM inside the AWS building. Cognito = bouncer for your app\'s customers.' },
+    'Amazon Cognito': { connectsWith:['API Gateway', 'ALB', 'Web/mobile apps', 'Social/enterprise identity providers'], dontConfuse:['IAM = AWS users/roles/policies for AWS resources', 'IAM Identity Center = workforce SSO'], trick:'Cognito = BOUNCER for app customers (sign-up/sign-in). IAM = staff keycards for AWS.' },
+    'AWS Shield': { connectsWith:['CloudFront', 'Route 53', 'ALB/Global Accelerator', 'AWS WAF'], dontConfuse:['WAF = filters web exploits (SQLi/XSS, Layer 7)', 'Security Group/NACL = network rules, not DDoS scrubbing'], trick:'Shield = BODYGUARD against DDoS floods. WAF = BOUNCER checking request content.' },
+    'AWS WAF': { connectsWith:['CloudFront', 'Application Load Balancer', 'API Gateway', 'AppSync'], dontConfuse:['Shield = DDoS protection', 'Security Group = instance-level allow rules (stateful)', 'NACL = subnet-level stateless rules'], trick:'WAF = WEB BOUNCER (blocks SQLi/XSS at Layer 7). Shield = DDoS bodyguard.' },
+    'Amazon GuardDuty': { connectsWith:['CloudTrail logs', 'VPC Flow Logs', 'DNS logs', 'S3/EKS audit sources', 'Detective/Security Hub'], dontConfuse:['Inspector = vulnerability/CVE scanner for EC2/Lambda/ECR', 'Macie = finds PII/sensitive data in S3', 'CloudTrail = raw audit log'], trick:'GuardDuty = BURGLAR ALARM (threat detection). Inspector = BUILDING INSPECTOR (weak spots). Macie = PII metal detector.' },
+    'Amazon Inspector': { connectsWith:['EC2', 'Lambda functions', 'ECR container images', 'Security Hub'], dontConfuse:['GuardDuty = threat/activity detection', 'Macie = sensitive data discovery in S3'], trick:'Inspector = finds VULNERABILITIES before the burglar arrives. GuardDuty catches active threats.' },
+    'Amazon Macie': { connectsWith:['Amazon S3', 'Security Hub', 'EventBridge'], dontConfuse:['GuardDuty = account threat detection', 'Inspector = software vulnerabilities', 'CloudTrail = API audit'], trick:'Macie = METAL DETECTOR for PII in S3. It finds sensitive data, not attackers.' },
+    'AWS Artifact': { connectsWith:['Audit/compliance teams', 'SOC/ISO/PCI/HIPAA reports', 'AWS agreements'], dontConfuse:['Inspector = scans your workloads', 'Config = checks your resource compliance', 'CloudTrail = your audit logs'], trick:'Artifact = AWS COMPLIANCE FILING CABINET. Download AWS reports; it does not scan your app.' },
+    'AWS KMS': { connectsWith:['S3', 'EBS', 'RDS', 'DynamoDB', 'Lambda', 'CloudTrail'], dontConfuse:['Secrets Manager = stores/rotates passwords & API keys', 'CloudHSM = dedicated single-tenant HSM'], trick:'KMS = KEY VAULT (encryption keys). Secrets Manager = PASSWORD SAFE (secrets/rotation).' },
+    'AWS Secrets Manager': { connectsWith:['RDS/Aurora credentials', 'Lambda', 'Applications', 'IAM'], dontConfuse:['KMS = encryption keys', 'Parameter Store = simpler config/secrets without full rotation workflows'], trick:'Secrets Manager = PASSWORD MANAGER with auto-rotation. KMS manages keys, not passwords.' },
+    'Security Group': { tagline:'Stateful firewall at the instance/ENI level — allow rules only', what:'Acts as a virtual firewall for EC2/ENI resources. Stateful: return traffic is automatically allowed. Rules allow traffic (no explicit deny).', when:['Control inbound/outbound traffic to an EC2 instance or ENI','Allow port 443 web traffic to an instance','Reference another security group as a source'], notFor:['Subnet-wide firewall rules (NACL)','DDoS protection (Shield)','Web exploit filtering (WAF)'], connectsWith:['EC2', 'ENI', 'ALB/NLB', 'RDS', 'VPC subnets'], dontConfuse:['NACL = stateless subnet firewall with ALLOW and DENY', 'WAF = Layer 7 web filtering'], trick:'Security Group = DOOR LOCK on one server (stateful). NACL = SUBNET GATE (stateless, allow+deny).' },
+    'Network ACL': { tagline:'Stateless firewall at the subnet boundary — allow and deny rules', what:'A network access control list evaluates traffic entering/leaving a subnet. Stateless: return traffic must be explicitly allowed. Supports ALLOW and DENY rules.', when:['Block a specific IP range at subnet level','Add an explicit deny rule (SG cannot deny)','Coarse subnet boundary control'], notFor:['Instance-level fine-grained firewall (Security Group)','Application-layer filtering (WAF)'], connectsWith:['VPC subnets', 'Route tables', 'Security Groups (work together)'], dontConfuse:['Security Group = stateful, instance/ENI level, allow-only', 'WAF = web app Layer 7 rules'], trick:'NACL = SUBNET SECURITY GATE (stateless, allow+deny). SG = DOOR LOCK on one instance (stateful).' },
+    'Amazon S3': { connectsWith:['CloudFront (CDN)', 'S3 Glacier lifecycle', 'Lambda triggers', 'Athena/Macie/Backup'], dontConfuse:['EBS = block disk for one EC2/AZ', 'EFS = shared file system for many EC2', 'Glacier = archive tier (retrieval slower/cheaper)'], trick:'S3 = OBJECT STORAGE filing cabinet. Use with CloudFront for global static sites; lifecycle to Glacier for archives.' },
+    'Amazon EBS': { connectsWith:['EC2 (attached volume)', 'Snapshots to S3', 'KMS encryption'], dontConfuse:['S3 = object storage over HTTP', 'EFS = shared file system across instances/AZs', 'Instance Store = ephemeral local disk'], trick:'EBS = HARD DRIVE for ONE EC2 in ONE AZ. Snapshots back it up; Multi-AZ sharing is not the default.' },
+    'Amazon EFS': { connectsWith:['Multiple EC2 instances', 'ECS/EKS', 'Lambda', 'Across AZs in a VPC'], dontConfuse:['EBS = one instance block disk in one AZ', 'S3 = object storage, not a mounted POSIX file system', 'FSx = specialized file systems (Windows/Lustre/NetApp)'], trick:'EFS = SHARED NETWORK DRIVE (Linux/NFS). Many EC2 can mount it at once.' },
+    'Amazon S3 Glacier': { connectsWith:['S3 lifecycle policies', 'S3 vaults/archives', 'Compliance archives'], dontConfuse:['S3 Standard/Intelligent-Tiering = frequent access', 'EBS = live block disk'], trick:'Glacier = FREEZER. Cheap to keep, slow to thaw. Pick retrieval speed by business need.' },
+    'Amazon RDS': { connectsWith:['EC2 apps', 'Multi-AZ standby', 'Read Replicas', 'Security Groups', 'KMS'], dontConfuse:['DynamoDB = NoSQL key-value', 'Redshift = analytics/data warehouse (OLAP)', 'Aurora = AWS cloud-native relational engine in RDS family'], trick:'RDS = MANAGED SQL for transactions. Multi-AZ = HA/DR; Read Replica = read scaling.' },
+    'Amazon Aurora': { connectsWith:['RDS compatible engines', 'Read replicas', 'Multi-AZ cluster storage', 'Applications needing high SQL performance'], dontConfuse:['DynamoDB = NoSQL', 'Redshift = OLAP warehouse', 'RDS standard engines = simpler/cheaper for basic needs'], trick:'Aurora = RDS PERFORMANCE TIER (MySQL/PostgreSQL compatible), still relational SQL.' },
+    'Amazon DynamoDB': { connectsWith:['Lambda', 'API Gateway', 'DAX/ElastiCache patterns', 'Global Tables', 'Streams'], dontConfuse:['RDS/Aurora = relational SQL joins/transactions', 'Redshift = analytics warehouse', 'ElastiCache = in-memory cache, not primary durable DB'], trick:'DynamoDB = NO-SQL SPEED DEMON (key-value). Massive scale, low latency, no SQL joins.' },
+    'Amazon Redshift': { connectsWith:['S3 data lake', 'BI tools/QuickSight', 'Glue/ETL', 'Large historical datasets'], dontConfuse:['RDS = transactional OLTP app DB', 'DynamoDB = NoSQL app lookups', 'ElastiCache = cache'], trick:'Redshift = DATA WAREHOUSE for BI/OLAP. Not for normal app transactions.' },
+    'Amazon ElastiCache': { connectsWith:['RDS', 'DynamoDB', 'EC2/Lambda apps', 'Redis/Memcached'], dontConfuse:['RDS/DynamoDB = primary databases', 'S3 = object storage'], trick:'ElastiCache = SPEED BOOST CACHE in front of a database. Not the source of truth.' },
+    'Amazon EC2': { connectsWith:['EBS', 'VPC/Security Groups', 'ELB', 'Auto Scaling', 'IAM Role'], dontConfuse:['Lambda = serverless event-driven functions', 'Fargate = serverless containers', 'Elastic Beanstalk = PaaS (AWS manages platform)'], trick:'EC2 = RENT A VIRTUAL SERVER (IaaS). You manage OS/runtime; most control, most responsibility.' },
+    'AWS Lambda': { connectsWith:['API Gateway', 'S3 events', 'DynamoDB Streams', 'SQS/SNS', 'EventBridge'], dontConfuse:['EC2 = long-running servers you manage', 'ECS/Fargate = containers', 'Step Functions = orchestrates multiple steps'], trick:'Lambda = SERVERLESS FUNCTION on an event. Great for short tasks; 15-min max, no server management.' },
+    'Amazon ECS': { connectsWith:['ECR images', 'Fargate or EC2 launch type', 'ALB', 'IAM roles'], dontConfuse:['EKS = Kubernetes-managed control plane', 'Lambda = single functions, not container orchestration', 'EC2 alone = no container orchestrator'], trick:'ECS = AWS-native container orchestrator. Pick Fargate to avoid managing EC2 hosts.' },
+    'Amazon EKS': { connectsWith:['Kubernetes workloads', 'ECR', 'Fargate/EC2 nodes', 'ALB'], dontConfuse:['ECS = AWS-native (not Kubernetes)', 'Lambda = serverless functions'], trick:'EKS = MANAGED KUBERNETES when you need K8s ecosystem/API.' },
+    'AWS Fargate': { connectsWith:['ECS', 'EKS', 'ECR', 'VPC networking'], dontConfuse:['EC2 = manage servers yourself', 'Lambda = function runtime, not container platform', 'ECS/EKS = orchestrators; Fargate is the serverless compute option'], trick:'Fargate = CONTAINERS WITHOUT SERVER BABYSITTING. You bring the image; AWS runs compute.' },
+    'AWS Elastic Beanstalk': { connectsWith:['EC2', 'ALB', 'Auto Scaling', 'RDS', 'CloudWatch'], dontConfuse:['CloudFormation = IaC templates you define', 'EC2 = manual infrastructure control', 'Lambda = function-only serverless'], trick:'Beanstalk = PaaS. Upload code; AWS handles provisioning/scaling/load balancing.' },
+    'Amazon SQS': { connectsWith:['Lambda', 'EC2 workers', 'SNS fan-out (SNS->SQS)', 'Auto Scaling'], dontConfuse:['SNS = push pub/sub to many subscribers', 'EventBridge = event bus/rules for event routing', 'Kinesis = streaming data'], trick:'SQS = QUEUE/BUFFER (pull). Decouples producers and consumers; messages processed one by one.' },
+    'Amazon SNS': { connectsWith:['SQS subscriptions', 'Lambda', 'Email/SMS/HTTP endpoints', 'CloudWatch alarms'], dontConfuse:['SQS = queue where consumers pull', 'EventBridge = event bus with pattern routing/SaaS integrations'], trick:'SNS = MEGAPHONE (push pub/sub fan-out). One message to many subscribers.' },
+    'Amazon EventBridge': { connectsWith:['AWS service events', 'SaaS events', 'Lambda/SQS/SNS/Step Functions targets', 'Scheduled rules/cron'], dontConfuse:['SNS = simple pub/sub notifications', 'SQS = queue buffer', 'CloudWatch alarms = metric thresholds'], trick:'EventBridge = EVENT ROUTER/POST OFFICE. Rules match events and route to targets.' },
+    'AWS Step Functions': { connectsWith:['Lambda', 'ECS', 'SNS/SQS', 'DynamoDB', 'Human approval workflows'], dontConfuse:['SQS = simple queue', 'EventBridge = event routing', 'Single Lambda = one function, no workflow state machine'], trick:'Step Functions = WORKFLOW CONDUCTOR. Orchestrates steps with retries/branching/state.' },
+    'Amazon API Gateway': { connectsWith:['Lambda', 'Cognito authorizers', 'WAF', 'CloudWatch', 'VPC endpoints'], dontConfuse:['ELB = load balances traffic to targets', 'CloudFront = CDN cache', 'Route 53 = DNS'], trick:'API Gateway = FRONT DOOR for APIs (auth, throttling, routing) to Lambda/backends.' },
+    'Amazon VPC': { connectsWith:['Subnets', 'Route tables', 'Internet Gateway', 'NAT Gateway', 'Security Groups', 'NACLs'], dontConfuse:['VPN/Direct Connect = connectivity options', 'IAM = identity permissions, not network isolation'], trick:'VPC = YOUR PRIVATE NETWORK in AWS (your own fenced neighborhood).' },
+    'Amazon Route 53': { connectsWith:['CloudFront', 'ALB', 'S3 static sites', 'Health checks', 'Domain registration'], dontConfuse:['CloudFront = CDN caching content', 'Global Accelerator = network performance routing', 'ELB = load balancer'], trick:'Route 53 = DNS PHONE BOOK. It resolves names; CloudFront delivers cached content.' },
+    'Amazon CloudFront': { connectsWith:['S3 origin', 'ALB/EC2 origin', 'Route 53', 'WAF', 'Shield', 'Edge locations'], dontConfuse:['Route 53 = DNS only', 'Global Accelerator = accelerates TCP/UDP via AWS backbone (not caching)', 'S3 Cross-Region Replication = data copy, not edge cache'], trick:'CloudFront = CDN CACHE at edge locations near users. Fast global delivery.' },
+    'AWS Direct Connect': { connectsWith:['On-prem data center', 'VPC/Transit Gateway/Virtual Interfaces', 'Hybrid workloads'], dontConfuse:['Site-to-Site VPN = encrypted tunnel over public internet (quick setup)', 'Internet Gateway = public internet path'], trick:'Direct Connect = PRIVATE DEDICATED HIGHWAY to AWS. VPN = secure tunnel over public roads.' },
+    'AWS Global Accelerator': { connectsWith:['ALB', 'NLB', 'EC2', 'Elastic IPs', 'AWS global edge network'], dontConfuse:['CloudFront = caches content (HTTP/CDN)', 'Route 53 = DNS resolution/routing policies'], trick:'Global Accelerator = FAST LANE on AWS backbone for app traffic (static anycast IPs), not a cache.' },
+    'AWS Transit Gateway': { connectsWith:['Many VPCs', 'On-prem VPN/Direct Connect', 'Route tables'], dontConfuse:['VPC Peering = one-to-one VPC connection', 'Internet Gateway = internet access'], trick:'Transit Gateway = HUB ROUTER connecting many VPCs/networks at scale.' },
+    'AWS PrivateLink': { connectsWith:['Interface VPC Endpoints', 'NLB-backed services', 'Private service access'], dontConfuse:['VPC Peering = full network peering', 'Gateway Endpoint = S3/DynamoDB only', 'NAT/IGW = internet path'], trick:'PrivateLink = PRIVATE SERVICE DOOR. Access services privately without traversing public internet.' },
+    'NAT Gateway': { connectsWith:['Private subnet instances', 'Internet Gateway', 'Elastic IP', 'Route tables'], dontConfuse:['Internet Gateway = public two-way internet for public subnets', 'NACL/SG = firewalls, not routing'], trick:'NAT Gateway = OUTBOUND-ONLY EXIT for private subnet instances to reach internet safely.' },
+    'Internet Gateway': { connectsWith:['VPC', 'Public subnets', 'Route tables', 'Public IP/Elastic IP resources'], dontConfuse:['NAT Gateway = outbound-only for private subnets', 'Transit Gateway = VPC hub'], trick:'Internet Gateway = FRONT DOOR between VPC public subnet and the internet.' },
+    'Amazon Athena': { connectsWith:['S3 data lake', 'AWS Glue Data Catalog', 'QuickSight'], dontConfuse:['Redshift = provisioned warehouse for heavy/repeated analytics', 'RDS = transactional DB'], trick:'Athena = SERVERLESS SQL directly on S3. Pay per scanned data; no cluster to manage.' },
+    'AWS VPN': { connectsWith:['VPC', 'On-prem network', 'Transit Gateway'], dontConfuse:['Direct Connect = dedicated private physical link (not over internet)', 'PrivateLink = private service endpoint'], trick:'VPN = ENCRYPTED TUNNEL over the public internet. Fast to set up; internet-dependent.' },
+    'Elastic Load Balancing': { connectsWith:['EC2', 'Auto Scaling', 'Target Groups', 'VPC', 'CloudWatch'], dontConfuse:['Route 53 = DNS routing', 'CloudFront = CDN cache', 'Global Accelerator = global edge routing'], trick:'ELB = TRAFFIC COP distributing load across healthy targets in multiple AZs.' }
+  };
+  Object.keys(SCHEMA_LINKS).forEach(name => {
+    ENRICH[name] = Object.assign({}, ENRICH[name] || {}, SCHEMA_LINKS[name]);
+  });
   const ENRICH_INDEX = {};
   Object.keys(ENRICH).forEach(k => { ENRICH_INDEX[compact(k)] = ENRICH[k]; });
 
@@ -215,6 +297,11 @@
     { a: 'KMS', b: 'CloudHSM', line: 'KMS is multi-tenant managed key management; CloudHSM is a dedicated single-tenant hardware security module you control.' },
     { a: 'SQS', b: 'SNS', line: 'SQS is a queue with one consumer per message; SNS is pub/sub fan-out where every subscriber receives the message.' },
     { a: 'SQS', b: 'EventBridge', line: 'SQS holds messages for a consumer; EventBridge routes events by pattern to many targets.' },
+    { a: 'SNS', b: 'EventBridge', line: 'SNS is pub/sub fan-out to subscribers; EventBridge is an event bus that matches event patterns/rules and routes to targets (including SaaS/scheduled events).' },
+    { a: 'Security Group', b: 'Network ACL', line: 'Security Group is a stateful firewall at the instance/ENI level (allow rules only). NACL is a stateless firewall at the subnet level (allow and deny rules).' },
+    { a: 'RDS', b: 'ElastiCache', line: 'RDS is a managed relational database for durable data; ElastiCache is an in-memory cache (Redis/Memcached) used in front of a database for speed.' },
+    { a: 'DynamoDB', b: 'ElastiCache', line: 'DynamoDB is a durable NoSQL database; ElastiCache is an in-memory cache for microsecond/millisecond acceleration, not a primary source of truth.' },
+    { a: 'Redshift', b: 'ElastiCache', line: 'Redshift is a data warehouse for analytics (OLAP); ElastiCache is an in-memory cache for fast app reads.' },
     { a: 'RDS', b: 'Aurora', line: 'RDS is the managed relational family; Aurora is the cloud-native MySQL/PostgreSQL engine with six-way replicated storage and faster failover.' },
     { a: 'RDS', b: 'DynamoDB', line: 'RDS is managed relational SQL; DynamoDB is serverless key-value/document NoSQL with single-digit millisecond latency.' },
     { a: 'RDS', b: 'Redshift', line: 'RDS runs transactional SQL; Redshift is a columnar data warehouse for analytical OLAP queries at petabyte scale.' },
@@ -276,13 +363,15 @@
     const extra = enrichFor(p.name);
     const merged = Object.assign({}, p);
     if (extra) {
-      ['tagline', 'what', 'when', 'notFor', 'trick', 'keywords', 'domain', 'color'].forEach(k => {
+      ['tagline', 'what', 'when', 'notFor', 'trick', 'keywords', 'domain', 'color', 'connectsWith', 'dontConfuse'].forEach(k => {
         if (extra[k] != null) merged[k] = extra[k];
       });
     }
     merged.keywords = Array.isArray(merged.keywords) ? merged.keywords.slice() : [];
     merged.when = Array.isArray(merged.when) && merged.when.length ? merged.when.slice() : ['The scenario names one of its trigger keywords.'];
     merged.notFor = Array.isArray(merged.notFor) && merged.notFor.length ? merged.notFor.slice() : ['Not when a different service owns the clue.'];
+    merged.connectsWith = Array.isArray(merged.connectsWith) && merged.connectsWith.length ? merged.connectsWith.slice() : [];
+    merged.dontConfuse = Array.isArray(merged.dontConfuse) && merged.dontConfuse.length ? merged.dontConfuse.slice() : [];
     merged.trick = merged.trick || `${merged.name} — match the definition to the scenario.`;
     merged.what = merged.what || 'No plain-English definition stored yet.';
     merged.tagline = merged.tagline || `Look for: ${merged.keywords.slice(0, 2).join(' · ') || merged.name}`;
@@ -438,6 +527,8 @@
     const col = s.color || '#E9A92F';
     const when = (s.when || []).slice(0, o.compact ? 2 : 4);
     const notFor = (s.notFor || []).slice(0, o.compact ? 2 : 4);
+    const connects = (s.connectsWith || []).slice(0, o.compact ? 3 : 5);
+    const confuse = (s.dontConfuse || []).slice(0, o.compact ? 2 : 4);
     const kws = (s.keywords || []).slice(0, o.compact ? 4 : 6);
     const actions = o.actions !== false;
     return `<article class="schema-card${o.compact ? ' is-compact' : ''}" data-svc="${esc(s.name)}" style="--sc:${esc(col)};--sc-soft:${esc(col)}14;--sc-line:${esc(col)}55">
@@ -464,6 +555,14 @@
           <div class="schema-box-title">⛔ Not for</div>
           <ul>${notFor.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
         </div>
+        ${connects.length ? `<div class="schema-box schema-box-join">
+          <div class="schema-box-title">🔗 Connects with</div>
+          <ul>${connects.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+        </div>` : ''}
+        ${confuse.length ? `<div class="schema-box schema-box-trap">
+          <div class="schema-box-title">⚠️ Do not confuse with</div>
+          <ul>${confuse.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+        </div>` : ''}
       </div>
       <div class="schema-hook">
         <span class="schema-hook-icon">🧠</span>
@@ -525,7 +624,7 @@
       <section class="schema-lib-hero">
         <div class="schema-lib-eyebrow">CLF-C02 v1.3 · ${all.length} in-scope services</div>
         <h1 class="schema-lib-title">The Schema <em>Library</em></h1>
-        <p class="schema-lib-sub">Every service in one mental slot: what it does, when to use it, what it is not for, and the hook that makes it stick. Learn the card, then let Focus Mode test you from the clues — not the name.</p>
+        <p class="schema-lib-sub">Every service in one mental slot: what it does, when to use it, what it is <b>not</b> for, what it connects with, and the hook that makes it stick. Learn by relationships (family → joins → trap), then use Focus Mode to retrieve it from clues — not the name.</p>
         <div class="schema-lib-tools">
           <div class="schema-search-wrap">
             <span class="schema-search-ico" aria-hidden="true">⌕</span>
@@ -549,7 +648,28 @@
           </div>
         </div>
       </section>
-      <div id="schema-lib-groups">${groups}</div>
+      <div id="schema-lib-groups">
+      <section class="schema-group open" data-group-id="exam-traps">
+        <button type="button" class="schema-group-head" onclick="SCHEMA.toggleGroup('exam-traps')" aria-expanded="true">
+          <span class="schema-group-ico" aria-hidden="true" style="font-size:1rem">⚠️</span>
+          <span>
+            <span class="schema-group-title">Exam trap rules (connect the dots)</span>
+            <span class="schema-group-blurb">Learn families + joins + “do NOT confuse” pairs. This is the schema method.</span>
+          </span>
+          <span class="schema-group-count">7 rules</span>
+          <span class="schema-group-chev">▾</span>
+        </button>
+        <div class="schema-group-body"><div class="schema-cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.75rem;padding:.25rem 0 .5rem">
+          <div class="schema-box schema-box-trap"><div class="schema-box-title">1) Monitoring family (NOT same job)</div><ul><li><b>CloudTrail</b> = WHO did what (API audit/CCTV)</li><li><b>CloudWatch</b> = IS IT HEALTHY? (metrics/logs/alarms)</li><li><b>AWS Config</b> = WHAT WAS CONFIGURED? (history/compliance)</li><li><b>X-Ray</b> = WHERE is request slow? (tracing)</li></ul></div>
+          <div class="schema-box schema-box-trap"><div class="schema-box-title">2) Security detection (different jobs)</div><ul><li><b>GuardDuty</b> = threat detection (burglar alarm)</li><li><b>Inspector</b> = vulnerability/CVE scan (weak locks)</li><li><b>Macie</b> = PII/sensitive data in S3 (metal detector)</li><li><b>Security Hub</b> = central security findings view</li></ul></div>
+          <div class="schema-box schema-box-trap"><div class="schema-box-title">3) Network protection</div><ul><li><b>Shield</b> = DDoS protection</li><li><b>WAF</b> = SQLi/XSS/Layer 7 web filtering</li><li><b>Security Group</b> = stateful instance/ENI firewall (allow only)</li><li><b>NACL</b> = stateless subnet firewall (allow + deny)</li></ul></div>
+          <div class="schema-box schema-box-trap"><div class="schema-box-title">4) Messaging / integration</div><ul><li><b>SQS</b> = queue/buffer (pull, decouple)</li><li><b>SNS</b> = pub/sub fan-out (push)</li><li><b>EventBridge</b> = event bus/rules/schedules</li><li><b>Step Functions</b> = workflow/state machine orchestration</li></ul></div>
+          <div class="schema-box schema-box-trap"><div class="schema-box-title">5) Storage choices</div><ul><li><b>S3</b> = object storage (HTTP, unlimited)</li><li><b>EBS</b> = block disk for ONE EC2 in ONE AZ</li><li><b>EFS</b> = shared Linux file system across AZs/instances</li><li><b>Glacier</b> = archive (cheap, slower retrieval)</li></ul></div>
+          <div class="schema-box schema-box-trap"><div class="schema-box-title">6) Database choices</div><ul><li><b>RDS/Aurora</b> = relational SQL (OLTP)</li><li><b>DynamoDB</b> = NoSQL key-value, serverless, ms latency</li><li><b>Redshift</b> = OLAP analytics/data warehouse</li><li><b>ElastiCache</b> = in-memory cache (not primary DB)</li></ul></div>
+          <div class="schema-box schema-box-join"><div class="schema-box-title">7) High-value joins (know cold)</div><ul><li><b>S3 + CloudFront + Route 53 + WAF/Shield</b> = secure global static site</li><li><b>EC2 + EBS + ALB + Auto Scaling + Multi-AZ</b> = HA web tier</li><li><b>API Gateway + Lambda + DynamoDB + Cognito</b> = serverless app</li><li><b>SNS + SQS + Lambda</b> = fan-out decoupling</li><li><b>CloudTrail + GuardDuty + Detective</b> = detect/investigate incident</li></ul></div>
+        </div></div>
+      </section>
+      ${groups}</div>
       <div class="schema-empty" id="schema-lib-empty" style="display:none">No schema matches that clue. Try <b>PII</b>, <b>queue</b>, <b>DNS</b> or <b>11 nines</b>.</div>
     </div>`;
   }
