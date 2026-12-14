@@ -691,8 +691,17 @@
     const q = state.q;
     let any = false;
     document.querySelectorAll('#schema-lib-groups .schema-group').forEach(group => {
+      const minis = group.querySelectorAll('.schema-mini');
+      // Static/info groups (e.g. exam trap rules) have no schema-mini cards.
+      if (!minis.length) {
+        const text = (group.textContent || '').toLowerCase();
+        const show = (!q || text.includes(q)) && (state.domain === 'All');
+        group.style.display = show ? '' : 'none';
+        if (show) any = true;
+        return;
+      }
       let visible = 0;
-      group.querySelectorAll('.schema-mini').forEach(card => {
+      minis.forEach(card => {
         const domainOK = state.domain === 'All' || card.dataset.domain === state.domain;
         const hit = domainOK && (!q || (card.dataset.search || '').includes(q));
         card.style.display = hit ? '' : 'none';
