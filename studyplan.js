@@ -321,7 +321,7 @@ window.STUDY_PLAN = {
       morning: {
         title: 'Learn: Billing & Support',
         tasks: [
-          'Master all 4 support plans (Basic/Dev/Business/Enterprise)',
+          'Master all 5 support plans (Basic/Developer/Business/Enterprise On-Ramp/Enterprise)',
           'Know Cost Explorer vs Budgets vs Pricing Calculator',
           'Understand Consolidated Billing + volume discounts',
           'Study Reserved vs Savings Plans vs Spot thoroughly',

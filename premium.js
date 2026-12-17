@@ -515,36 +515,68 @@
     ['CPU / metric / alarm / dashboard', 'CloudWatch'],
     ['Config changes over time · compliance', 'AWS Config'],
     ['Cost + security recommendations', 'Trusted Advisor'],
+    ['Unhealthy service · scheduled maintenance', 'Health Dashboard'],
     ['DDoS attack', 'Shield'],
     ['SQL injection · XSS · Layer 7', 'WAF'],
     ['PII / sensitive data in S3', 'Macie'],
     ['Vulnerability scan on EC2', 'Inspector'],
     ['Malicious activity · threat detection', 'GuardDuty'],
     ['Central view of all findings', 'Security Hub'],
+    ['Investigate a security finding', 'Detective'],
+    ['Compliance reports · audit evidence', 'Artifact'],
     ['Encryption keys (managed)', 'KMS'],
     ['Dedicated single-tenant HSM', 'CloudHSM'],
     ['Auto-rotate DB passwords', 'Secrets Manager'],
     ['Free SSL/TLS certificate', 'ACM'],
     ['Decouple components · queue', 'SQS'],
     ['Fan-out · pub/sub', 'SNS'],
+    ['Event bus · route events', 'EventBridge'],
+    ['Multi-step workflow', 'Step Functions'],
     ['Containers, no server management', 'Fargate'],
     ['Serverless code · max 15 min', 'Lambda'],
+    ['Virtual servers you manage', 'EC2'],
+    ['Kubernetes', 'EKS'],
+    ['Container image registry', 'ECR'],
+    ['Batch jobs at scale', 'AWS Batch'],
+    ['Upload code · PaaS', 'Elastic Beanstalk'],
+    ['Small simple server', 'Lightsail'],
     ['Object storage · unlimited', 'S3'],
     ['Block storage · one AZ', 'EBS'],
     ['Shared NFS across instances', 'EFS'],
+    ['Archive · long-term retention', 'Glacier'],
+    ['Central backup across services', 'AWS Backup'],
+    ['Windows or HPC file system', 'FSx'],
     ['Managed relational database', 'RDS / Aurora'],
     ['NoSQL · single-digit ms', 'DynamoDB'],
     ['Data warehouse · OLAP', 'Redshift'],
     ['Serverless SQL on S3', 'Athena'],
+    ['In-memory cache', 'ElastiCache'],
+    ['Graph database', 'Neptune'],
+    ['MongoDB-compatible documents', 'DocumentDB'],
+    ['Streaming data', 'Kinesis'],
+    ['ETL · data catalog', 'Glue'],
+    ['BI dashboards', 'QuickSight'],
+    ['Log search · analytics', 'OpenSearch'],
     ['CDN · cache at the edge', 'CloudFront'],
     ['Dedicated private link to AWS', 'Direct Connect'],
     ['DNS · domain routing', 'Route 53'],
+    ['Isolated virtual network', 'VPC'],
+    ['Private subnet outbound internet', 'NAT Gateway'],
+    ['Private access to AWS services', 'VPC Endpoint'],
+    ['Load balancing', 'ELB'],
+    ['API front door', 'API Gateway'],
+    ['Global low-latency network', 'Global Accelerator'],
     ['Infrastructure as code', 'CloudFormation'],
     ['Multi-account guardrails', 'Organizations + SCP'],
     ['Landing zone · governance', 'Control Tower'],
+    ['Spending limit · alert', 'Budgets'],
+    ['Estimate cost before building', 'Pricing Calculator'],
+    ['Approved service catalogue', 'Service Catalog'],
     ['Database migration', 'DMS'],
     ['Petabyte offline transfer', 'Snowball / Snowmobile'],
     ['Hybrid on-prem file access', 'Storage Gateway'],
+    ['Migrate servers', 'Application Migration Service'],
+    ['Move large datasets online', 'DataSync'],
   ];
 
   const NUMBERS = [
@@ -584,7 +616,7 @@
     { d: 'Cloud Concepts', c: '#3BA8FF', e: '☁️', pts: ['6 advantages: agility, elasticity, cost, global reach, speed, stop guessing capacity', 'CapEx → OpEx', 'IaaS / PaaS / SaaS', 'Public / Private / Hybrid', 'Well-Architected = 6 pillars', 'Shared Responsibility split'] },
     { d: 'Security & Compliance', c: '#FFB020', e: '🛡️', pts: ['IAM: users, groups, roles, policies, least privilege', 'CloudTrail (audit) vs Config (state) vs CloudWatch (metrics)', 'GuardDuty · Inspector · Macie · Security Hub', 'Shield (DDoS) vs WAF (L7)', 'KMS · CloudHSM · Secrets Manager · ACM', 'Artifact = compliance reports'] },
     { d: 'Cloud Technology & Services', c: '#22C55E', e: '⚙️', pts: ['EC2 pricing: On-Demand, Reserved, Spot, Savings Plans', 'Lambda serverless · 15 min · event-driven', 'ECS/EKS/Fargate containers', 'S3 vs EBS vs EFS vs Instance Store', 'RDS/Aurora vs DynamoDB vs Redshift', 'VPC · SG vs NACL · CloudFront · Route 53'] },
-    { d: 'Billing, Pricing & Support', c: '#FF9900', e: '💰', pts: ['4 support plans: Basic, Developer, Business, Enterprise', 'Cost Explorer vs Budgets vs Pricing Calculator', 'Consolidated Billing + volume discounts', 'Reserved vs Savings Plans vs Spot', 'Free Tier categories', 'Trusted Advisor cost checks'] },
+    { d: 'Billing, Pricing & Support', c: '#FF9900', e: '💰', pts: ['5 support plans: Basic, Developer, Business, Enterprise On-Ramp, Enterprise', 'Cost Explorer vs Budgets vs Pricing Calculator', 'Consolidated Billing + volume discounts', 'Reserved vs Savings Plans vs Spot', 'Free Tier categories', 'Trusted Advisor cost checks'] },
   ];
 
   const keywordIcons = {"codebuild": "assets/aws-glass-icons/developer/codebuild.webp", "codedeploy": "assets/aws-glass-icons/developer/codedeploy.webp", "codeartifact": "assets/aws-glass-icons/developer/codeartifact.webp", "github": "assets/aws-glass-icons/developer/github.svg", "terraform": "assets/aws-glass-icons/developer/terraform.svg", "codepipeline": "assets/aws-glass-icons/developer/codepipeline.webp", "codecommit": "assets/aws-glass-icons/developer/codecommit.webp", "amplify": "assets/aws-glass-icons/developer/amplify.svg", "eventbridge": "assets/aws-glass-icons/integration/eventbridge.webp", "swf": "assets/aws-glass-icons/integration/swf.webp", "sqs": "assets/aws-glass-icons/integration/sqs.webp", "appsync": "assets/aws-glass-icons/integration/appsync.webp", "sns": "assets/aws-glass-icons/integration/sns.webp", "mq": "assets/aws-glass-icons/integration/mq.webp", "step-functions": "assets/aws-glass-icons/integration/step-functions.webp", "nat-gateway": "assets/aws-glass-icons/networking/nat-gateway.svg", "internet-gateway": "assets/aws-glass-icons/networking/internet-gateway.svg", "vpc-endpoint": "assets/aws-glass-icons/networking/vpc-endpoint.svg", "direct-connect": "assets/aws-glass-icons/networking/direct-connect.webp", "elastic-load-balancing": "assets/aws-glass-icons/simulator/elastic-load-balancing.webp", "route-53": "assets/aws-glass-icons/simulator/route-53.webp", "network-load-balancer": "assets/aws-glass-icons/networking/network-load-balancer.svg", "api-gateway": "assets/aws-glass-icons/networking/api-gateway.webp", "transit-gateway": "assets/aws-glass-icons/networking/transit-gateway.webp", "vpc": "assets/aws-glass-icons/networking/vpc.webp", "cloudfront": "assets/aws-glass-icons/simulator/cloudfront.webp", "privatelink": "assets/aws-glass-icons/networking/privatelink.webp", "comprehend": "assets/aws-glass-icons/ai/comprehend.webp", "translate": "assets/aws-glass-icons/ai/translate.webp", "textract": "assets/aws-glass-icons/ai/textract.webp", "rekognition": "assets/aws-glass-icons/ai/rekognition.webp", "redshift": "assets/aws-glass-icons/database/redshift.webp", "documentdb": "assets/aws-glass-icons/database/documentdb.webp", "aurora": "assets/aws-glass-icons/database/aurora.webp", "dynamodb": "assets/aws-glass-icons/database/dynamodb.webp", "elasticache": "assets/aws-glass-icons/database/elasticache.webp", "rds": "assets/aws-glass-icons/simulator/rds.webp", "keyspaces": "assets/aws-glass-icons/database/keyspaces.webp", "neptune": "assets/aws-glass-icons/database/neptune.webp", "control-tower": "assets/aws-glass-icons/management/control-tower.svg", "opsworks": "assets/aws-glass-icons/management/opsworks.webp", "config": "assets/aws-glass-icons/management/config.webp", "cloudformation": "assets/aws-glass-icons/management/cloudformation.webp", "cloudtrail": "assets/aws-glass-icons/management/cloudtrail.webp", "organizations": "assets/aws-glass-icons/management/organizations.svg", "cloudwatch": "assets/aws-glass-icons/simulator/cloudwatch.webp", "health": "assets/aws-glass-icons/management/health.webp", "systems-manager": "assets/aws-glass-icons/management/systems-manager.webp", "trusted-advisor": "assets/aws-glass-icons/management/trusted-advisor.webp", "kms": "assets/aws-glass-icons/security/kms.webp", "security-hub": "assets/aws-glass-icons/security/security-hub.svg", "waf": "assets/aws-glass-icons/security/waf.webp", "macie": "assets/aws-glass-icons/security/macie.svg", "inspector": "assets/aws-glass-icons/security/inspector.svg", "detective": "assets/aws-glass-icons/security/detective.webp", "iam": "assets/aws-glass-icons/simulator/iam.webp", "shield": "assets/aws-glass-icons/security/shield.webp", "secrets-manager": "assets/aws-glass-icons/security/secrets-manager.webp", "acm": "assets/aws-glass-icons/security/acm.webp", "cognito": "assets/aws-glass-icons/security/cognito.webp", "guardduty": "assets/aws-glass-icons/security/guardduty.svg", "s3": "assets/aws-glass-icons/storage/s3.webp", "ec2": "assets/aws-glass-icons/compute/ec2.webp", "fsx": "assets/aws-glass-icons/storage/fsx.webp", "efs": "assets/aws-glass-icons/storage/efs.webp", "backup": "assets/aws-glass-icons/storage/backup.webp", "s3-glacier": "assets/aws-glass-icons/storage/s3-glacier.webp", "storage-gateway": "assets/aws-glass-icons/storage/storage-gateway.webp", "ebs": "assets/aws-glass-icons/storage/ebs.webp", "ecs": "assets/aws-glass-icons/compute/ecs.webp", "eks": "assets/aws-glass-icons/compute/eks.webp", "kubernetes": "assets/aws-glass-icons/containers/kubernetes.webp", "docker": "assets/aws-glass-icons/containers/docker.webp", "ecr": "assets/aws-glass-icons/containers/ecr.webp", "auto-scaling": "assets/aws-glass-icons/compute/auto-scaling.svg", "fargate": "assets/aws-glass-icons/compute/fargate.webp", "lambda": "assets/aws-glass-icons/compute/lambda.webp", "lightsail": "assets/aws-glass-icons/compute/lightsail.webp", "elastic-beanstalk": "assets/aws-glass-icons/compute/elastic-beanstalk.webp", "batch": "assets/aws-glass-icons/compute/batch.webp", "outposts": "assets/aws-glass-icons/compute/outposts.webp", "emr": "assets/aws-glass-icons/analytics/emr.webp", "athena": "assets/aws-glass-icons/analytics/athena.webp", "bedrock": "assets/aws-glass-icons/analytics/bedrock.webp", "kinesis": "assets/aws-glass-icons/analytics/kinesis.svg", "quicksight": "assets/aws-glass-icons/analytics/quicksight.webp", "sagemaker": "assets/aws-glass-icons/analytics/sagemaker.webp", "glue": "assets/aws-glass-icons/analytics/glue.webp"};
@@ -624,7 +656,7 @@
     <div id="cram-body">
       <div class="cram-grid" data-cat="Triggers">
         <div class="cram-section-intro"><h2>Keyword → Service</h2><p>Scan the scenario for a clue, then match it to the service. Use these categories to revise one topic at a time.</p></div>
-        ${[["Audit & monitoring", "management/cloudwatch.webp", 0, 4], ["Threat protection", "security/shield.webp", 4, 10], ["Encryption & certificates", "security/kms.webp", 10, 14], ["Messaging & integration", "integration/sqs.webp", 14, 16], ["Compute & containers", "compute/fargate.webp", 16, 18], ["Storage", "storage/s3.webp", 18, 21], ["Databases & analytics", "database/rds.webp", 21, 25], ["Networking & delivery", "networking/route-53.webp", 25, 28], ["Governance & automation", "management/cloudformation.webp", 28, 31], ["Migration & hybrid cloud", "storage/storage-gateway.webp", 31, 34]].map(([title,icon,from,to])=>`<section class="cram-card keyword-topic"><div class="cram-card-title"><img class="keyword-icon" src="assets/aws-glass-icons/${icon}" alt="">${title}<small>${to-from} services</small></div>${TRIGGERS.slice(from,to).map(([k,v])=>{const svc=resolveCramSvc(v);return `<div class="keyword-row${svc?' has-svc':''}" ${svc?`data-svc="${esc(svc)}" role="button" tabindex="0" onclick="cramOpenSchema('${esc(svc)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cramOpenSchema('${esc(svc)}')}"`:''}><img class="keyword-service-icon" src="${keywordIcons[v.toLowerCase().replaceAll(' ','-')]||'assets/aws-glass-icons/'+icon}" alt=""><div><b>${esc(v)}</b><span>${esc(k)}</span></div>${svc?'<span class="cram-row-open">↗</span>':''}</div>`;}).join('')}</section>`).join('')}
+        ${[["Audit & monitoring", "management/cloudwatch.webp", 0, 5], ["Threat protection", "security/shield.webp", 5, 13], ["Encryption & certificates", "security/kms.webp", 13, 17], ["Messaging & integration", "integration/sqs.webp", 17, 21], ["Compute & containers", "compute/fargate.webp", 21, 29], ["Storage", "storage/s3.webp", 29, 35], ["Databases & analytics", "database/rds.webp", 35, 46], ["Networking & delivery", "networking/route-53.webp", 46, 55], ["Governance & automation", "management/cloudformation.webp", 55, 61], ["Migration & hybrid cloud", "storage/storage-gateway.webp", 61, 66]].map(([title,icon,from,to])=>`<section class="cram-card keyword-topic"><div class="cram-card-title"><img class="keyword-icon" src="assets/aws-glass-icons/${icon}" alt="">${title}<small>${to-from} services</small></div>${TRIGGERS.slice(from,to).map(([k,v])=>{const svc=resolveCramSvc(v);return `<div class="keyword-row${svc?' has-svc':''}" ${svc?`data-svc="${esc(svc)}" role="button" tabindex="0" onclick="cramOpenSchema('${esc(svc)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cramOpenSchema('${esc(svc)}')}"`:''}><img class="keyword-service-icon" src="${keywordIcons[v.toLowerCase().replaceAll(' ','-')]||'assets/aws-glass-icons/'+icon}" alt=""><div><b>${esc(v)}</b><span>${esc(k)}</span></div>${svc?'<span class="cram-row-open">↗</span>':''}</div>`;}).join('')}</section>`).join('')}
       </div>
       <div class="cram-grid" data-cat="Numbers">
         <div class="cram-card">

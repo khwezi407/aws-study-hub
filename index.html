@@ -3599,7 +3599,42 @@ const SVC_EXTRA={
   'AWS re:Post':'AWS community question-and-answer site',
   're:Post':'AWS community Q&A',
   'AWS Knowledge Center':'official AWS how-to articles and troubleshooting answers',
-  'AWS IQ':'marketplace for AWS-vetted experts — out of scope for CLF-C02'
+  'AWS IQ':'marketplace for AWS-vetted experts — out of scope for CLF-C02',
+  'AWS Total Cost of Ownership (TCO)':'compares the full cost of on-premises versus AWS over time, including staff, facilities and maintenance',
+  'TCO':'total cost of ownership',
+  'Cost Allocation Tags':'labels on resources that split and track costs by project, team or environment',
+  'AWS Billing and Cost Management Dashboard':'central place to view bills, payment methods and consolidated accounts',
+  'Amazon Timestream':'managed time-series database for IoT and operational data',
+  'Kinesis Data Streams':'captures and processes real-time streaming data',
+  'Kinesis Data Firehose':'delivers streaming data to S3, Redshift or OpenSearch',
+  'Subnet':'a range of IP addresses inside a VPC; public subnets reach the internet, private ones do not',
+  'Route Table':'rules that decide where traffic from a subnet or gateway is sent',
+  'VPC Endpoint':'private connectivity from a VPC to an AWS service without the public internet',
+  'Elastic IP':'a static public IPv4 address you can keep and reattach',
+  'IAM Policy':'a JSON document that allows or denies actions on resources',
+  'Root User':'the original account owner identity with full access; protect it with MFA and rarely use it',
+  'IAM Access Key':'long-term credentials for CLI and SDK access',
+  'Permission Boundary':'the maximum permissions an IAM user or role can have',
+  'IAM Identity Center':'single sign-on and workforce access across AWS accounts and applications (formerly AWS SSO)',
+  'S3 Standard':'default S3 tier for frequently accessed data',
+  'S3 Standard-IA':'cheaper S3 tier for infrequently accessed data that must be instantly available',
+  'S3 One Zone-IA':'infrequent-access S3 tier stored in a single Availability Zone',
+  'S3 Glacier Instant Retrieval':'archive tier with millisecond retrieval',
+  'S3 Glacier Flexible Retrieval':'archive tier with minutes-to-hours retrieval',
+  'S3 Glacier Deep Archive':'lowest-cost archive tier with hours-long retrieval',
+  'S3 Intelligent-Tiering':'automatically moves S3 objects between tiers based on access',
+  'S3 Lifecycle Policy':'automates moving or deleting objects after set periods',
+  'S3 Versioning':'keeps multiple versions of an object to protect against deletion',
+  'S3 Object Lock':'prevents objects being deleted or changed during a retention period',
+  'S3 Access Point':'a named access policy for a shared S3 bucket',
+  'S3 Replication':'copies objects to another bucket in the same or a different Region',
+  'EBS Snapshot':'a point-in-time backup of an EBS volume stored in S3',
+  'FSx for Windows File Server':'managed Windows SMB file shares',
+  'FSx for Lustre':'high-performance file system for compute-intensive workloads',
+  'File Gateway':'presents S3 as a file share to on-premises applications',
+  'Volume Gateway':'presents cloud-backed iSCSI block volumes on-premises',
+  'Tape Gateway':'virtual tape library that replaces physical tape backups',
+  'AWS Snowcone':'small rugged device for edge data transfer and compute'
 };
 for(const k in SVC_EXTRA){if(!SVC[k]) SVC[k]=SVC_EXTRA[k];}
 
@@ -3623,7 +3658,12 @@ const SVC_CATEGORIES={
  'Amazon Quick':'Analytics','Quick Suite':'Analytics','QuickSight':'Analytics','Amazon Q':'Machine Learning','Q Developer':'Machine Learning','Bedrock':'Machine Learning',
  'WorkSpaces Secure Browser':'Compute','Elastic Disaster Recovery':'Storage','DRS':'Storage','Migration Evaluator':'Migration','IoT Core':'Integration',
  'Service Quotas':'Governance','Management Console':'Governance','Pricing Calculator':'Billing','Prescriptive Guidance':'Support','Health API':'Support','Cost and Usage Report':'Billing',
- 'OpenSearch Service':'Analytics','AppStream 2.0':'Compute','Elasticsearch Service':'Analytics','Application Migration Service':'Migration'
+ 'OpenSearch Service':'Analytics','AppStream 2.0':'Compute','Elasticsearch Service':'Analytics','Application Migration Service':'Migration',
+ 'Total Cost of Ownership':'Billing','TCO':'Billing','Cost Allocation Tags':'Billing','Billing and Cost Management Dashboard':'Billing',
+ 'Timestream':'Database','Kinesis Data Streams':'Integration','Kinesis Data Firehose':'Integration',
+ 'Subnet':'Networking','Route Table':'Networking','VPC Endpoint':'Networking','Elastic IP':'Networking',
+ 'IAM Policy':'Identity & Access','Root User':'Identity & Access','IAM Access Key':'Identity & Access','Permission Boundary':'Identity & Access','IAM Identity Center':'Identity',
+ 'S3 Standard':'Storage','S3 Standard-IA':'Storage','S3 One Zone-IA':'Storage','S3 Glacier Instant Retrieval':'Storage','S3 Glacier Flexible Retrieval':'Storage','S3 Glacier Deep Archive':'Storage','S3 Intelligent-Tiering':'Storage','S3 Lifecycle Policy':'Storage','S3 Versioning':'Storage','S3 Object Lock':'Storage','S3 Access Point':'Storage','S3 Replication':'Storage','EBS Snapshot':'Storage','FSx for Windows File Server':'Storage','FSx for Lustre':'Storage','File Gateway':'Storage','Volume Gateway':'Storage','Tape Gateway':'Storage','Snowcone':'Migration'
 };
 function svcCategory(key){
   const k=String(key||'');
@@ -3808,7 +3848,7 @@ const MASTERY_CURRICULUM=[
   ['BILL','Free Tier, cost drivers and cost optimisation'],
   ['BILL','Cost Explorer, Budgets and the Cost and Usage Report'],
   ['BILL','Savings Plans vs Reserved Instances vs Spot economics'],
-  ['BILL','Support plans: Basic, Developer, Business and Enterprise'],
+  ['BILL','Support plans: Basic, Developer, Business, Enterprise On-Ramp and Enterprise'],
   ['BILL','TCO Calculator, Migration Evaluator and AWS Marketplace'],
   ['BILL','Review: billing and pricing drill'],
   ['BILL','Consolidated billing, cost allocation tags and chargeback'],
@@ -5021,7 +5061,7 @@ function renderLearnHub(){
      topics:[
        {label:'Pricing Models — On-Demand, Reserved, Spot, Savings Plans, Dedicated', hint:'Pay/hr / 1-3yr commit / Spare capacity (interrupted) / Flexible commit / Physical server'},
        {label:'Cost Tools — Cost Explorer, Budgets, Pricing Calculator, Consolidated Billing', hint:'Visualise / Alert / Estimate / One bill + volume discount'},
-       {label:'Support Plans — Basic → Developer → Business → Enterprise', hint:'Free / $29+ / $100+ / $15,000+. Business = 24/7 phone. Enterprise = TAM'},
+       {label:'Support Plans — Basic → Developer → Business → Enterprise On-Ramp → Enterprise', hint:'Free / $29+ / $100+ / $15,000+. Business = 24/7 phone. On-Ramp = pooled TAMs. Enterprise = dedicated TAM'},
        {label:'AWS Free Tier — 12-month / Always Free / Trial', hint:'750 hrs t2.micro / 1M Lambda / 90-day trials'},
      ]},
   ];
@@ -5339,7 +5379,7 @@ const SERVICE_CARDS={
   {emoji:'⏰',name:'Budgets',hook:'SPEEDOMETER ALARM. Set a limit ($500/month). Get emailed when you hit 80%, 100%, 120%. Can auto-stop resources.',story:'You\'re a student. Set $20 budget. At $16 (80%) you get an email warning. At $20 it can terminate non-essential resources.'},
   {emoji:'🧮',name:'Pricing Calculator',hook:'QUOTE BUILDER. Before you deploy, model your usage and get a monthly cost estimate. No surprises on first bill.',story:'Planning a new project. Use Pricing Calculator to estimate it will cost $340/month before writing a single line of code.'},
   {emoji:'🏦',name:'Consolidated Billing',hook:'FAMILY PLAN for AWS accounts. All accounts\' usage adds up — hits volume discount tiers faster. One bill for all.',story:'100 accounts each use 10GB S3. Combined = 1TB. Hits the volume discount tier. Everyone saves even though individually small.'},
-  {emoji:'📞',name:'Support Plans',hook:'BASIC = docs only (free). DEVELOPER = email (business hours). BUSINESS = 24/7 phone+chat. ENTERPRISE = dedicated TAM.',story:'Prod system down at 3am? You need BUSINESS plan minimum. TAM to guide your cloud strategy? ENTERPRISE.'},
+  {emoji:'📞',name:'Support Plans',hook:'BASIC = docs only (free). DEVELOPER = email (business hours). BUSINESS = 24/7 phone+chat. ENTERPRISE ON-RAMP = pool of TAMs. ENTERPRISE = dedicated TAM.',story:'Prod system down at 3am? You need BUSINESS plan minimum. TAM to guide your cloud strategy? ENTERPRISE ON-RAMP gives a shared pool; ENTERPRISE gives you a dedicated TAM.'},
   {emoji:'🧭',name:'Trusted Advisor',hook:'FREE CONSULTANT reviewing your account. Checks 5 areas: Cost, Performance, Security, Fault Tolerance, Service Limits.',story:'Trusted Advisor finds: unused EC2 running ($200/month waste), port 22 open to world (security risk). Fixes both = saves money + improves security.'},
   {emoji:'💰',name:'Free Tier',hook:'ALWAYS FREE: Lambda 1M requests, DynamoDB 25GB. 12-MONTH FREE: 750hrs t2.micro, 5GB S3. TRIALS: short bursts.',story:'Building a side project? t2.micro EC2 + 5GB S3 + Lambda = completely free for 12 months if you stay within limits.'},
 ]
@@ -5603,7 +5643,7 @@ function renderKeyTerms(){
     'Savings Plans':'A SPEND COMMITMENT. Promise AWS $X/hour for 1–3 years. Applies broadly.',
     'Cost Explorer':'Your CREDIT CARD STATEMENT with charts. Shows spend patterns over time.',
     'Budgets':'A SPENDING ALARM. Set a limit, get alerted before you overspend.',
-    'Support Plans':'HOTEL TIERS. Basic=no room service. Developer=email. Business=phone 24/7. Enterprise=personal concierge (TAM).',
+    'Support Plans':'HOTEL TIERS. Basic=no room service. Developer=email. Business=phone 24/7. Enterprise On-Ramp=shared concierge pool. Enterprise=personal concierge (TAM).',
   };
 
   const COLOR={'CC':'#3BA8FF','SEC':'#FFB020','TECH':'#22C55E','BILL':'#FF9900'};
@@ -5644,7 +5684,7 @@ function renderKeyTerms(){
     {term:'Savings Plans',def:'Commit to $/hour for 1 or 3 years. Applies to EC2, Lambda, Fargate.',domain:'BILL',emoji:'🏦'},
     {term:'Cost Explorer',def:'Visualise and analyse your AWS spending over time with charts.',domain:'BILL',emoji:'📊'},
     {term:'Budgets',def:'Set spending limits and get alerts before you overspend.',domain:'BILL',emoji:'⏰'},
-    {term:'Support Plans',def:'Basic (free), Developer (email), Business (24/7 phone), Enterprise (TAM).',domain:'BILL',emoji:'📞'},
+    {term:'Support Plans',def:'Basic (free), Developer (email), Business (24/7 phone), Enterprise On-Ramp (pool of TAMs), Enterprise (dedicated TAM).',domain:'BILL',emoji:'📞'},
   ];
 
   return `
@@ -6762,7 +6802,7 @@ function renderRecommendation(){
      blocks:[
        {min:25,task:'Pricing models: On-Demand (pay per second/hour), Reserved (1–3 year, up to 72% off), Spot (spare capacity, up to 90% off — can be interrupted), Savings Plans (flexible commitment), Dedicated Host (compliance). Know when to use each.'},
        {min:5, task:'🔁 Break'},
-       {min:25,task:'Cost tools: Cost Explorer (visualise + forecast), Budgets (alerts on threshold), Pricing Calculator (estimate before deploy), Consolidated Billing (one bill + volume discounts). Support plans: Basic → Developer → Business → Enterprise. Know what each adds.'},
+       {min:25,task:'Cost tools: Cost Explorer (visualise + forecast), Budgets (alerts on threshold), Pricing Calculator (estimate before deploy), Consolidated Billing (one bill + volume discounts). Support plans: Basic → Developer → Business → Enterprise On-Ramp → Enterprise. Know what each adds.'},
        {min:5, task:'🔁 Break'},
        {min:20,task:'Practice all 20 Billing questions. These should be near 100%.'},
      ],
