@@ -6577,7 +6577,6 @@ function renderMockMenu(){
   </div>
   ${renderWeakPointsCard()}
   ${renderFullPapersCard()}
-  ${renderPapersCard()}
   ${allMocks.length>0?`<div class="glass-card animate-in" style="margin-top:1rem"><h2>Mock History</h2>
     ${allMocks.slice().reverse().slice(0,10).map(m=>{const color=m.score>=90?'var(--ok)':m.score>=70?'var(--gold)':'var(--red)';return `<div style="display:flex;align-items:center;gap:.9rem;padding:.55rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap">
       <span style="font-size:1.1rem;font-weight:900;color:${color};min-width:46px">${m.score}%</span>

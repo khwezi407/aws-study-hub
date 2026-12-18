@@ -40,7 +40,7 @@ The aim is to pass on what worked during the program and help the next person wa
 ### Practice
 - **Practice** - by domain, due items, weak areas, mock exams.
 - **Review Queue** - spaced-repetition due items and "leeches".
-- **Exam Mode** - full 65-question, 90-minute mock with review, plus 23 fixed practice papers (20 questions / 30 minutes each) with no question repeated across papers - 460 unique questions in total. Each review highlights your weakest domain for that paper. There is also a set of 23 full-length papers (65 questions / 90 minutes each, matching the real exam length) built from published CLF-C02 practice exams, with the answer key checked against the source.
+- **Exam Mode** - full 65-question, 90-minute mock with review, plus 23 full-length exam papers (65 questions / 90 minutes each, matching the real exam length) built from published CLF-C02 practice exams, with the answer key checked against the source. Each review highlights your weakest domain, and a weak-points log collects every missed question with why your answer was wrong and why the correct one is right.
 - **More Practice Exams** - built-in extra timed exams (Weak-Spot Paper, Random Paper, and per-domain exams) drawn from the full question bank inside the app. No external links.
 - **Offline ready** - a service worker (`sw.js`) caches the app shell, question banks and UI images so the site, Exam Mode and every paper open with no internet connection.
 - **Diagnostic Scan** - baseline per-domain accuracy.
