@@ -3242,6 +3242,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <script src="questions.js?v=2"></script>
 <script src="exam-bank.js?v=3"></script>
 <script src="exam-bank-2026.js?v=1"></script>
+<script src="exam-papers.js?v=1"></script>
 <script src="flashcards.js"></script>
 <script src="studyplan.js"></script>
 <script src="mastery-notes.js?v=24"></script>
@@ -3897,7 +3898,7 @@ const MASTERY_BLOCKS=[
 function saveAll(){save('clf_progress',progress);save('clf_history',history);save('clf_confusions',confusions);save('clf_diagnostic',diagnostic);save('clf_xp',xp);save('clf_streak',streak);save('clf_missions',missions);save('clf_home_layout',homeLayout);save('clf_theme',appTheme);save('clf_galaxy_progress',galaxyProgress);save('clf_username',userName);save('clf_avatar',userAvatar);}
 function displayName(){return userName||'Cloud Dreamer';}
 function applyTheme(t){document.body.setAttribute('data-theme',t==='default'?'':t);}
-function getQ(id){return window.QUESTIONS.find(q=>q.id===id);}
+function getQ(id){return window.QUESTIONS.find(q=>q.id===id)||(window.EXAM_PAPER_QUESTIONS||[]).find(q=>q.id===id);}
 function domainAccuracy(domain){
   const qs=window.QUESTIONS.filter(q=>q.domain===domain);
   let c=0,t=0;qs.forEach(q=>{const p=progress[q.id];if(p&&p.attempts>0){t+=p.attempts;c+=p.correct;}});
@@ -6445,6 +6446,34 @@ function renderExtraExamsCard(){
     <div class="paper-grid extra-grid">${cells}</div>
   </div>`;
 }
+// ── Full-length papers (65 questions · 90 minutes) ──────────────
+// Generated from published CLF-C02 practice exams into exam-papers.js.
+// These reuse the mock engine through examKey, so paperId stays reserved
+// for the quick 20-question papers above.
+function fullPaperResults(n){return history.filter(h=>h.mode==='mock'&&h.examKey==='full-'+n);}
+function startFullPaper(n){
+  const p=(window.EXAM_PAPERS||[]).find(x=>x.id===n);if(!p) return;
+  startMockExam({questions:p.questions,examKey:'full-'+n,examLabel:'Exam Paper '+n,seconds:90*60});
+}
+function renderFullPapersCard(){
+  const papers=window.EXAM_PAPERS||[];
+  if(!papers.length) return '';
+  const done=papers.filter(p=>fullPaperResults(p.id).length>0).length;
+  const cells=papers.map(p=>{
+    const res=fullPaperResults(p.id),best=res.length?Math.max(...res.map(r=>r.score)):null;
+    const bestCol=best===null?'var(--muted)':best>=90?'var(--ok)':best>=70?'var(--gold)':'var(--red)';
+    const cls=best===null?'':best>=70?' pc-pass':' pc-fail';
+    return `<button class="paper-cell${cls}" onclick="startFullPaper(${p.id})" title="Start Full-Length Paper ${p.id} — 65 questions · 90 minutes"><span class="pc-num">Paper ${p.id}</span><span class="pc-meta">65 Q · 90 min</span><span class="pc-best" style="color:${bestCol}">${best===null?'Not tried':best+'% · '+res.length+'×'}</span></button>`;
+  }).join('');
+  return `<div class="glass-card animate-in" style="margin-top:1rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+      <h2 style="margin:0">📚 Full-Length Exam Papers</h2>
+      <span class="muted" style="font-size:.78rem">${done} / ${papers.length} tried</span>
+    </div>
+    <p class="muted" style="font-size:.82rem;margin-bottom:.8rem">Each paper: 65 questions · 90 minutes (1h 30min) · built from published CLF-C02 practice exams, with the answer key checked against the source. Aim for 90%+ on three papers in a row.</p>
+    <div class="paper-grid extra-grid">${cells}</div>
+  </div>`;
+}
 function renderMockMenu(){
   const mocks=history.filter(h=>h.mode==='mock'&&!h.paperId&&!h.examKey),best=mocks.length>0?Math.max(...mocks.map(m=>m.score)):null;
   const allMocks=history.filter(h=>h.mode==='mock');
@@ -6465,6 +6494,7 @@ function renderMockMenu(){
     </div>
     <button class="btn btn-primary" onclick="startMockExam()">🚀 Start Mock Exam</button>
   </div>
+  ${renderFullPapersCard()}
   ${renderPapersCard()}
   ${allMocks.length>0?`<div class="glass-card animate-in" style="margin-top:1rem"><h2>Mock History</h2>
     ${allMocks.slice().reverse().slice(0,10).map(m=>{const color=m.score>=90?'var(--ok)':m.score>=70?'var(--gold)':'var(--red)';return `<div style="display:flex;align-items:center;gap:.9rem;padding:.55rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap">

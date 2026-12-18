@@ -1,6 +1,6 @@
 // AWS Study Hub — offline service worker (auto-generated).
 // Precaches the app shell, question banks and UI images so the whole app opens offline.
-const VERSION='v2-2026-12-18';
+const VERSION='v3-2026-12-18';
 const CACHE='aws-study-hub-'+VERSION;
 const PRECACHE=[
  "./",
@@ -15,6 +15,7 @@ const PRECACHE=[
  "dashboard-jewels.css",
  "exam-bank-2026.js",
  "exam-bank.js",
+ "exam-papers.js",
  "flashcards.js",
  "frosted-premium.css",
  "icon-registry.js",
