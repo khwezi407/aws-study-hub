@@ -3781,6 +3781,7 @@ function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch{
 let progress=load('clf_progress',{});
 let history=load('clf_history',[]);
 let confusions=load('clf_confusions',{});
+let examMistakes=load('clf_exam_mistakes',{});
 let diagnostic=load('clf_diagnostic',null);
 let xp=load('clf_xp',0);
 let streak=load('clf_streak',{count:0,lastDate:''});
@@ -3895,7 +3896,7 @@ const MASTERY_BLOCKS=[
   {k:'test',label:'Interleaved Test',min:25,cta:'Mixed 15',desc:'Mixed questions from other domains so recall is not tied to one context.'}
 ];
 
-function saveAll(){save('clf_progress',progress);save('clf_history',history);save('clf_confusions',confusions);save('clf_diagnostic',diagnostic);save('clf_xp',xp);save('clf_streak',streak);save('clf_missions',missions);save('clf_home_layout',homeLayout);save('clf_theme',appTheme);save('clf_galaxy_progress',galaxyProgress);save('clf_username',userName);save('clf_avatar',userAvatar);}
+function saveAll(){save('clf_progress',progress);save('clf_history',history);save('clf_confusions',confusions);save('clf_exam_mistakes',examMistakes);save('clf_diagnostic',diagnostic);save('clf_xp',xp);save('clf_streak',streak);save('clf_missions',missions);save('clf_home_layout',homeLayout);save('clf_theme',appTheme);save('clf_galaxy_progress',galaxyProgress);save('clf_username',userName);save('clf_avatar',userAvatar);}
 function displayName(){return userName||'Cloud Dreamer';}
 function applyTheme(t){document.body.setAttribute('data-theme',t==='default'?'':t);}
 function getQ(id){return window.QUESTIONS.find(q=>q.id===id)||(window.EXAM_PAPER_QUESTIONS||[]).find(q=>q.id===id);}
@@ -6474,6 +6475,80 @@ function renderFullPapersCard(){
     <div class="paper-grid extra-grid">${cells}</div>
   </div>`;
 }
+// ── Weak points & reflection ─────────────────────────────────────
+// Every wrong answer from an exam run is kept in examMistakes with the option
+// you chose, so you can review why it was wrong and what the right answer is.
+let weakFilter='ALL',weakShowAll=false,_weakClearArmed=false;
+function weakEntries(){
+  return Object.entries(examMistakes)
+    .map(([id,m])=>({q:getQ(id),m}))
+    .filter(e=>e.q&&(weakFilter==='ALL'||e.q.domain===weakFilter))
+    .sort((a,b)=>(b.m.count-a.m.count)||(b.m.last-a.m.last));
+}
+function setWeakFilter(d){weakFilter=d;weakShowAll=false;navigate('mock');}
+function toggleWeakShowAll(){weakShowAll=!weakShowAll;navigate('mock');}
+function startWeakDrill(){
+  const qs=weakEntries().map(e=>e.q);
+  if(!qs.length){toast('No weak questions to drill yet.','err');return;}
+  runQuiz(shuffle(qs).slice(0,20),'practice',onPracticeComplete);
+}
+function armClearWeak(){
+  if(!_weakClearArmed){_weakClearArmed=true;navigate('mock');return;}
+  _weakClearArmed=false;examMistakes={};save('clf_exam_mistakes',examMistakes);navigate('mock');toast('Weak-point log cleared.');
+}
+function mistakeCardHTML(q,m){
+  const wr=getWrongRationale(q),chosen=m.chosen||[];
+  const optText=l=>((q.options.find(o=>o.startsWith(l+'.'))||'').replace(/^[A-E]\.\s*/,'')).trim();
+  const chosenRows=chosen.map(l=>{
+    if(q.correct.includes(l)) return `<div class="exp-correct-item"><span class="exp-correct-letter">${l}</span><div><div class="exp-correct-text">${optText(l)}</div><div class="muted" style="font-size:.7rem">✓ you picked this one — it was correct</div></div></div>`;
+    return `<div class="exp-wrong-item"><span class="exp-wrong-letter">${l}</span><div><div class="exp-wrong-text">${optText(l)}</div><div class="exp-why-wrong">✗ ${wrongAnswerReason(q,l,wr)}</div></div></div>`;
+  }).join('');
+  const correctRows=q.options.filter(o=>q.correct.some(c=>o.startsWith(c+'.'))).map(o=>{
+    const l=o.charAt(0);
+    return `<div class="exp-correct-item"><span class="exp-correct-letter">${l}</span><div><div class="exp-correct-text">${o.replace(/^[A-E]\.\s*/,'')}</div>${chosen.includes(l)?'<div class="muted" style="font-size:.7rem">you also picked this</div>':''}</div></div>`;
+  }).join('');
+  return `<details style="margin-bottom:.6rem;border:1px solid var(--border);border-radius:10px;padding:.7rem .85rem;background:rgba(255,255,255,.02)">
+    <summary style="cursor:pointer">
+      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.3rem">
+        <span class="badge ${DOMAIN_BADGE[q.domain]}">${DOMAIN_SHORT[q.domain]}</span>
+        <span class="muted" style="font-size:.7rem">missed ${m.count}× · ${m.label||'Exam'} · ${new Date(m.last).toLocaleDateString()}</span>
+      </div>
+      <span style="font-size:.84rem;font-weight:600;line-height:1.5">${q.stem}</span>
+    </summary>
+    <div style="margin-top:.6rem">
+      <div class="exp-section-label exp-label-err">✗ Your answer</div>
+      ${chosenRows||'<div class="muted" style="font-size:.78rem">No option recorded.</div>'}
+      <div class="exp-section-label exp-label-ok" style="margin-top:.55rem">✓ Correct answer</div>
+      ${correctRows}
+      <div class="exp-rationale-text" style="margin-top:.5rem;font-size:.8rem">💡 ${getRationale(q)}</div>
+    </div>
+  </details>`;
+}
+function renderWeakPointsCard(){
+  const all=Object.entries(examMistakes).map(([id,m])=>({q:getQ(id),m})).filter(e=>e.q);
+  if(!all.length) return '';
+  const entries=weakEntries();
+  const shown=weakShowAll?entries:entries.slice(0,5);
+  const domainCounts={};all.forEach(e=>domainCounts[e.q.domain]=(domainCounts[e.q.domain]||0)+1);
+  const chip=(key,label,count)=>`<button class="btn ${weakFilter===key?'btn-primary':'btn-secondary'} btn-sm" onclick="setWeakFilter('${key}')" style="font-size:.66rem;padding:.2rem .55rem">${label} ${count}</button>`;
+  return `<div class="glass-card animate-in" style="margin-top:1rem;border-left:3px solid var(--red)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+      <h2 style="margin:0">🧠 Weak Points & Reflection</h2>
+      <span class="muted" style="font-size:.78rem">${all.length} question${all.length!==1?'s':''} to revisit</span>
+    </div>
+    <p class="muted" style="font-size:.82rem;margin-bottom:.7rem">Every wrong answer from your exam runs: the question, why the option you chose was wrong, and why the correct one is right.</p>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem">
+      ${chip('ALL','All',all.length)}
+      ${DOMAINS.filter(d=>domainCounts[d]).map(d=>chip(d,DOMAIN_SHORT[d],domainCounts[d])).join('')}
+    </div>
+    ${shown.map(e=>mistakeCardHTML(e.q,e.m)).join('')}
+    ${entries.length>5?`<button class="btn btn-secondary btn-sm" onclick="toggleWeakShowAll()" style="margin-bottom:.8rem">${weakShowAll?'Show fewer':'Show all '+entries.length}</button>`:''}
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="startWeakDrill()">🎯 Drill these ${Math.min(entries.length,20)} questions</button>
+      <button class="btn ${_weakClearArmed?'btn-danger':'btn-secondary'} btn-sm" onclick="armClearWeak()">${_weakClearArmed?'Tap again to clear':'Clear log'}</button>
+    </div>
+  </div>`;
+}
 function renderMockMenu(){
   const mocks=history.filter(h=>h.mode==='mock'&&!h.paperId&&!h.examKey),best=mocks.length>0?Math.max(...mocks.map(m=>m.score)):null;
   const allMocks=history.filter(h=>h.mode==='mock');
@@ -6494,6 +6569,7 @@ function renderMockMenu(){
     </div>
     <button class="btn btn-primary" onclick="startMockExam()">🚀 Start Mock Exam</button>
   </div>
+  ${renderWeakPointsCard()}
   ${renderFullPapersCard()}
   ${renderPapersCard()}
   ${allMocks.length>0?`<div class="glass-card animate-in" style="margin-top:1rem"><h2>Mock History</h2>
@@ -6612,7 +6688,19 @@ function finishMockExam(timedOut){
   const{questions,answers,totalSeconds,remainingSeconds}=mockState;
   const duration=totalSeconds-remainingSeconds;let correct=0;
   const domainResults={};DOMAINS.forEach(d=>domainResults[d]={correct:0,total:0});
-  questions.forEach((q,i)=>{const chosen=answers[i]||[];const isCorrect=chosen.length>0&&arraysEqual(chosen.slice().sort(),q.correct.slice().sort());if(isCorrect) correct++;domainResults[q.domain].total++;if(isCorrect) domainResults[q.domain].correct++;recordAnswer(q.id,chosen,isCorrect);});
+  const examLabel=mockState.examLabel||(mockState.paperId?'Paper '+mockState.paperId:'Full Mock');
+  questions.forEach((q,i)=>{
+    const chosen=answers[i]||[];const isCorrect=chosen.length>0&&arraysEqual(chosen.slice().sort(),q.correct.slice().sort());
+    if(isCorrect) correct++;domainResults[q.domain].total++;if(isCorrect) domainResults[q.domain].correct++;
+    recordAnswer(q.id,chosen,isCorrect);
+    // Weak-point reflection: keep the last wrong choice for every missed question.
+    if(!isCorrect&&chosen.length){
+      const m=examMistakes[q.id]||{count:0};
+      m.chosen=chosen.slice();m.count++;m.last=Date.now();m.label=examLabel;
+      examMistakes[q.id]=m;
+    }
+  });
+  save('clf_exam_mistakes',examMistakes);
   const pct=Math.round(correct/questions.length*100);
   const result={mode:'mock',date:Date.now(),score:pct,correct,total:questions.length,duration,domainScores:{},paperId:mockState.paperId||null,examKey:mockState.examKey||null,examLabel:mockState.examLabel||null};
   DOMAINS.forEach(d=>result.domainScores[d]=domainResults[d].total?Math.round(domainResults[d].correct/domainResults[d].total*100):0);
