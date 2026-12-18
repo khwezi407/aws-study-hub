@@ -1030,6 +1030,16 @@ input,select{font:inherit}
 .btn-xs{padding:.25rem .6rem;font-size:.7rem}
 .btn-danger{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.25)}
 .btn-danger:hover{background:rgba(239,68,68,0.22)}
+.btn-confirm{background:rgba(245,158,11,0.2);border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 2px rgba(245,158,11,0.3)}
+/* 23 Exam Papers grid */
+.paper-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.55rem}
+.paper-cell{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;padding:.6rem .7rem;border-radius:13px;border:1px solid var(--border);background:rgba(255,255,255,.035);color:var(--text);cursor:pointer;text-align:left;transition:transform .15s ease,border-color .15s ease,background .15s ease;font-family:inherit}
+.paper-cell:hover{transform:translateY(-2px);border-color:rgba(217,164,65,.6);background:rgba(217,164,65,.08)}
+.paper-cell .pc-num{font-size:.82rem;font-weight:800}
+.paper-cell .pc-meta{font-size:.62rem;color:var(--muted);font-weight:600}
+.paper-cell .pc-best{font-size:.7rem;font-weight:800}
+.paper-cell.pc-pass{border-color:rgba(34,197,94,.35)}
+.paper-cell.pc-fail{border-color:rgba(239,68,68,.35)}
 
 /* ═══════════════════════════════════════════
    PRACTICE / INNER PAGES (unchanged logic)
@@ -3229,6 +3239,7 @@ h3{font-size:.9rem;font-weight:600;margin-bottom:.45rem}
 <!-- Data / logic scripts (moved out of <head> so body paints before heavy JS parses) -->
 <script src="questions.js?v=2"></script>
 <script src="exam-bank.js?v=3"></script>
+<script src="exam-bank-2026.js?v=1"></script>
 <script src="flashcards.js"></script>
 <script src="studyplan.js"></script>
 <script src="mastery-notes.js?v=24"></script>
@@ -6002,24 +6013,35 @@ function saveQuizSnapshot(){
 function saveMockSnapshot(){
   try{
     if(!mockState||mockState.finished||!mockState.questions||!mockState.questions.length){ save('clf_mock_snapshot',null); return; }
-    save('clf_mock_snapshot',{kind:'mock',ids:mockState.questions.map(q=>q.id),answers:mockState.answers||{},flags:mockState.flags||{},idx:mockState.idx||0,remaining:mockState.remainingSeconds||5400});
+    save('clf_mock_snapshot',{kind:'mock',ids:mockState.questions.map(q=>q.id),answers:mockState.answers||{},flags:mockState.flags||{},idx:mockState.idx||0,remaining:mockState.remainingSeconds||mockState.totalSeconds||5400,totalSeconds:mockState.totalSeconds||5400,paperId:mockState.paperId||null});
   }catch(e){}
 }
 function restoreSession(snap){
   try{
     if(!snap) return false;
+    // Map old question indexes to the indexes that survive in the current question pool.
+    // Without this, a missing question (e.g. a script that failed to load offline) shifts
+    // every later answer and the exam scores the wrong options.
+    const remapPool=ids=>{const qs=[],map=[];(ids||[]).forEach((id,oldIdx)=>{const q=getQ(id);if(q){map[oldIdx]=qs.length;qs.push(q);}});return {qs,map};};
+    const remapObj=(src,map)=>{const out={};Object.keys(src||{}).forEach(k=>{const ni=map[+k];if(ni!==undefined) out[ni]=src[k];});return out;};
     if(snap.kind==='quiz'){
-      const qs=(snap.ids||[]).map(id=>getQ(id)).filter(Boolean);
-      if(!qs.length||(snap.idx||0)>=qs.length) return false;
-      quizState={questions:qs,mode:snap.mode||'practice',idx:snap.idx||0,results:snap.results||[],onComplete:snap.mode==='diagnostic'?onDiagnosticComplete:onPracticeComplete,startTime:Date.now()};
+      const {qs,map}=remapPool(snap.ids);
+      if(!qs.length) return false;
+      const oldIdx=snap.idx||0;
+      const newIdx=map[oldIdx]!==undefined?map[oldIdx]:Math.max(0,qs.length-1);
+      if(newIdx>=qs.length) return false;
+      quizState={questions:qs,mode:snap.mode||'practice',idx:newIdx,results:snap.results||[],onComplete:snap.mode==='diagnostic'?onDiagnosticComplete:onPracticeComplete,startTime:Date.now()};
       document.getElementById('main-content').innerHTML=renderQuizQuestion();
       attachQuizListeners();
       return true;
     }
     if(snap.kind==='mock'){
-      const qs=(snap.ids||[]).map(id=>getQ(id)).filter(Boolean);
+      const {qs,map}=remapPool(snap.ids);
       if(!qs.length) return false;
-      mockState={questions:qs,answers:snap.answers||{},flags:snap.flags||{},idx:Math.min(snap.idx||0,qs.length-1),startTime:Date.now(),totalSeconds:90*60,remainingSeconds:snap.remaining||5400,finished:false,timerInterval:null};
+      const oldIdx=Math.min(snap.idx||0,Math.max(0,(snap.ids||[]).length-1));
+      const newIdx=map[oldIdx]!==undefined?map[oldIdx]:0;
+      const total=snap.totalSeconds||90*60;
+      mockState={questions:qs,answers:remapObj(snap.answers,map),flags:remapObj(snap.flags,map),idx:Math.min(newIdx,qs.length-1),startTime:Date.now(),totalSeconds:total,remainingSeconds:snap.remaining||total,paperId:snap.paperId||null,finished:false,timerInterval:null};
       renderMockExam();
       return true;
     }
@@ -6323,15 +6345,67 @@ function onPracticeComplete(results){
 //  MOCK EXAM
 // ═══════════════════════════════════════════════════════════════
 let mockState=null;
+
+// ── 23 fixed practice papers ─────────────────────────────────────
+// Each paper: 20 questions / 30 minutes in exam-weight proportions (5 CC · 6 SEC · 7 TECH · 2 BILL).
+// Every question appears in at most one paper, so the 23 papers cover 460 different questions
+// and each paper exposes a different set of weak spots.
+const PAPER_COUNT=23,PAPER_SIZE=20,PAPER_SECONDS=30*60;
+const PAPER_QUOTA={'Cloud Concepts':5,'Security and Compliance':6,'Cloud Technology and Services':7,'Billing, Pricing and Support':2};
+function paperRng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function paperShuffle(arr,rng){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+let _papersCache=null;
+function getPapers(){
+  if(_papersCache) return _papersCache;
+  const rng=paperRng(20261221),pools={};
+  DOMAINS.forEach(d=>{pools[d]=paperShuffle((window.QUESTIONS||[]).filter(q=>q.domain===d),rng);});
+  const papers=[];let ok=true;
+  for(let n=1;n<=PAPER_COUNT;n++){
+    const ids=[];
+    DOMAINS.forEach(d=>{
+      const need=PAPER_QUOTA[d],pool=pools[d];
+      if(pool.length<need){ok=false;return;}
+      pool.splice(0,need).forEach(q=>ids.push(q.id));
+    });
+    papers.push({id:n,ids:paperShuffle(ids,rng)});
+  }
+  _papersCache=ok?papers:[];
+  return _papersCache;
+}
+function paperResults(id){return history.filter(h=>h.mode==='mock'&&h.paperId===id);}
+function startPaper(n){
+  const p=getPapers().find(x=>x.id===n);if(!p) return;
+  startMockExam({questions:p.ids.map(getQ).filter(Boolean),paperId:n,seconds:PAPER_SECONDS});
+}
+function renderPapersCard(){
+  const papers=getPapers();
+  if(!papers.length) return '';
+  const done=papers.filter(p=>paperResults(p.id).length>0).length;
+  const cells=papers.map(p=>{
+    const res=paperResults(p.id),best=res.length?Math.max(...res.map(r=>r.score)):null;
+    const bestCol=best===null?'var(--muted)':best>=90?'var(--ok)':best>=70?'var(--gold)':'var(--red)';
+    const cls=best===null?'':best>=70?' pc-pass':' pc-fail';
+    return `<button class="paper-cell${cls}" onclick="startPaper(${p.id})" title="Start Paper ${p.id} — 20 questions · 30 minutes"><span class="pc-num">Paper ${p.id}</span><span class="pc-meta">20 Q · 30 min</span><span class="pc-best" style="color:${bestCol}">${best===null?'Not tried':best+'% · '+res.length+'×'}</span></button>`;
+  }).join('');
+  return `<div class="glass-card animate-in" style="margin-top:1rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+      <h2 style="margin:0">📝 23 Exam Papers</h2>
+      <span class="muted" style="font-size:.78rem">${done} / ${PAPER_COUNT} tried</span>
+    </div>
+    <p class="muted" style="font-size:.82rem;margin-bottom:.8rem">Each paper: 20 questions · 30 minutes · 5 Cloud Concepts, 6 Security, 7 Technology, 2 Billing. No question is repeated in another paper — 23 papers = 460 different questions, so every paper reveals different weak spots.</p>
+    <div class="paper-grid">${cells}</div>
+  </div>`;
+}
 function renderMockMenu(){
-  const mocks=history.filter(h=>h.mode==='mock'),best=mocks.length>0?Math.max(...mocks.map(m=>m.score)):null;
+  const mocks=history.filter(h=>h.mode==='mock'&&!h.paperId),best=mocks.length>0?Math.max(...mocks.map(m=>m.score)):null;
+  const allMocks=history.filter(h=>h.mode==='mock');
   return `<div class="section-header"><h1>⏱️ Exam Mode</h1></div>
   <div class="glass-card gold-card" style="margin-bottom:1.1rem">
     <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap">
       <img src="assets/09-aws-rocket.png" alt="Rocket" style="width:80px;height:60px;object-fit:cover;border-radius:10px;box-shadow:0 0 16px rgba(255,153,0,0.3)">
       <div>
         <h2 style="margin-bottom:.2rem">CLF-C02 Full Mock Exam</h2>
-        <p class="muted" style="font-size:.88rem">65 questions · 90 minutes · Exam-weight domain distribution. Aim for 90%+ three times in a row.</p>
+        <p class="muted" style="font-size:.88rem">65 questions · 90 minutes · random draw from the full bank. Aim for 90%+ three times in a row.</p>
       </div>
     </div>
     <div class="grid-4" style="margin-bottom:1rem">
@@ -6342,36 +6416,55 @@ function renderMockMenu(){
     </div>
     <button class="btn btn-primary" onclick="startMockExam()">🚀 Start Mock Exam</button>
   </div>
-  ${mocks.length>0?`<div class="glass-card animate-in"><h2>Mock History</h2>
-    ${mocks.slice().reverse().slice(0,8).map(m=>{const color=m.score>=90?'var(--ok)':m.score>=70?'var(--gold)':'var(--red)';return `<div style="display:flex;align-items:center;gap:.9rem;padding:.55rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap">
+  ${renderPapersCard()}
+  ${allMocks.length>0?`<div class="glass-card animate-in" style="margin-top:1rem"><h2>Mock History</h2>
+    ${allMocks.slice().reverse().slice(0,10).map(m=>{const color=m.score>=90?'var(--ok)':m.score>=70?'var(--gold)':'var(--red)';return `<div style="display:flex;align-items:center;gap:.9rem;padding:.55rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap">
       <span style="font-size:1.1rem;font-weight:900;color:${color};min-width:46px">${m.score}%</span>
+      <span class="muted" style="font-size:.8rem">${m.paperId?'Paper '+m.paperId:'Full Mock'}</span>
       <span class="muted" style="font-size:.8rem">${new Date(m.date).toLocaleDateString()}</span>
       <span class="muted" style="font-size:.78rem">${m.correct}/${m.total} · ${Math.round(m.duration/60)}m ${m.duration%60}s</span>
       <span style="margin-left:auto;font-size:.73rem;font-weight:700;color:${m.score>=70?'var(--ok)':'var(--red)'}">${m.score>=70?'PASS':'FAIL'}</span>
     </div>`;}).join('')}
-  </div>`:''}`;
+  </div>`:''}
+  <div class="glass-card animate-in" style="margin-top:1rem">
+    <h2>More Practice Exams</h2>
+    <p class="muted" style="font-size:.82rem;margin-bottom:.7rem">23 free CLF-C02 practice exams on kananinirav.com. Each opens in a new tab, so you always get the latest questions from the source.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+      ${Array.from({length:23},(_,i)=>`<a class="btn btn-secondary btn-sm" href="https://kananinirav.com/practice-exam/practice-exam-${i+1}.html" target="_blank" rel="noopener noreferrer">Exam ${i+1}</a>`).join('')}
+    </div>
+  </div>`;
 }
-function startMockExam(){
+function startMockExam(opts){
+  opts=opts||{};
   const counts={'Cloud Concepts':16,'Security and Compliance':20,'Cloud Technology and Services':22,'Billing, Pricing and Support':7};
-  let qs=[];DOMAINS.forEach(d=>{const pool=window.QUESTIONS.filter(q=>q.domain===d);qs=qs.concat(shuffle(pool).slice(0,Math.min(counts[d],pool.length)));});
-  while(qs.length<65){const extra=shuffle(window.QUESTIONS.filter(q=>!qs.includes(q)))[0];if(!extra) break;qs.push(extra);}
-  qs=shuffle(qs).slice(0,65);
-  mockState={questions:qs,answers:{},flags:{},idx:0,startTime:Date.now(),totalSeconds:90*60,remainingSeconds:90*60,finished:false,timerInterval:null};
+  let qs=opts.questions&&opts.questions.length?opts.questions.slice():null;
+  if(!qs){
+    // Prefer questions you have not attempted yet so back-to-back mocks do not repeat the same items.
+    const seen=q=>{const p=progress[q.id];return !!(p&&p.attempts>0);};
+    const freshFirst=pool=>[...shuffle(pool.filter(q=>!seen(q))),...shuffle(pool.filter(q=>seen(q)))];
+    qs=[];DOMAINS.forEach(d=>{const pool=window.QUESTIONS.filter(q=>q.domain===d);qs=qs.concat(freshFirst(pool).slice(0,Math.min(counts[d],pool.length)));});
+    while(qs.length<65){const extra=freshFirst(window.QUESTIONS.filter(q=>!qs.includes(q)))[0];if(!extra) break;qs.push(extra);}
+    qs=shuffle(qs).slice(0,65);
+  }
+  const total=opts.seconds||90*60;
+  mockState={questions:qs,answers:{},flags:{},idx:0,startTime:Date.now(),totalSeconds:total,remainingSeconds:total,paperId:opts.paperId||null,finished:false,timerInterval:null};
   saveMockSnapshot();
   renderMockExam();
 }
+function mockClock(s){s=Math.max(0,s|0);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
 function renderMockExam(){document.getElementById('main-content').innerHTML=buildMockUI();startMockTimer();attachMockListeners();}
 function buildMockUI(){
   const{questions,idx,answers,flags}=mockState,q=questions[idx],isMulti=qIsMulti(q),chosen=answers[idx]||[];
   const answeredCount=Object.keys(answers).length;
   return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
-    <div style="display:flex;align-items:center;gap:.45rem">
+    <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
       <span class="badge ${DOMAIN_BADGE[q.domain]}">${DOMAIN_SHORT[q.domain]}</span>
+      ${mockState.paperId?`<span class="badge" style="background:rgba(233,169,47,.16);color:var(--gold);border:1px solid rgba(233,169,47,.4)">Paper ${mockState.paperId}</span>`:''}
       <span class="muted" style="font-size:.82rem">Q${idx+1} of ${questions.length}</span>
       <span class="muted" style="font-size:.78rem">(${answeredCount} answered)</span>
     </div>
     <div style="display:flex;align-items:center;gap:.45rem">
-      <div class="timer" id="mock-timer">90:00</div>
+      <div class="timer" id="mock-timer">${mockClock(mockState.remainingSeconds)}</div>
       <button class="btn btn-secondary btn-sm" id="btn-flag" style="border-color:${flags[idx]?'var(--flag)':'var(--border)'}">${flags[idx]?'🚩 Flagged':'⚑ Flag'}</button>
     </div>
   </div>
@@ -6398,9 +6491,9 @@ function startMockTimer(){
 }
 function updateTimerDisplay(){
   const el=document.getElementById('mock-timer');if(!el) return;
-  const s=mockState.remainingSeconds,m=Math.floor(s/60),sec=s%60;
-  el.textContent=`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-  if(s<=15*60) el.classList.add('warning'); else el.classList.remove('warning');
+  const s=mockState.remainingSeconds;
+  el.textContent=mockClock(s);
+  if(s<=Math.round(mockState.totalSeconds/6)) el.classList.add('warning'); else el.classList.remove('warning');
 }
 function attachMockListeners(){
   const{questions,idx,answers,flags}=mockState,q=questions[idx],isMulti=qIsMulti(q);
@@ -6409,14 +6502,17 @@ function attachMockListeners(){
       const letter=btn.dataset.opt;let chosen=answers[idx]||[];
       if(isMulti) chosen=chosen.includes(letter)?chosen.filter(c=>c!==letter):[...chosen,letter]; else chosen=[letter];
       mockState.answers[idx]=chosen;
+      if(mockState.confirmSubmit){mockState.confirmSubmit=false;const sb=document.getElementById('btn-submit-mock');if(sb){sb.textContent='Submit Exam';sb.classList.remove('btn-confirm');}}
       saveMockSnapshot();
       document.querySelectorAll('#mock-options .opt-btn').forEach(b=>b.classList.toggle('selected',chosen.includes(b.dataset.opt)));
       const bar=document.querySelector('.progress-fill');if(bar) bar.style.width=`${Math.round(Object.keys(mockState.answers).length/questions.length*100)}%`;
     });
   });
-  document.getElementById('btn-flag')?.addEventListener('click',()=>{mockState.flags[idx]=!mockState.flags[idx];saveMockSnapshot();renderMockExam();attachMockListeners();});
-  document.getElementById('btn-prev')?.addEventListener('click',()=>{if(mockState.idx>0){mockState.idx--;saveMockSnapshot();renderMockExam();attachMockListeners();}});
-  document.getElementById('btn-next-mock')?.addEventListener('click',()=>{if(mockState.idx<mockState.questions.length-1){mockState.idx++;saveMockSnapshot();renderMockExam();attachMockListeners();}});
+  // renderMockExam() re-renders the DOM and attaches these listeners, so handlers must NOT call
+  // attachMockListeners() again — duplicates made multi-select options toggle twice per click.
+  document.getElementById('btn-flag')?.addEventListener('click',()=>{mockState.flags[idx]=!mockState.flags[idx];saveMockSnapshot();renderMockExam();});
+  document.getElementById('btn-prev')?.addEventListener('click',()=>{if(mockState.idx>0){mockState.idx--;saveMockSnapshot();renderMockExam();}});
+  document.getElementById('btn-next-mock')?.addEventListener('click',()=>{if(mockState.idx<mockState.questions.length-1){mockState.idx++;saveMockSnapshot();renderMockExam();}});
   document.getElementById('btn-toggle-nav')?.addEventListener('click',()=>{
     const grid=document.getElementById('mock-nav-grid');if(!grid) return;
     if(grid.style.display==='none'){grid.style.display='block';grid.innerHTML=`<div class="q-grid">${questions.map((_,i)=>`<button class="q-dot ${i===idx?'current':flags[i]?'flagged':answers[i]?'answered':''}" onclick="jumpMockQ(${i})">${i+1}</button>`).join('')}</div>`;}
@@ -6424,29 +6520,39 @@ function attachMockListeners(){
   });
   document.getElementById('btn-submit-mock')?.addEventListener('click',()=>{
     const u=mockState.questions.length-Object.keys(mockState.answers).length;
-    if(u>0&&!confirm(`${u} question${u!==1?'s':''} unanswered. Submit anyway?`)) return;
+    const btn=document.getElementById('btn-submit-mock');
+    if(u>0&&!mockState.confirmSubmit){
+      // In-page confirmation: window.confirm is silently blocked in some embedded browsers,
+      // which made Submit appear to do nothing.
+      mockState.confirmSubmit=true;
+      if(btn){btn.textContent=`Confirm submit · ${u} unanswered`;btn.classList.add('btn-confirm');}
+      return;
+    }
     clearInterval(mockState.timerInterval);finishMockExam(false);
   });
 }
-function jumpMockQ(i){mockState.idx=i;saveMockSnapshot();renderMockExam();attachMockListeners();}
+function jumpMockQ(i){mockState.idx=i;saveMockSnapshot();renderMockExam();}
 function finishMockExam(timedOut){
   if(mockState.timerInterval) clearInterval(mockState.timerInterval);
+  mockState.finished=true;
   try{ save('clf_mock_snapshot',null); }catch(e){}
   const{questions,answers,totalSeconds,remainingSeconds}=mockState;
   const duration=totalSeconds-remainingSeconds;let correct=0;
   const domainResults={};DOMAINS.forEach(d=>domainResults[d]={correct:0,total:0});
   questions.forEach((q,i)=>{const chosen=answers[i]||[];const isCorrect=chosen.length>0&&arraysEqual(chosen.slice().sort(),q.correct.slice().sort());if(isCorrect) correct++;domainResults[q.domain].total++;if(isCorrect) domainResults[q.domain].correct++;recordAnswer(q.id,chosen,isCorrect);});
   const pct=Math.round(correct/questions.length*100);
-  const result={mode:'mock',date:Date.now(),score:pct,correct,total:questions.length,duration,domainScores:{}};
+  const result={mode:'mock',date:Date.now(),score:pct,correct,total:questions.length,duration,domainScores:{},paperId:mockState.paperId||null};
   DOMAINS.forEach(d=>result.domainScores[d]=domainResults[d].total?Math.round(domainResults[d].correct/domainResults[d].total*100):0);
   history.push(result);saveAll();
   if(pct>=90) confettiBurst(window.innerWidth/2,200);
   renderMockReview(questions,answers,domainResults,pct,correct,duration,timedOut);
 }
 function renderMockReview(questions,answers,domainResults,pct,correct,duration,timedOut){
+  const paperId=mockState&&mockState.paperId;
   const mins=Math.floor(duration/60),secs=duration%60,color=pct>=90?'var(--ok)':pct>=70?'var(--gold)':'var(--red)';
+  const weak=DOMAINS.filter(d=>domainResults[d].total>0).map(d=>({d,p:Math.round(domainResults[d].correct/domainResults[d].total*100)})).sort((a,b)=>a.p-b.p)[0];
   document.getElementById('main-content').innerHTML=`
-  <div class="section-header"><h1>📋 Exam Review</h1></div>
+  <div class="section-header"><h1>${paperId?`📋 Paper ${paperId} — Exam Review`:'📋 Exam Review'}</h1></div>
   ${timedOut?`<div class="card-sm" style="border-left:3px solid var(--red);margin-bottom:1rem;color:var(--red)">⏰ Time expired — auto-submitted.</div>`:''}
   <div class="glass-card gold-card" style="margin-bottom:1.1rem">
     <div style="text-align:center;padding:1rem 0">
@@ -6458,6 +6564,13 @@ function renderMockReview(questions,answers,domainResults,pct,correct,duration,t
       ${DOMAINS.map(d=>{const r=domainResults[d];const p=r.total?Math.round(r.correct/r.total*100):0;const col=DOMAIN_COLOR[d];return `<div class="card-sm" style="border-left:3px solid ${col}"><span class="badge ${DOMAIN_BADGE[d]}">${DOMAIN_SHORT[d]}</span><div style="font-weight:900;font-size:1.25rem;margin-top:.3rem;color:${p>=70?'var(--ok)':p>=50?'var(--gold)':'var(--red)'}">${p}%</div><div class="muted" style="font-size:.78rem">${r.correct}/${r.total}</div></div>`;}).join('')}
     </div>
   </div>
+  ${weak?`<div class="glass-card" style="margin-bottom:1rem;border-left:3px solid ${DOMAIN_COLOR[weak.d]};display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap">
+    <div>
+      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700">Weakest link on this ${paperId?'paper':'mock'}</div>
+      <div style="font-weight:800;font-size:1rem;margin-top:.15rem">${DOMAIN_EMOJI[weak.d]} ${weak.d} — <span style="color:${weak.p>=70?'var(--ok)':weak.p>=50?'var(--gold)':'var(--red)'}">${weak.p}%</span></div>
+    </div>
+    <button class="btn btn-secondary btn-sm" onclick="startPractice('domain','${weak.d}',10)">Drill this domain →</button>
+  </div>`:''}
   <h2 style="margin-bottom:.7rem">Question Review</h2>
   ${questions.map((q,i)=>{const chosen=answers[i]||[];const isCorrect=chosen.length>0&&arraysEqual(chosen.slice().sort(),q.correct.slice().sort());const skipped=!chosen.length;
     const wr=getWrongRationale(q);
@@ -6477,8 +6590,7 @@ function renderMockReview(questions,answers,domainResults,pct,correct,duration,t
     <p style="font-size:.78rem;color:var(--muted);margin-top:.35rem;line-height:1.5">${getRationale(q)}</p>
   </div>`;}).join('')}
   <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem">
-    <button class="btn btn-primary" onclick="startMockExam()">Take Another Mock</button>
-    <button class="btn btn-secondary" onclick="navigate('home')">Home</button>
+    ${paperId?`<button class="btn btn-primary" onclick="startPaper(${paperId})">Retry Paper ${paperId}</button>${paperId<PAPER_COUNT?`<button class="btn btn-primary" onclick="startPaper(${paperId+1})">Next: Paper ${paperId+1} →</button>`:''}<button class="btn btn-secondary" onclick="navigate('mock')">All Papers</button>`:`<button class="btn btn-primary" onclick="startMockExam()">Take Another Mock</button><button class="btn btn-secondary" onclick="navigate('home')">Home</button>`}
   </div>`;
 }
 
