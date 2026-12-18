@@ -1040,6 +1040,8 @@ input,select{font:inherit}
 .paper-cell .pc-best{font-size:.7rem;font-weight:800}
 .paper-cell.pc-pass{border-color:rgba(34,197,94,.35)}
 .paper-cell.pc-fail{border-color:rgba(239,68,68,.35)}
+.paper-grid.extra-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.offline-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;font-weight:800;padding:.2rem .55rem;border-radius:999px;border:1px solid rgba(34,197,94,.4);color:var(--ok);background:rgba(34,197,94,.08)}
 
 /* ═══════════════════════════════════════════
    PRACTICE / INNER PAGES (unchanged logic)
@@ -6013,7 +6015,7 @@ function saveQuizSnapshot(){
 function saveMockSnapshot(){
   try{
     if(!mockState||mockState.finished||!mockState.questions||!mockState.questions.length){ save('clf_mock_snapshot',null); return; }
-    save('clf_mock_snapshot',{kind:'mock',ids:mockState.questions.map(q=>q.id),answers:mockState.answers||{},flags:mockState.flags||{},idx:mockState.idx||0,remaining:mockState.remainingSeconds||mockState.totalSeconds||5400,totalSeconds:mockState.totalSeconds||5400,paperId:mockState.paperId||null});
+    save('clf_mock_snapshot',{kind:'mock',ids:mockState.questions.map(q=>q.id),answers:mockState.answers||{},flags:mockState.flags||{},idx:mockState.idx||0,remaining:mockState.remainingSeconds||mockState.totalSeconds||5400,totalSeconds:mockState.totalSeconds||5400,paperId:mockState.paperId||null,examKey:mockState.examKey||null,examLabel:mockState.examLabel||null});
   }catch(e){}
 }
 function restoreSession(snap){
@@ -6041,7 +6043,7 @@ function restoreSession(snap){
       const oldIdx=Math.min(snap.idx||0,Math.max(0,(snap.ids||[]).length-1));
       const newIdx=map[oldIdx]!==undefined?map[oldIdx]:0;
       const total=snap.totalSeconds||90*60;
-      mockState={questions:qs,answers:remapObj(snap.answers,map),flags:remapObj(snap.flags,map),idx:Math.min(newIdx,qs.length-1),startTime:Date.now(),totalSeconds:total,remainingSeconds:snap.remaining||total,paperId:snap.paperId||null,finished:false,timerInterval:null};
+      mockState={questions:qs,answers:remapObj(snap.answers,map),flags:remapObj(snap.flags,map),idx:Math.min(newIdx,qs.length-1),startTime:Date.now(),totalSeconds:total,remainingSeconds:snap.remaining||total,paperId:snap.paperId||null,examKey:snap.examKey||null,examLabel:snap.examLabel||null,finished:false,timerInterval:null};
       renderMockExam();
       return true;
     }
@@ -6396,8 +6398,55 @@ function renderPapersCard(){
     <div class="paper-grid">${cells}</div>
   </div>`;
 }
+// ── In-app extra practice exams (built in, offline) ──────────────
+// Drawn fresh from the full question bank inside the app. Unlike Papers 1–23 these may reuse
+// questions on purpose, so they are aimed at drilling weak areas and single domains.
+const EXTRA_EXAMS=[
+  {key:'weak',label:'Weak-Spot Paper',domain:null,desc:'20 questions in exam proportions that put the questions you have missed first.'},
+  {key:'random',label:'Random Paper',domain:null,desc:'A fresh exam-weight 20-question paper every time. Different questions on every run.'},
+  {key:'dom-cc',label:'Cloud Concepts Exam',domain:'Cloud Concepts',desc:'20 questions from Cloud Concepts.'},
+  {key:'dom-sec',label:'Security Exam',domain:'Security and Compliance',desc:'20 questions from Security and Compliance.'},
+  {key:'dom-tech',label:'Technology Exam',domain:'Cloud Technology and Services',desc:'20 questions from Cloud Technology and Services.'},
+  {key:'dom-bill',label:'Billing Exam',domain:'Billing, Pricing and Support',desc:'20 questions from Billing, Pricing and Support.'}
+];
+function extraResults(key){return history.filter(h=>h.mode==='mock'&&h.examKey===key);}
+function extraExamQuestions(key){
+  const def=EXTRA_EXAMS.find(e=>e.key===key);if(!def) return [];
+  if(def.domain) return shuffle(window.QUESTIONS.filter(q=>q.domain===def.domain)).slice(0,PAPER_SIZE);
+  if(key==='random'){
+    let qs=[];DOMAINS.forEach(d=>{qs=qs.concat(shuffle(window.QUESTIONS.filter(q=>q.domain===d)).slice(0,PAPER_QUOTA[d]));});
+    return shuffle(qs).slice(0,PAPER_SIZE);
+  }
+  // Weak-spot: inside each domain's exam quota, rank questions by how much you need them:
+  // questions you got wrong come first, then questions you have never seen, then ones you know.
+  const need=q=>{const p=progress[q.id];if(!p||!p.attempts) return 30;const wrong=p.attempts-p.correct;return wrong>0?100+wrong*10-p.correct*3:10-p.correct*2;};
+  let qs=[];DOMAINS.forEach(d=>{qs=qs.concat(shuffle(window.QUESTIONS.filter(q=>q.domain===d)).sort((a,b)=>need(b)-need(a)).slice(0,PAPER_QUOTA[d]));});
+  return shuffle(qs).slice(0,PAPER_SIZE);
+}
+function startExtraExam(key){
+  const def=EXTRA_EXAMS.find(e=>e.key===key);if(!def) return;
+  const qs=extraExamQuestions(key);
+  if(qs.length<PAPER_SIZE){toast('Not enough questions available.','err');return;}
+  startMockExam({questions:qs,paperId:null,examKey:key,examLabel:def.label,seconds:PAPER_SECONDS});
+}
+function renderExtraExamsCard(){
+  const cells=EXTRA_EXAMS.map(e=>{
+    const res=extraResults(e.key),best=res.length?Math.max(...res.map(r=>r.score)):null;
+    const bestCol=best===null?'var(--muted)':best>=90?'var(--ok)':best>=70?'var(--gold)':'var(--red)';
+    const cls=best===null?'':best>=70?' pc-pass':' pc-fail';
+    return `<button class="paper-cell${cls}" onclick="startExtraExam('${e.key}')" title="${e.desc}"><span class="pc-num">${e.label}</span><span class="pc-meta">20 Q · 30 min</span><span class="pc-best" style="color:${bestCol}">${best===null?'Not tried':best+'% · '+res.length+'×'}</span></button>`;
+  }).join('');
+  return `<div class="glass-card animate-in" style="margin-top:1rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+      <h2 style="margin:0">🎯 More Practice Exams</h2>
+      <span class="offline-pill">📴 Built in · works offline</span>
+    </div>
+    <p class="muted" style="font-size:.82rem;margin-bottom:.8rem">Timed extra papers that run right inside the app — nothing opens in another tab and you do not need internet. Each paper: 20 questions · 30 minutes. They can reuse questions on purpose, so use them to drill weak spots and single domains. For the fixed papers with zero repeats, use the 23 Exam Papers above.</p>
+    <div class="paper-grid extra-grid">${cells}</div>
+  </div>`;
+}
 function renderMockMenu(){
-  const mocks=history.filter(h=>h.mode==='mock'&&!h.paperId),best=mocks.length>0?Math.max(...mocks.map(m=>m.score)):null;
+  const mocks=history.filter(h=>h.mode==='mock'&&!h.paperId&&!h.examKey),best=mocks.length>0?Math.max(...mocks.map(m=>m.score)):null;
   const allMocks=history.filter(h=>h.mode==='mock');
   return `<div class="section-header"><h1>⏱️ Exam Mode</h1></div>
   <div class="glass-card gold-card" style="margin-bottom:1.1rem">
@@ -6420,19 +6469,13 @@ function renderMockMenu(){
   ${allMocks.length>0?`<div class="glass-card animate-in" style="margin-top:1rem"><h2>Mock History</h2>
     ${allMocks.slice().reverse().slice(0,10).map(m=>{const color=m.score>=90?'var(--ok)':m.score>=70?'var(--gold)':'var(--red)';return `<div style="display:flex;align-items:center;gap:.9rem;padding:.55rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap">
       <span style="font-size:1.1rem;font-weight:900;color:${color};min-width:46px">${m.score}%</span>
-      <span class="muted" style="font-size:.8rem">${m.paperId?'Paper '+m.paperId:'Full Mock'}</span>
+      <span class="muted" style="font-size:.8rem">${m.paperId?'Paper '+m.paperId:(m.examLabel||'Full Mock')}</span>
       <span class="muted" style="font-size:.8rem">${new Date(m.date).toLocaleDateString()}</span>
       <span class="muted" style="font-size:.78rem">${m.correct}/${m.total} · ${Math.round(m.duration/60)}m ${m.duration%60}s</span>
       <span style="margin-left:auto;font-size:.73rem;font-weight:700;color:${m.score>=70?'var(--ok)':'var(--red)'}">${m.score>=70?'PASS':'FAIL'}</span>
     </div>`;}).join('')}
   </div>`:''}
-  <div class="glass-card animate-in" style="margin-top:1rem">
-    <h2>More Practice Exams</h2>
-    <p class="muted" style="font-size:.82rem;margin-bottom:.7rem">23 free CLF-C02 practice exams on kananinirav.com. Each opens in a new tab, so you always get the latest questions from the source.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-      ${Array.from({length:23},(_,i)=>`<a class="btn btn-secondary btn-sm" href="https://kananinirav.com/practice-exam/practice-exam-${i+1}.html" target="_blank" rel="noopener noreferrer">Exam ${i+1}</a>`).join('')}
-    </div>
-  </div>`;
+  ${renderExtraExamsCard()}`;
 }
 function startMockExam(opts){
   opts=opts||{};
@@ -6447,7 +6490,7 @@ function startMockExam(opts){
     qs=shuffle(qs).slice(0,65);
   }
   const total=opts.seconds||90*60;
-  mockState={questions:qs,answers:{},flags:{},idx:0,startTime:Date.now(),totalSeconds:total,remainingSeconds:total,paperId:opts.paperId||null,finished:false,timerInterval:null};
+  mockState={questions:qs,answers:{},flags:{},idx:0,startTime:Date.now(),totalSeconds:total,remainingSeconds:total,paperId:opts.paperId||null,examKey:opts.examKey||null,examLabel:opts.examLabel||null,finished:false,timerInterval:null};
   saveMockSnapshot();
   renderMockExam();
 }
@@ -6459,7 +6502,7 @@ function buildMockUI(){
   return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
     <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
       <span class="badge ${DOMAIN_BADGE[q.domain]}">${DOMAIN_SHORT[q.domain]}</span>
-      ${mockState.paperId?`<span class="badge" style="background:rgba(233,169,47,.16);color:var(--gold);border:1px solid rgba(233,169,47,.4)">Paper ${mockState.paperId}</span>`:''}
+      ${mockState.paperId?`<span class="badge" style="background:rgba(233,169,47,.16);color:var(--gold);border:1px solid rgba(233,169,47,.4)">Paper ${mockState.paperId}</span>`:mockState.examLabel?`<span class="badge" style="background:rgba(8,123,255,.16);color:var(--blue2);border:1px solid rgba(8,123,255,.4)">${mockState.examLabel}</span>`:''}
       <span class="muted" style="font-size:.82rem">Q${idx+1} of ${questions.length}</span>
       <span class="muted" style="font-size:.78rem">(${answeredCount} answered)</span>
     </div>
@@ -6541,18 +6584,19 @@ function finishMockExam(timedOut){
   const domainResults={};DOMAINS.forEach(d=>domainResults[d]={correct:0,total:0});
   questions.forEach((q,i)=>{const chosen=answers[i]||[];const isCorrect=chosen.length>0&&arraysEqual(chosen.slice().sort(),q.correct.slice().sort());if(isCorrect) correct++;domainResults[q.domain].total++;if(isCorrect) domainResults[q.domain].correct++;recordAnswer(q.id,chosen,isCorrect);});
   const pct=Math.round(correct/questions.length*100);
-  const result={mode:'mock',date:Date.now(),score:pct,correct,total:questions.length,duration,domainScores:{},paperId:mockState.paperId||null};
+  const result={mode:'mock',date:Date.now(),score:pct,correct,total:questions.length,duration,domainScores:{},paperId:mockState.paperId||null,examKey:mockState.examKey||null,examLabel:mockState.examLabel||null};
   DOMAINS.forEach(d=>result.domainScores[d]=domainResults[d].total?Math.round(domainResults[d].correct/domainResults[d].total*100):0);
   history.push(result);saveAll();
   if(pct>=90) confettiBurst(window.innerWidth/2,200);
   renderMockReview(questions,answers,domainResults,pct,correct,duration,timedOut);
 }
 function renderMockReview(questions,answers,domainResults,pct,correct,duration,timedOut){
-  const paperId=mockState&&mockState.paperId;
+  const paperId=mockState&&mockState.paperId,examLabel=mockState&&mockState.examLabel,examKey=mockState&&mockState.examKey;
+  const reviewTitle=paperId?`📋 Paper ${paperId} — Exam Review`:examLabel?`📋 ${examLabel} — Exam Review`:'📋 Exam Review';
   const mins=Math.floor(duration/60),secs=duration%60,color=pct>=90?'var(--ok)':pct>=70?'var(--gold)':'var(--red)';
   const weak=DOMAINS.filter(d=>domainResults[d].total>0).map(d=>({d,p:Math.round(domainResults[d].correct/domainResults[d].total*100)})).sort((a,b)=>a.p-b.p)[0];
   document.getElementById('main-content').innerHTML=`
-  <div class="section-header"><h1>${paperId?`📋 Paper ${paperId} — Exam Review`:'📋 Exam Review'}</h1></div>
+  <div class="section-header"><h1>${reviewTitle}</h1></div>
   ${timedOut?`<div class="card-sm" style="border-left:3px solid var(--red);margin-bottom:1rem;color:var(--red)">⏰ Time expired — auto-submitted.</div>`:''}
   <div class="glass-card gold-card" style="margin-bottom:1.1rem">
     <div style="text-align:center;padding:1rem 0">
@@ -6566,7 +6610,7 @@ function renderMockReview(questions,answers,domainResults,pct,correct,duration,t
   </div>
   ${weak?`<div class="glass-card" style="margin-bottom:1rem;border-left:3px solid ${DOMAIN_COLOR[weak.d]};display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap">
     <div>
-      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700">Weakest link on this ${paperId?'paper':'mock'}</div>
+      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700">Weakest link on this ${paperId?'paper':examLabel?'exam':'mock'}</div>
       <div style="font-weight:800;font-size:1rem;margin-top:.15rem">${DOMAIN_EMOJI[weak.d]} ${weak.d} — <span style="color:${weak.p>=70?'var(--ok)':weak.p>=50?'var(--gold)':'var(--red)'}">${weak.p}%</span></div>
     </div>
     <button class="btn btn-secondary btn-sm" onclick="startPractice('domain','${weak.d}',10)">Drill this domain →</button>
@@ -6590,7 +6634,7 @@ function renderMockReview(questions,answers,domainResults,pct,correct,duration,t
     <p style="font-size:.78rem;color:var(--muted);margin-top:.35rem;line-height:1.5">${getRationale(q)}</p>
   </div>`;}).join('')}
   <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem">
-    ${paperId?`<button class="btn btn-primary" onclick="startPaper(${paperId})">Retry Paper ${paperId}</button>${paperId<PAPER_COUNT?`<button class="btn btn-primary" onclick="startPaper(${paperId+1})">Next: Paper ${paperId+1} →</button>`:''}<button class="btn btn-secondary" onclick="navigate('mock')">All Papers</button>`:`<button class="btn btn-primary" onclick="startMockExam()">Take Another Mock</button><button class="btn btn-secondary" onclick="navigate('home')">Home</button>`}
+    ${paperId?`<button class="btn btn-primary" onclick="startPaper(${paperId})">Retry Paper ${paperId}</button>${paperId<PAPER_COUNT?`<button class="btn btn-primary" onclick="startPaper(${paperId+1})">Next: Paper ${paperId+1} →</button>`:''}<button class="btn btn-secondary" onclick="navigate('mock')">All Papers</button>`:examLabel?`<button class="btn btn-primary" onclick="startExtraExam('${examKey}')">${examKey==='random'?'Another Random Paper':examKey==='weak'?'New Weak-Spot Paper':'Retry '+examLabel}</button><button class="btn btn-secondary" onclick="navigate('mock')">All Exams</button>`:`<button class="btn btn-primary" onclick="startMockExam()">Take Another Mock</button><button class="btn btn-secondary" onclick="navigate('home')">Home</button>`}
   </div>`;
 }
 
@@ -9411,5 +9455,12 @@ window.addEventListener('pagehide',()=>{ saveAll(); saveScroll(); });
 <script src="silk-upgrade.js?v=17"></script>
 <script src="atelier-finish.js"></script>
 <script src="schema.js?v=8"></script>
+<script>
+// Offline support: service worker caches the app shell, question banks and assets so
+// Exam Mode, all papers and questions open even with no internet connection.
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+</script>
 </body>
 </html>

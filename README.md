@@ -41,6 +41,8 @@ The aim is to pass on what worked during the program and help the next person wa
 - **Practice** - by domain, due items, weak areas, mock exams.
 - **Review Queue** - spaced-repetition due items and "leeches".
 - **Exam Mode** - full 65-question, 90-minute mock with review, plus 23 fixed practice papers (20 questions / 30 minutes each) with no question repeated across papers - 460 unique questions in total. Each review highlights your weakest domain for that paper.
+- **More Practice Exams** - built-in extra timed exams (Weak-Spot Paper, Random Paper, and per-domain exams) drawn from the full question bank inside the app. No external links.
+- **Offline ready** - a service worker (`sw.js`) caches the app shell, question banks and UI images so the site, Exam Mode and every paper open with no internet connection.
 - **Diagnostic Scan** - baseline per-domain accuracy.
 - **Games Arena** - light gamified drills.
 
@@ -113,6 +115,7 @@ podcast-audio/ep*.mp3 # 8 episode tracks
 gen_podcast.py        # regenerates audio + timing (needs edge-tts)
 coach.js              # guided 10-Minute Win
 questions.js / exam-bank.js / exam-bank-2026.js  # original question banks (530 questions; exam-bank-2026.js adds 106 newer-topic questions)
+sw.js                  # offline cache service worker (generated manifest)
 flashcards.js / studyplan.js          # decks + study plan
 _serve.js             # tiny local static server
 ```
