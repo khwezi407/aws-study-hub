@@ -6526,7 +6526,13 @@ function mistakeCardHTML(q,m){
 }
 function renderWeakPointsCard(){
   const all=Object.entries(examMistakes).map(([id,m])=>({q:getQ(id),m})).filter(e=>e.q);
-  if(!all.length) return '';
+  if(!all.length) return `<div class="glass-card animate-in" style="margin-top:1rem;border-left:3px solid var(--border)">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem">
+      <h2 style="margin:0">🧠 Weak Points & Reflection</h2>
+      <span class="muted" style="font-size:.78rem">nothing logged yet</span>
+    </div>
+    <p class="muted" style="font-size:.82rem;margin:0">Finish any exam (the full mock or a paper) and every question you miss will appear here - with why your answer was wrong and why the correct one is right. Then drill them or clear the log when you have improved.</p>
+  </div>`;
   const entries=weakEntries();
   const shown=weakShowAll?entries:entries.slice(0,5);
   const domainCounts={};all.forEach(e=>domainCounts[e.q.domain]=(domainCounts[e.q.domain]||0)+1);
